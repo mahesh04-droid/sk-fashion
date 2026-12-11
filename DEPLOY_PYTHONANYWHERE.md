@@ -139,3 +139,31 @@ Now click your web app link:
 👉 `https://yourusername.pythonanywhere.com/`
 
 Your **Sadguru Krupa** store is now live on the internet! 🚀
+
+---
+
+## 🔄 Pull & Update an Existing PythonAnywhere Site
+
+Whenever new updates are pushed to GitHub (`main`), open **Consoles → Bash** on PythonAnywhere and run:
+
+### Option A: 1-Command Update Script
+```bash
+cd ~/sk-fashion
+git pull origin main
+chmod +x update_pythonanywhere.sh
+./update_pythonanywhere.sh
+```
+*(To also replace demo catalog items with the latest 103-product `catalog_seed` while keeping existing customer accounts & orders, run `./update_pythonanywhere.sh --seed`.)*
+
+### Option B: Manual Commands
+```bash
+cd ~/sk-fashion
+cp db.sqlite3 "db.sqlite3.bak.$(date +%Y%m%d_%H%M%S)" 2>/dev/null || true
+git pull origin main
+source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate --noinput
+python manage.py collectstatic --noinput
+```
+
+After either option finishes, go to the **Web** tab and click **Reload yourusername.pythonanywhere.com**.
