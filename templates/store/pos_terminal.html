@@ -63,7 +63,11 @@
 
             <!-- Today's Counter Sales Metrics -->
             <!-- Today's Counter Sales Metrics & Barcode Actions -->
-            <div class="flex items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openRecentBillsModal()" class="btn-outline px-3.5 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-1.5 shadow-sm" title="View & Reprint Recent Counter Bills">
+                    <i class="fa-solid fa-receipt text-brand-gold"></i>
+                    <span class="hidden sm:inline">Recent Bills</span>
+                </button>
                 <a href="{% url 'barcode_label_generator' %}" class="btn-outline px-3.5 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-1.5 shadow-sm" title="Generate and Print Barcode & Price Tags">
                     <i class="fa-solid fa-tags text-brand-gold"></i>
                     <span class="hidden sm:inline">Price Tags</span>
@@ -77,7 +81,7 @@
                     <span class="font-display font-black text-amber-950 text-sm sm:text-base" id="posTodaySalesDisplay">
                         &#8377;{{ today_counter_revenue|floatformat:0 }}
                     </span>
-                    <span class="text-[9px] text-amber-700 ml-1">({{ today_counter_count }})</span>
+                    <span class="text-[9px] text-amber-700 ml-1" id="posTodayCountDisplay">({{ today_counter_count }})</span>
                 </div>
                 <button type="button" onclick="resetRegisterCart()" class="btn-outline px-3 py-2.5 rounded-xl text-xs font-bold hover:border-red-300 hover:text-red-600" title="Clear Register">
                     <i class="fa-solid fa-rotate-left"></i>
@@ -128,11 +132,11 @@
 
                     <!-- Category Quick Select -->
                     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs scrollbar-none" id="posCategoryPills">
-                        <button type="button" onclick="filterByCategory('')" class="cat-pill active px-3 py-1.5 rounded-xl font-bold bg-brand-dark text-white whitespace-nowrap text-[11px]">
+                        <button type="button" onclick="filterByCategory('', this)" class="cat-pill active px-3 py-1.5 rounded-xl font-bold bg-brand-dark text-white whitespace-nowrap text-[11px]">
                             All Menswear
                         </button>
                         {% for cat in categories %}
-                        <button type="button" onclick="filterByCategory('{{ cat.id }}')" class="cat-pill px-3 py-1.5 rounded-xl font-semibold bg-brand-surface text-gray-700 hover:bg-amber-100 whitespace-nowrap text-[11px] border border-brand-border">
+                        <button type="button" onclick="filterByCategory('{{ cat.id }}', this)" class="cat-pill px-3 py-1.5 rounded-xl font-semibold bg-brand-surface text-gray-700 hover:bg-amber-100 whitespace-nowrap text-[11px] border border-brand-border">
                             {{ cat.name }}
                         </button>
                         {% endfor %}
@@ -203,18 +207,26 @@
                     </span>
                 </div>
 
-                <!-- Customer Details (Optional) -->
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                        <label class="block font-bold text-gray-600 mb-1 text-[11px]">Customer Name</label>
-                        <input type="text" id="posCustomerName" placeholder="Walk-in Customer"
-                               class="w-full text-xs px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                <!-- Customer Details (Optional with Repeat-Buyer Auto-Fill) -->
+                <div class="space-y-1.5">
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                            <label class="block font-bold text-gray-600 mb-1 text-[11px]">Mobile Number (Auto-fill)</label>
+                            <input type="tel" id="posCustomerPhone" maxlength="10" placeholder="e.g. 9876543210"
+                                   oninput="lookupPosCustomer(this.value)"
+                                   class="w-full text-xs px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-mono">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-600 mb-1 text-[11px]">Customer Name</label>
+                            <input type="text" id="posCustomerName" placeholder="Walk-in Customer"
+                                   class="w-full text-xs px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                        </div>
                     </div>
                     <div>
-                        <label class="block font-bold text-gray-600 mb-1 text-[11px]">Mobile Number</label>
-                        <input type="tel" id="posCustomerPhone" maxlength="10" placeholder="e.g. 9876543210"
-                               class="w-full text-xs px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-mono">
+                        <input type="email" id="posCustomerEmail" placeholder="Customer Email (Optional — sends digital receipt & offers)"
+                               class="w-full text-xs px-3 py-1.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
                     </div>
+                    <div id="posCustomerBadge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5"></div>
                 </div>
 
                 <!-- Register Item List -->
@@ -233,14 +245,23 @@
                         <span class="font-bold text-brand-dark" id="posSubtotalDisplay">&#8377;0</span>
                     </div>
 
-                    <!-- In-Store Counter Discount -->
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="text-gray-600">Counter Discount (&#8377;)</span>
-                        <div class="flex items-center gap-1">
-                            <span class="font-bold text-gray-400">-&#8377;</span>
-                            <input type="number" id="posDiscountInput" value="0" min="0"
-                                   oninput="calculatePosTotals()"
-                                   class="w-20 text-right text-xs font-bold px-2 py-1 rounded-lg border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                    <!-- In-Store Counter Discount + 1-Tap Chips -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-gray-600">Counter Discount (&#8377;)</span>
+                            <div class="flex items-center gap-1">
+                                <span class="font-bold text-gray-400">-&#8377;</span>
+                                <input type="number" id="posDiscountInput" value="0" min="0"
+                                       oninput="calculatePosTotals()"
+                                       class="w-20 text-right text-xs font-bold px-2 py-1 rounded-lg border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-1 flex-wrap">
+                            <button type="button" onclick="applyQuickDiscount('flat', 0)" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-[10px] font-bold text-gray-600">Clear</button>
+                            <button type="button" onclick="applyQuickDiscount('pct', 5)" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-800">5% Off</button>
+                            <button type="button" onclick="applyQuickDiscount('pct', 10)" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-800">10% Off</button>
+                            <button type="button" onclick="applyQuickDiscount('flat', 100)" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-800">-&#8377;100</button>
+                            <button type="button" onclick="applyQuickDiscount('flat', 200)" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-800">-&#8377;200</button>
                         </div>
                     </div>
 
@@ -286,6 +307,13 @@
                                        class="w-24 text-right text-xs font-bold px-2 py-1 rounded-lg border border-brand-border bg-white outline-none focus:border-brand-gold">
                             </div>
                         </div>
+                        <div class="flex items-center gap-1 flex-wrap">
+                            <button type="button" onclick="setQuickCash('exact')" class="px-2 py-1 rounded-md bg-white border border-brand-border hover:border-brand-gold text-[10px] font-bold text-brand-dark">Exact</button>
+                            <button type="button" onclick="setQuickCash(500)" class="px-2 py-1 rounded-md bg-white border border-brand-border hover:border-brand-gold text-[10px] font-bold text-brand-dark">&#8377;500</button>
+                            <button type="button" onclick="setQuickCash(1000)" class="px-2 py-1 rounded-md bg-white border border-brand-border hover:border-brand-gold text-[10px] font-bold text-brand-dark">&#8377;1000</button>
+                            <button type="button" onclick="setQuickCash(2000)" class="px-2 py-1 rounded-md bg-white border border-brand-border hover:border-brand-gold text-[10px] font-bold text-brand-dark">&#8377;2000</button>
+                            <button type="button" onclick="setQuickCash('add500')" class="px-2 py-1 rounded-md bg-white border border-brand-border hover:border-brand-gold text-[10px] font-bold text-brand-dark">+&#8377;500</button>
+                        </div>
                         <div class="flex items-center justify-between text-emerald-800 font-bold">
                             <span>Change to Return:</span>
                             <span id="posCashChangeDisplay">&#8377;0</span>
@@ -296,7 +324,7 @@
                 <!-- Complete Sale CTA Button -->
                 <button type="button" id="btnPosCharge" onclick="executePosSale()"
                         class="btn-gold w-full py-4 rounded-xl text-sm font-bold shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01]">
-                    <i class="fa-solid fa-check-circle"></i>
+                    <i id="btnPosChargeIcon" class="fa-solid fa-check-circle"></i>
                     <span id="btnPosChargeText">Charge &#8377;0 &amp; Print Bill</span>
                 </button>
 
@@ -354,15 +382,41 @@
         </div>
 
         <!-- Receipt Action Buttons (Hidden on Print) -->
-        <div class="grid grid-cols-2 gap-2 pt-2 no-print">
-            <button type="button" onclick="window.print()" class="btn-dark py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow">
-                <i class="fa-solid fa-print"></i> <span>Print Receipt</span>
-            </button>
-            <button type="button" onclick="closeReceiptModal()" class="btn-gold py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow">
-                <i class="fa-solid fa-plus"></i> <span>Next Customer</span>
-            </button>
+        <div class="space-y-2 pt-2 no-print">
+            <a id="rcptWhatsAppLink" href="#" target="_blank" class="btn-wa w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp text-sm"></i> <span>Send Bill on WhatsApp</span>
+            </a>
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="window.print()" class="btn-dark py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 shadow">
+                    <i class="fa-solid fa-print"></i> <span>Print</span>
+                </button>
+                <a id="rcptInvoiceLink" href="#" target="_blank" class="btn-outline py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-file-invoice"></i> <span>A4 Bill</span>
+                </a>
+                <button type="button" onclick="closeReceiptModal()" class="btn-gold py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 shadow">
+                    <i class="fa-solid fa-plus"></i> <span>Next</span>
+                </button>
+            </div>
         </div>
 
+    </div>
+</div>
+
+<!-- RECENT COUNTER BILLS MODAL -->
+<div id="recentBillsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-brand-border space-y-4 max-h-[85vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-receipt text-brand-gold text-base"></i>
+                <h3 class="font-display font-bold text-brand-dark text-base">Recent Counter Bills</h3>
+            </div>
+            <button type="button" onclick="document.getElementById('recentBillsModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="recentBillsList" class="divide-y divide-brand-border overflow-y-auto pr-1 space-y-2 text-xs flex-1">
+            <div class="py-10 text-center text-gray-400">Loading recent bills...</div>
+        </div>
     </div>
 </div>
 
@@ -513,12 +567,17 @@ function renderRegisterCart() {
 
 function calculatePosTotals() {
     currentSubtotal = registerCart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
-    const discountVal = parseFloat(document.getElementById('posDiscountInput').value) || 0;
+    const discountEl = document.getElementById('posDiscountInput');
+    const discountVal = discountEl ? (parseFloat(discountEl.value) || 0) : 0;
     currentGrandTotal = Math.max(0, currentSubtotal - discountVal);
 
-    document.getElementById('posSubtotalDisplay').innerText = '₹' + Math.round(currentSubtotal);
-    document.getElementById('posGrandTotalDisplay').innerText = '₹' + Math.round(currentGrandTotal);
-    document.getElementById('btnPosChargeText').innerText = `Charge ₹${Math.round(currentGrandTotal)} & Print Bill`;
+    const subtotalEl = document.getElementById('posSubtotalDisplay');
+    const grandTotalEl = document.getElementById('posGrandTotalDisplay');
+    const btnChargeTextEl = document.getElementById('btnPosChargeText');
+
+    if (subtotalEl) subtotalEl.innerText = '₹' + Math.round(currentSubtotal);
+    if (grandTotalEl) grandTotalEl.innerText = '₹' + Math.round(currentGrandTotal);
+    if (btnChargeTextEl) btnChargeTextEl.innerText = `Charge ₹${Math.round(currentGrandTotal)} & Print Bill`;
 
     calculateCashChange();
 }
@@ -552,37 +611,51 @@ function calculateCashChange() {
     document.getElementById('posCashChangeDisplay').innerText = '₹' + Math.round(change);
 }
 
-// Live Search via AJAX
+// Live Search & Catalog Sync via AJAX
 let searchTimeout = null;
-function handlePosSearch(val) {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(async () => {
-        try {
-            const res = await fetch(`{% url 'pos_search_products' %}?q=${encodeURIComponent(val)}`);
-            const data = await res.json();
-            if (data.status === 'success') {
-                renderProductGrid(data.products);
-            }
-        } catch (e) {
-            console.error('POS Search Error:', e);
-        }
-    }, 250);
-}
+let activePosCategoryId = '';
 
-async function filterByCategory(catId) {
-    const pills = document.querySelectorAll('#posCategoryPills .cat-pill');
-    pills.forEach(p => p.classList.remove('bg-brand-dark', 'text-white'));
-    event.target.classList.add('bg-brand-dark', 'text-white');
+async function refreshPosCatalog() {
+    const qInput = document.getElementById('posSearchInput');
+    const q = qInput ? qInput.value : '';
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (activePosCategoryId) params.set('category', activePosCategoryId);
 
     try {
-        const res = await fetch(`{% url 'pos_search_products' %}?category=${encodeURIComponent(catId)}`);
+        const res = await fetch(`{% url 'pos_search_products' %}?${params.toString()}`, {
+            cache: 'no-store'
+        });
         const data = await res.json();
         if (data.status === 'success') {
             renderProductGrid(data.products);
         }
     } catch (e) {
-        console.error('POS Category Filter Error:', e);
+        console.error('POS Catalog Refresh Error:', e);
     }
+}
+
+function handlePosSearch(val) {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        refreshPosCatalog();
+    }, 200);
+}
+
+async function filterByCategory(catId, btnEl) {
+    activePosCategoryId = catId || '';
+    const pills = document.querySelectorAll('#posCategoryPills .cat-pill');
+    pills.forEach(p => {
+        p.classList.remove('bg-brand-dark', 'text-white');
+        p.classList.add('bg-brand-surface', 'text-gray-700');
+    });
+    const targetBtn = btnEl || (typeof event !== 'undefined' ? event.currentTarget || event.target : null);
+    if (targetBtn) {
+        targetBtn.classList.remove('bg-brand-surface', 'text-gray-700');
+        targetBtn.classList.add('bg-brand-dark', 'text-white');
+    }
+
+    await refreshPosCatalog();
 }
 
 function renderProductGrid(products) {
@@ -659,9 +732,11 @@ async function executePosSale() {
     }
 
     const btn = document.getElementById('btnPosCharge');
-    const originalText = btn.innerHTML;
+    const btnIcon = document.getElementById('btnPosChargeIcon');
+    const btnText = document.getElementById('btnPosChargeText');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing Counter Bill...';
+    if (btnIcon) btnIcon.className = 'fa-solid fa-spinner fa-spin';
+    if (btnText) btnText.innerText = 'Processing Counter Bill...';
 
     const radios = document.querySelectorAll('input[name="pos_payment_method"]');
     let paymentMethod = 'IN_STORE_CASH';
@@ -670,6 +745,7 @@ async function executePosSale() {
     const postPayload = {
         customer_name: document.getElementById('posCustomerName').value.trim() || 'Walk-in Customer',
         customer_phone: document.getElementById('posCustomerPhone').value.trim() || '9999999999',
+        customer_email: (document.getElementById('posCustomerEmail')?.value || '').trim(),
         discount_amount: parseFloat(document.getElementById('posDiscountInput').value) || 0,
         payment_method: paymentMethod,
         cart_items: registerCart.map(i => ({
@@ -691,23 +767,108 @@ async function executePosSale() {
             body: JSON.stringify(postPayload)
         });
 
+        if (!res.ok) {
+            let errMsg = `Server error (${res.status}) while generating the bill.`;
+            try {
+                const errData = await res.json();
+                if (errData && errData.message) errMsg = errData.message;
+            } catch (_) {}
+            alert(errMsg);
+            return;
+        }
+
         const data = await res.json();
         if (data.status === 'success') {
             lastCompletedOrderId = data.order_id;
+
+            // Update Today's Sales KPI immediately in header
+            if (typeof data.today_counter_revenue === 'number') {
+                const salesEl = document.getElementById('posTodaySalesDisplay');
+                if (salesEl) salesEl.innerText = '₹' + Math.round(data.today_counter_revenue);
+            }
+            if (typeof data.today_counter_count === 'number') {
+                const countEl = document.getElementById('posTodayCountDisplay');
+                if (countEl) countEl.innerText = `(${data.today_counter_count})`;
+            }
+
             openReceiptModal(data);
             resetRegisterCart();
-            // Refresh search/grid to display newly decremented stocks
-            handlePosSearch(document.getElementById('posSearchInput').value);
+            // Immediately refresh full grid (preserving active category/search & all products)
+            await refreshPosCatalog();
         } else {
             alert(data.message || 'Error completing sale.');
         }
     } catch (err) {
-        console.error(err);
+        console.error('POS Sale Error:', err);
         alert('An unexpected network error occurred while generating the bill.');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = originalText;
+        if (btnIcon) btnIcon.className = 'fa-solid fa-check-circle';
+        if (btnText) btnText.innerText = `Charge ₹${Math.round(currentGrandTotal)} & Print Bill`;
     }
+}
+
+// Quick Discount Chips
+function applyQuickDiscount(mode, val) {
+    const discInp = document.getElementById('posDiscountInput');
+    if (!discInp) return;
+    const subtotal = registerCart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+    if (mode === 'pct') {
+        discInp.value = Math.round((subtotal * val) / 100);
+    } else {
+        discInp.value = val;
+    }
+    calculatePosTotals();
+}
+
+// Quick Cash Tender Buttons
+function setQuickCash(val) {
+    const cashInp = document.getElementById('posCashReceived');
+    if (!cashInp) return;
+    if (val === 'exact') {
+        cashInp.value = Math.round(currentGrandTotal);
+    } else if (val === 'add500') {
+        cashInp.value = (parseFloat(cashInp.value) || 0) + 500;
+    } else {
+        cashInp.value = val;
+    }
+    calculateCashChange();
+}
+
+// Repeat Customer Auto-Fill Lookup
+let customerLookupTimer = null;
+function lookupPosCustomer(rawPhone) {
+    const digits = (rawPhone || '').replace(/\D/g, '');
+    const badge = document.getElementById('posCustomerBadge');
+    if (digits.length < 10) {
+        if (badge) badge.classList.add('hidden');
+        return;
+    }
+    clearTimeout(customerLookupTimer);
+    customerLookupTimer = setTimeout(async () => {
+        try {
+            const res = await fetch(`{% url 'pos_customer_lookup' %}?phone=${encodeURIComponent(digits.slice(-10))}`);
+            const data = await res.json();
+            if (data.status === 'success' && data.found) {
+                const nameInp = document.getElementById('posCustomerName');
+                if (nameInp && (!nameInp.value.trim() || nameInp.value.trim() === 'Walk-in Customer')) {
+                    nameInp.value = data.customer_name;
+                }
+                const emailInp = document.getElementById('posCustomerEmail');
+                if (emailInp && !emailInp.value.trim() && data.customer_email) {
+                    emailInp.value = data.customer_email;
+                }
+                if (badge) {
+                    badge.innerHTML = `<i class="fa-solid fa-user-check text-emerald-600"></i> <span>Repeat Customer: <strong>${escapeHtml(data.customer_name)}</strong> (${data.total_orders} bills &bull; ₹${Math.round(data.total_spent)} spent)</span>`;
+                    badge.classList.remove('hidden');
+                }
+            } else if (badge) {
+                badge.classList.add('hidden');
+            }
+        } catch (e) {
+            console.warn('Customer lookup skipped:', e);
+        }
+    }, 250);
 }
 
 // Receipt Modal Handler
@@ -718,6 +879,7 @@ function openReceiptModal(orderData) {
     document.getElementById('rcptPayment').innerText = orderData.payment_method;
 
     let itemsHtml = '';
+    let waItemsText = '';
     orderData.items.forEach(it => {
         itemsHtml += `
             <div class="flex justify-between items-start">
@@ -725,6 +887,7 @@ function openReceiptModal(orderData) {
                 <div class="font-bold">₹${Math.round(it.total)}</div>
             </div>
         `;
+        waItemsText += `• ${it.quantity}x ${it.name} (${it.size}) - ₹${Math.round(it.total)}\n`;
     });
     document.getElementById('rcptItemsList').innerHTML = itemsHtml;
 
@@ -737,6 +900,22 @@ function openReceiptModal(orderData) {
     }
     document.getElementById('rcptNet').innerText = `₹${Math.round(orderData.total_amount)}`;
 
+    // Wire A4 Invoice & WhatsApp Digital Bill links
+    const invLink = document.getElementById('rcptInvoiceLink');
+    if (invLink) {
+        invLink.href = `/order/${encodeURIComponent(orderData.order_id)}/invoice/`;
+    }
+    const waLink = document.getElementById('rcptWhatsAppLink');
+    if (waLink) {
+        const cleanPhone = (orderData.customer_phone || '').replace(/\D/g, '');
+        const waMsg = `Namaste ${orderData.customer_name}! Thank you for shopping at *Sadguru Krupa Menswear, Ahilyanagar*.\n\n*Bill No:* #${orderData.order_id}\n*Date:* ${orderData.created_at}\n*Payment:* ${orderData.payment_method}\n\n*Items:*\n${waItemsText}\n*Net Paid:* ₹${Math.round(orderData.total_amount)}\n\n7-day exchange available with this bill. Visit again!`;
+        if (cleanPhone.length === 10 && cleanPhone !== '9999999999') {
+            waLink.href = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(waMsg)}`;
+        } else {
+            waLink.href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        }
+    }
+
     document.getElementById('thermalReceiptModal').classList.remove('hidden');
 }
 
@@ -744,7 +923,64 @@ function closeReceiptModal() {
     document.getElementById('thermalReceiptModal').classList.add('hidden');
     document.getElementById('posCustomerName').value = '';
     document.getElementById('posCustomerPhone').value = '';
+    const emailInp = document.getElementById('posCustomerEmail');
+    if (emailInp) emailInp.value = '';
+    const badge = document.getElementById('posCustomerBadge');
+    if (badge) badge.classList.add('hidden');
     document.getElementById('posSearchInput').focus();
+}
+
+// Recent Counter Bills Drawer / Modal
+let cachedRecentBills = [];
+async function openRecentBillsModal() {
+    const modal = document.getElementById('recentBillsModal');
+    const listEl = document.getElementById('recentBillsList');
+    if (!modal || !listEl) return;
+    modal.classList.remove('hidden');
+    listEl.innerHTML = '<div class="py-10 text-center text-gray-400"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Loading recent bills...</div>';
+
+    try {
+        const res = await fetch("{% url 'pos_recent_bills' %}", { cache: 'no-store' });
+        const data = await res.json();
+        if (data.status === 'success' && data.bills.length > 0) {
+            cachedRecentBills = data.bills;
+            let html = '';
+            data.bills.forEach((b, idx) => {
+                html += `
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-bold text-brand-dark">#${b.order_id}</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">${b.payment_method}</span>
+                            </div>
+                            <div class="text-[11px] text-gray-600 truncate mt-0.5">
+                                <strong>${escapeHtml(b.customer_name)}</strong> &bull; ${b.created_at}
+                            </div>
+                            <div class="text-[10px] text-gray-400 truncate">${b.items.map(i => `${i.quantity}x ${i.name} (${i.size})`).join(', ')}</div>
+                        </div>
+                        <div class="text-right shrink-0 space-y-1">
+                            <div class="font-extrabold text-brand-dark text-sm">₹${Math.round(b.total_amount)}</div>
+                            <button type="button" onclick="reprintRecentBill(${idx})" class="btn-dark px-2.5 py-1 rounded-lg text-[10px] font-bold">
+                                <i class="fa-solid fa-receipt"></i> Receipt
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            listEl.innerHTML = html;
+        } else {
+            listEl.innerHTML = '<div class="py-10 text-center text-gray-400">No counter bills recorded yet.</div>';
+        }
+    } catch (e) {
+        listEl.innerHTML = '<div class="py-10 text-center text-red-500">Error loading recent bills.</div>';
+    }
+}
+
+function reprintRecentBill(idx) {
+    const bill = cachedRecentBills[idx];
+    if (!bill) return;
+    document.getElementById('recentBillsModal').classList.add('hidden');
+    openReceiptModal(bill);
 }
 
 /* ==========================================================================

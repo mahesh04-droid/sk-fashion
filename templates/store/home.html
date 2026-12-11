@@ -1,182 +1,419 @@
 {% extends 'base.html' %}
-{% block title %}Sadguru Krupa - Everything For Mens | Ahilyanagar's Top Menswear{% endblock %}
+{% block title %}Sadguru Krupa - Everything For Mens | Ahilyanagar's Premier Menswear{% endblock %}
 {% block content %}
 
-<!-- HERO -->
-<section class="relative overflow-hidden" style="background:linear-gradient(135deg,#0d0d0d 0%,#1a1400 40%,#0d0d0d 100%);min-height:560px;">
-    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(184,134,43,.12) 0%,transparent 70%);"></div>
-    <div class="absolute inset-0 pointer-events-none opacity-10" style="background-image:radial-gradient(circle,#b8862b 1px,transparent 1px);background-size:32px 32px;"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="text-center lg:text-left space-y-7">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border" style="background:rgba(184,134,43,.1);border-color:rgba(184,134,43,.3);">
-                    <i class="fa-solid fa-crown" style="color:#d4a843;font-size:10px;"></i>
-                    <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d4a843;">Ahilyanagar's Exclusive Menswear Hub</span>
+<!-- MODERN CLEAN HERO SECTION -->
+<section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Left Headline & CTA (7 cols) -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <!-- Location Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                    <i class="fa-solid fa-crown text-amber-600 text-[11px]"></i>
+                    <span>Ahilyanagar's Premier Menswear Showroom</span>
                 </div>
-                <h1 class="font-display text-white leading-tight" style="font-size:clamp(2rem,5vw,3.5rem);font-weight:800;">
-                    Upgrade Your Look<br>With <span style="background:linear-gradient(135deg,#d4a843,#f0c870,#b8862b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Premium Menswear</span>
+                
+                <!-- Main Title -->
+                <h1 class="font-display font-extrabold text-neutral-900 leading-[1.15] tracking-tight text-3xl sm:text-4xl lg:text-5xl">
+                    Refined Style &amp; Fit,<br>
+                    <span class="text-neutral-900">Crafted For The Modern Man.</span>
                 </h1>
-                <p class="text-gray-300 leading-relaxed max-w-xl mx-auto lg:mx-0" style="font-size:15px;">
-                    Explore high-grade formal shirts, casual linen, stretch denim, and festival kurtas. Visit our showroom at <strong class="text-white">Delhi Gate, Sarjepura</strong> or order online.
+                
+                <!-- Subtitle -->
+                <p class="text-neutral-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Discover premium cotton shirts, relaxed linen, engineered stretch denim, tailored formal trousers, and festive ethnic kurtas. Visit our flagship showroom at <strong class="text-neutral-900 font-semibold">Delhi Gate, Sarjepura</strong> or order online with express home delivery.
                 </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="{% url 'product_list' %}" class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm shadow-lg"><span>Explore Collection</span><i class="fa-solid fa-arrow-right text-xs"></i></a>
-                    <a href="{% url 'store_locator' %}" class="btn-outline w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm" style="color:#fff;border-color:rgba(255,255,255,.2);">
-                        <i class="fa-solid fa-location-dot" style="color:#d4a843;"></i><span>Showroom Directions</span>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                    <a href="{% url 'product_list' %}" class="btn-dark w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold shadow-sm">
+                        <span>Explore Collection</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="{% url 'store_locator' %}" class="btn-outline w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold">
+                        <i class="fa-solid fa-location-dot text-amber-600"></i>
+                        <span>Showroom Directions</span>
                     </a>
                 </div>
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t" style="border-color:rgba(255,255,255,.08);">
-                    <div><div class="font-display font-bold" style="font-size:1.5rem;color:#d4a843;">100%</div><div class="text-gray-400 mt-0.5" style="font-size:11px;">Fine Grade Cotton</div></div>
-                    <div><div class="text-white font-display font-bold" style="font-size:1.5rem;">4.8 &#9733;</div><div class="text-gray-400 mt-0.5" style="font-size:11px;">Customer Rating</div></div>
-                    <div><div class="font-display font-bold" style="font-size:1.5rem;color:#d4a843;">Delhi Gate</div><div class="text-gray-400 mt-0.5" style="font-size:11px;">City Landmark</div></div>
-                </div>
-            </div>
-            <div class="flex justify-center">
-                <div class="relative w-full max-w-sm sm:max-w-md">
-                    <div class="absolute -inset-2 rounded-3xl blur-3xl opacity-25" style="background:linear-gradient(135deg,#b8862b,#d4a843);"></div>
-                    <div class="relative rounded-2xl overflow-hidden border shadow-2xl" style="border-color:rgba(255,255,255,.08);aspect-ratio:3/4;">
-                        <img src="{% if banners %}{{ banners.first.banner_image }}{% else %}https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80{% endif %}" alt="Sadguru Krupa" class="w-full h-full object-cover object-top hover:scale-105 transition duration-700">
-                        <div class="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between gap-3" style="background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 100%);padding-top:40px;">
-                            <div>
-                                <span class="block font-bold" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d4a843;">{% if banners %}{{ banners.first.badge }}{% else %}Festive &amp; Wedding Range{% endif %}</span>
-                                <span class="block text-white font-bold" style="font-size:14px;">{% if banners %}{{ banners.first.title }}{% else %}Designer Suits &amp; Kurtas{% endif %}</span>
-                                <span class="block text-gray-400" style="font-size:11px;">Starting from &#8377;499</span>
-                            </div>
-                            <a href="{% if banners %}{{ banners.first.button_link }}{% else %}{% url 'product_list' %}{% endif %}" class="btn-gold px-4 py-2.5 rounded-xl text-xs flex-shrink-0">View &#8594;</a>
+                
+                <!-- Key Highlights Strip -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-gray-100 max-w-lg mx-auto lg:mx-0">
+                    <div class="text-center lg:text-left">
+                        <div class="font-bold text-lg sm:text-xl text-neutral-950 font-display">100%</div>
+                        <div class="text-xs text-neutral-500 font-medium">Genuine Cotton</div>
+                    </div>
+                    <div class="text-center lg:text-left border-x border-gray-100 px-2">
+                        <div class="font-bold text-lg sm:text-xl text-amber-700 font-display flex items-center justify-center lg:justify-start gap-1">
+                            <span>4.8</span>
+                            <i class="fa-solid fa-star text-amber-500 text-xs"></i>
                         </div>
-
+                        <div class="text-xs text-neutral-500 font-medium">Customer Rating</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="font-bold text-lg sm:text-xl text-neutral-950 font-display">Delhi Gate</div>
+                        <div class="text-xs text-neutral-500 font-medium">Ahilyanagar Hub</div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- TRUST BAR -->
-<section class="bg-white border-b border-brand-border py-7">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#fdf3e3;"><i class="fa-solid fa-truck-fast" style="color:#b8862b;font-size:20px;"></i></div><div><div class="font-bold text-sm text-brand-dark">Pan-India Delivery</div><div class="text-xs text-gray-500">Fast dispatch to your door</div></div></div>
-            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#f0fdf4;"><i class="fa-solid fa-shield-halved" style="color:#16a34a;font-size:20px;"></i></div><div><div class="font-bold text-sm text-brand-dark">100% Secure Checkout</div><div class="text-xs text-gray-500">UPI, Cards &amp; NetBanking</div></div></div>
-            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#eff6ff;"><i class="fa-solid fa-store" style="color:#3b82f6;font-size:20px;"></i></div><div><div class="font-bold text-sm text-brand-dark">Physical Showroom</div><div class="text-xs text-gray-500">Delhi Gate, Sarjepura</div></div></div>
-            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#faf5ff;"><i class="fa-solid fa-award" style="color:#9333ea;font-size:20px;"></i></div><div><div class="font-bold text-sm text-brand-dark">Premium Quality</div><div class="text-xs text-gray-500">Curated Mens Fashion</div></div></div>
-        </div>
-    </div>
-</section>
-
-<!-- CATEGORIES -->
-<section class="py-16 bg-brand-surface">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-10">
-            <div><div class="section-label mb-2">Everything For Mens</div><h2 class="font-display font-bold text-brand-dark" style="font-size:clamp(1.5rem,3vw,2rem);">Shop By Category</h2><div class="gold-line mt-3"></div></div>
-            <a href="{% url 'product_list' %}" class="btn-outline px-5 py-2.5 rounded-xl text-sm">View Full Catalog <i class="fa-solid fa-arrow-right text-xs"></i></a>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {% for cat in categories %}
-            <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="cat-card group bg-white rounded-2xl p-5 border border-brand-border text-center flex flex-col items-center gap-3">
-                <div class="w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300" style="background:#fdf3e3;">
-                    <i class="fa-solid fa-{{ cat.icon|default:'shirt' }}" style="color:#b8862b;font-size:26px;"></i>
+            <!-- Right Hero Visual Card (5 cols) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md">
+                    <!-- Subtle ambient shadow -->
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-amber-200/40 to-neutral-200/50 rounded-2xl blur-lg opacity-70"></div>
+                    
+                    <div class="relative clean-card overflow-hidden shadow-md">
+                        <div class="aspect-[3/4] w-full bg-neutral-100 overflow-hidden relative">
+                            <img src="{% if banners %}{{ banners.first.banner_image }}{% else %}https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80{% endif %}" 
+                                 alt="Sadguru Krupa Menswear" 
+                                 class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                            
+                            <!-- Floating Overlay Card -->
+                            <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end justify-between text-white">
+                                <div>
+                                    <span class="inline-block text-[10px] font-bold tracking-wider uppercase bg-amber-500 text-neutral-950 px-2 py-0.5 rounded font-mono mb-1">
+                                        {% if banners %}{{ banners.first.badge }}{% else %}Festive &amp; Wedding 2026{% endif %}
+                                    </span>
+                                    <h3 class="font-bold text-sm sm:text-base leading-tight">
+                                        {% if banners %}{{ banners.first.title }}{% else %}Designer Menswear Collection{% endif %}
+                                    </h3>
+                                    <p class="text-xs text-neutral-300 mt-0.5">Starting at ₹499 • Ahilyanagar</p>
+                                </div>
+                                <a href="{% if banners %}{{ banners.first.button_link }}{% else %}{% url 'product_list' %}{% endif %}" 
+                                   class="btn-dark text-xs px-3.5 py-2 rounded-lg flex-shrink-0 shadow">
+                                    Shop <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div><div class="font-bold text-brand-dark text-sm group-hover:text-brand-gold transition-colors">{{ cat.name }}</div><div class="text-gray-400 mt-0.5" style="font-size:10px;">Explore &#8594;</div></div>
-            </a>
-            {% empty %}<div class="col-span-full text-center text-gray-400 py-10">Categories loading...</div>{% endfor %}
+            </div>
+
         </div>
     </div>
 </section>
 
-<!-- FEATURED PRODUCTS -->
-<section class="py-16 bg-white border-t border-brand-border">
+<!-- CATEGORIES GRID -->
+<section class="py-12 sm:py-16 bg-neutral-50 border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-10">
-            <div><div class="section-label mb-2">Handpicked Collection</div><h2 class="font-display font-bold text-brand-dark" style="font-size:clamp(1.5rem,3vw,2rem);">Trending In Ahilyanagar</h2><div class="gold-line mt-3"></div></div>
-            <a href="{% url 'product_list' %}" class="btn-outline px-5 py-2.5 rounded-xl text-sm">Browse All <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-8">
+            <div>
+                <span class="text-[11px] font-bold text-amber-700 uppercase tracking-widest block mb-1">Curation</span>
+                <h2 class="font-display font-bold text-neutral-900 text-2xl sm:text-3xl">Shop By Category</h2>
+            </div>
+            <a href="{% url 'product_list' %}" class="text-xs font-bold text-neutral-900 hover:text-amber-700 flex items-center gap-1.5 transition-colors">
+                <span>View Full Catalog</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
         </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+            {% for cat in categories %}
+            <a href="{% url 'product_list' %}?category={{ cat.slug }}" 
+               class="clean-card p-5 text-center flex flex-col items-center gap-3 group hover:border-neutral-900">
+                <div class="w-14 h-14 rounded-full bg-neutral-100 flex items-center justify-center group-hover:bg-neutral-950 group-hover:text-amber-400 transition-colors duration-200">
+                    <i class="fa-solid fa-{{ cat.icon|default:'shirt' }} text-xl text-neutral-700 group-hover:text-amber-400 transition-colors"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xs sm:text-sm text-neutral-900 group-hover:text-neutral-950 transition-colors">{{ cat.name }}</h3>
+                    <span class="text-[11px] text-neutral-400 font-medium block mt-0.5 group-hover:text-amber-700">Explore &rarr;</span>
+                </div>
+            </a>
+            {% empty %}
+            <div class="col-span-full text-center text-neutral-400 py-8">Categories loading...</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS / TRENDING -->
+<section class="py-12 sm:py-16 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-8">
+            <div>
+                <span class="text-[11px] font-bold text-amber-700 uppercase tracking-widest block mb-1">Handpicked</span>
+                <h2 class="font-display font-bold text-neutral-900 text-2xl sm:text-3xl">Trending in Ahilyanagar</h2>
+            </div>
+            <a href="{% url 'product_list' %}" class="btn-outline px-4 py-2 rounded-lg text-xs font-semibold">
+                Browse All Trending &rarr;
+            </a>
+        </div>
+
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             {% for product in featured_products %}
-            <div class="product-card flex flex-col">
-                <div class="relative overflow-hidden" style="aspect-ratio:3/4;background:#f7f5f2;">
-                    <a href="{% url 'product_detail' slug=product.slug %}"><img src="{{ product.main_image }}" alt="{{ product.name }}" class="card-img w-full h-full object-cover object-top"></a>
-                    {% if product.discount_percentage > 0 %}<span class="badge-off">{{ product.discount_percentage }}% OFF</span>{% endif %}
+            <div class="product-card flex flex-col group">
+                <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100">
+                    <a href="{% url 'product_detail' slug=product.slug %}" class="block w-full h-full">
+                        <img src="{{ product.main_image }}" alt="{{ product.name }}" class="card-img w-full h-full object-cover object-top">
+                    </a>
+                    
+                    {% if product.discount_percentage > 0 %}
+                    <span class="badge-off absolute top-2.5 left-2.5 shadow-sm">{{ product.discount_percentage }}% OFF</span>
+                    {% endif %}
+                    
                     <button type="button" 
                             onclick="toggleWishlist(event, {{ product.id }})" 
                             data-product-id="{{ product.id }}"
-                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow flex items-center justify-center transition-all hover:scale-110 z-10 {% if product.id in wishlist_ids %}text-red-500{% else %}text-gray-400 hover:text-red-500{% endif %}"
+                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow flex items-center justify-center transition-all hover:scale-110 z-10 {% if product.id in wishlist_ids %}text-red-600{% else %}text-gray-400 hover:text-red-600{% endif %}"
                             title="Save to Wishlist">
-                        <i class="{% if product.id in wishlist_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart text-sm"></i>
+                        <i class="{% if product.id in wishlist_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart text-xs"></i>
                     </button>
-                    <span class="badge-fit" style="top:auto;bottom:10px;right:10px;">{{ product.fit }}</span>
+                    
+                    <span class="badge-fit absolute bottom-2.5 right-2.5">{{ product.fit }}</span>
                 </div>
-                <div class="p-4 flex flex-col flex-grow">
-                    <span class="section-label mb-1" style="font-size:9px;">{{ product.category.name }}</span>
-                    <a href="{% url 'product_detail' slug=product.slug %}" class="font-bold text-brand-dark hover:text-brand-gold transition-colors line-clamp-1" style="font-size:14px;">{{ product.name }}</a>
-                    <p class="text-gray-400 mt-0.5 line-clamp-1" style="font-size:11px;">{{ product.fabric }}</p>
-                    <div class="mt-auto pt-4">
-                        <div class="flex items-baseline gap-2 mb-3">
-                            <span class="font-extrabold text-brand-dark" style="font-size:17px;">&#8377;{{ product.discount_price }}</span>
-                            {% if product.price > product.discount_price %}<span class="line-through text-gray-400" style="font-size:12px;">&#8377;{{ product.price }}</span>{% endif %}
+
+                <div class="p-3.5 sm:p-4 flex flex-col flex-grow">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 mb-0.5">{{ product.category.name }}</span>
+                    <a href="{% url 'product_detail' slug=product.slug %}" class="font-bold text-neutral-900 text-xs sm:text-sm hover:text-neutral-600 transition-colors truncate">
+                        {{ product.name }}
+                    </a>
+                    <p class="text-[11px] text-neutral-500 truncate mt-0.5">{{ product.fabric }}</p>
+                    
+                    <div class="mt-auto pt-3">
+                        <div class="flex items-baseline gap-2 mb-2.5">
+                            <span class="font-extrabold text-neutral-950 text-sm sm:text-base">₹{{ product.discount_price|floatformat:0 }}</span>
+                            {% if product.price > product.discount_price %}
+                            <span class="line-through text-neutral-400 text-xs">₹{{ product.price|floatformat:0 }}</span>
+                            {% endif %}
                         </div>
-                        <div>
-                            <a href="{% url 'product_detail' slug=product.slug %}" class="btn-dark w-full text-xs py-2.5 px-3 rounded-xl text-center justify-center flex items-center gap-1.5 font-bold">Select Size &amp; Buy <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
-                        </div>
+                        <a href="{% url 'product_detail' slug=product.slug %}" class="btn-dark w-full text-xs py-2 px-3 rounded-lg text-center font-semibold">
+                            Select Size &amp; Buy &rarr;
+                        </a>
                     </div>
                 </div>
             </div>
-            {% empty %}<div class="col-span-full text-center text-gray-400 py-16"><i class="fa-solid fa-shirt text-5xl mb-4 block" style="color:#e5e0d8;"></i>No products yet.</div>{% endfor %}
+            {% empty %}
+            <div class="col-span-full text-center text-neutral-400 py-12">
+                <i class="fa-solid fa-shirt text-4xl mb-3 text-neutral-300"></i>
+                <p>No featured products found.</p>
+            </div>
+            {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- SHOWROOM SPOTLIGHT -->
-<section class="py-16 relative overflow-hidden" style="background:linear-gradient(135deg,#0d0d0d 0%,#1a1a0a 100%);">
-    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 50% 60% at 20% 50%,rgba(184,134,43,.10) 0%,transparent 70%);"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div class="space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border" style="background:rgba(184,134,43,.1);border-color:rgba(184,134,43,.3);">
-                    <i class="fa-solid fa-map-pin" style="color:#d4a843;font-size:10px;"></i>
-                    <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d4a843;">Direct Showroom</span>
-                </div>
-                <h2 class="font-display text-white font-bold" style="font-size:clamp(1.6rem,3.5vw,2.4rem);">Visit Our Ahilyanagar Store</h2>
-                <p class="text-gray-300 leading-relaxed" style="font-size:14px;">Experience premium fabrics, perfect fits, and personal styling advice at our flagship outlet.</p>
-                <div class="rounded-2xl p-5 border space-y-4" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);">
-                    <div class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-0.5 flex-shrink-0" style="color:#d4a843;font-size:14px;"></i><div><strong class="block text-white font-bold" style="font-size:14px;">Sadguru Krupa</strong><p class="text-gray-400 mt-0.5" style="font-size:12px;">Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura city, Ahilyanagar (Ahmednagar), Maharashtra 414001</p></div></div>
-                    <div class="flex items-center gap-3 text-gray-400 pt-3 border-t" style="border-color:rgba(255,255,255,.08);font-size:12px;"><i class="fa-regular fa-clock" style="color:#d4a843;"></i><span>Open 7 Days: 10:00 AM &ndash; 10:00 PM</span></div>
-                    <div class="flex items-center gap-3 text-gray-400" style="font-size:12px;"><i class="fa-solid fa-phone" style="color:#d4a843;font-size:11px;"></i><a href="tel:{{ store_settings.PHONE }}" class="hover:text-brand-gold2 transition-colors font-bold" style="color:#d4a843;">{{ store_settings.PHONE }}</a></div>
-                </div>
-                <div class="flex flex-wrap gap-3">
-                    <a href="https://maps.google.com/?q=Delhi+Gate+Sarjepura+Ahmednagar" target="_blank" class="btn-gold px-6 py-3 rounded-xl text-sm"><i class="fa-solid fa-diamond-turn-right"></i> Open Google Maps</a>
-                    <a href="tel:{{ store_settings.PHONE }}" class="btn-outline px-6 py-3 rounded-xl text-sm" style="color:#fff;border-color:rgba(255,255,255,.2);"><i class="fa-solid fa-phone"></i> Call Store Now</a>
-                </div>
-            </div>
-            <div class="rounded-2xl overflow-hidden border shadow-2xl" style="aspect-ratio:16/10;border-color:rgba(255,255,255,.1);background:#1a1a1a;">
-                <iframe src="{{ store_settings.MAP_EMBED_URL }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="py-16 bg-brand-surface border-t border-brand-border">
+<!-- NEW ARRIVALS SECTION -->
+{% if new_arrivals %}
+<section class="py-12 sm:py-16 bg-neutral-50 border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-lg mx-auto mb-12">
-            <div class="section-label mb-2">Customer Love</div>
-            <h2 class="font-display font-bold text-brand-dark" style="font-size:clamp(1.5rem,3vw,2rem);">What Ahilyanagar Says</h2>
-            <div class="gold-line mt-3 mx-auto"></div>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-8">
+            <div>
+                <span class="text-[11px] font-bold text-amber-700 uppercase tracking-widest block mb-1">Just Landed</span>
+                <h2 class="font-display font-bold text-neutral-900 text-2xl sm:text-3xl">Fresh New Arrivals</h2>
+            </div>
+            <a href="{% url 'product_list' %}?sort=newest" class="btn-outline px-4 py-2 rounded-lg text-xs font-semibold">
+                Explore All New &rarr;
+            </a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {% for review in reviews %}
-            <div class="bg-white rounded-2xl p-6 border border-brand-border shadow-sm flex flex-col">
-                <div>
-                    <div class="flex items-center gap-1 mb-4" style="color:#d4a843;">{% for i in "12345" %}<i class="fa-solid fa-star" style="font-size:13px;"></i>{% endfor %}</div>
-                    <p class="text-gray-600 leading-relaxed italic" style="font-size:14px;">"{{ review.comment }}"</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {% for product in new_arrivals %}
+            <div class="product-card flex flex-col group">
+                <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100">
+                    <a href="{% url 'product_detail' slug=product.slug %}" class="block w-full h-full">
+                        <img src="{{ product.main_image }}" alt="{{ product.name }}" class="card-img w-full h-full object-cover object-top">
+                    </a>
+                    
+                    <span class="badge-off absolute top-2.5 left-2.5 shadow-sm bg-neutral-900 text-white">NEW</span>
+                    
+                    <button type="button" 
+                            onclick="toggleWishlist(event, {{ product.id }})" 
+                            data-product-id="{{ product.id }}"
+                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow flex items-center justify-center transition-all hover:scale-110 z-10 {% if product.id in wishlist_ids %}text-red-600{% else %}text-gray-400 hover:text-red-600{% endif %}"
+                            title="Save to Wishlist">
+                        <i class="{% if product.id in wishlist_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart text-xs"></i>
+                    </button>
+                    
+                    <span class="badge-fit absolute bottom-2.5 right-2.5">{{ product.fit }}</span>
                 </div>
-                <div class="mt-5 pt-4 border-t border-brand-border flex items-center justify-between">
-                    <div><div class="font-bold text-brand-dark" style="font-size:13px;">{{ review.customer_name }}</div><div class="text-gray-400" style="font-size:11px;">{{ review.city }}</div></div>
-                    <span class="flex items-center gap-1 text-green-700 bg-green-50 px-2.5 py-1 rounded-full font-semibold" style="font-size:10px;"><i class="fa-solid fa-check" style="font-size:8px;"></i> Verified</span>
+
+                <div class="p-3.5 sm:p-4 flex flex-col flex-grow">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 mb-0.5">{{ product.category.name }}</span>
+                    <a href="{% url 'product_detail' slug=product.slug %}" class="font-bold text-neutral-900 text-xs sm:text-sm hover:text-neutral-600 transition-colors truncate">
+                        {{ product.name }}
+                    </a>
+                    <p class="text-[11px] text-neutral-500 truncate mt-0.5">{{ product.fabric }}</p>
+                    
+                    <div class="mt-auto pt-3">
+                        <div class="flex items-baseline gap-2 mb-2.5">
+                            <span class="font-extrabold text-neutral-950 text-sm sm:text-base">₹{{ product.discount_price|floatformat:0 }}</span>
+                            {% if product.price > product.discount_price %}
+                            <span class="line-through text-neutral-400 text-xs">₹{{ product.price|floatformat:0 }}</span>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'product_detail' slug=product.slug %}" class="btn-dark w-full text-xs py-2 px-3 rounded-lg text-center font-semibold">
+                            Select Size &amp; Buy &rarr;
+                        </a>
+                    </div>
                 </div>
             </div>
-            {% empty %}<div class="col-span-full text-center text-gray-400 py-10">Reviews will appear here.</div>{% endfor %}
+            {% endfor %}
         </div>
     </div>
 </section>
+{% endif %}
+
+<!-- BESTSELLERS SECTION -->
+{% if bestsellers %}
+<section class="py-12 sm:py-16 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-8">
+            <div>
+                <span class="text-[11px] font-bold text-amber-700 uppercase tracking-widest block mb-1">Most Loved</span>
+                <h2 class="font-display font-bold text-neutral-900 text-2xl sm:text-3xl">Showroom Bestsellers</h2>
+            </div>
+            <a href="{% url 'product_list' %}" class="btn-outline px-4 py-2 rounded-lg text-xs font-semibold">
+                Shop Bestsellers &rarr;
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {% for product in bestsellers %}
+            <div class="product-card flex flex-col group">
+                <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100">
+                    <a href="{% url 'product_detail' slug=product.slug %}" class="block w-full h-full">
+                        <img src="{{ product.main_image }}" alt="{{ product.name }}" class="card-img w-full h-full object-cover object-top">
+                    </a>
+                    
+                    <span class="badge-off absolute top-2.5 left-2.5 shadow-sm bg-amber-600 text-white">BESTSELLER</span>
+                    
+                    <button type="button" 
+                            onclick="toggleWishlist(event, {{ product.id }})" 
+                            data-product-id="{{ product.id }}"
+                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow flex items-center justify-center transition-all hover:scale-110 z-10 {% if product.id in wishlist_ids %}text-red-600{% else %}text-gray-400 hover:text-red-600{% endif %}"
+                            title="Save to Wishlist">
+                        <i class="{% if product.id in wishlist_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart text-xs"></i>
+                    </button>
+                    
+                    <span class="badge-fit absolute bottom-2.5 right-2.5">{{ product.fit }}</span>
+                </div>
+
+                <div class="p-3.5 sm:p-4 flex flex-col flex-grow">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 mb-0.5">{{ product.category.name }}</span>
+                    <a href="{% url 'product_detail' slug=product.slug %}" class="font-bold text-neutral-900 text-xs sm:text-sm hover:text-neutral-600 transition-colors truncate">
+                        {{ product.name }}
+                    </a>
+                    <p class="text-[11px] text-neutral-500 truncate mt-0.5">{{ product.fabric }}</p>
+                    
+                    <div class="mt-auto pt-3">
+                        <div class="flex items-baseline gap-2 mb-2.5">
+                            <span class="font-extrabold text-neutral-950 text-sm sm:text-base">₹{{ product.discount_price|floatformat:0 }}</span>
+                            {% if product.price > product.discount_price %}
+                            <span class="line-through text-neutral-400 text-xs">₹{{ product.price|floatformat:0 }}</span>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'product_detail' slug=product.slug %}" class="btn-dark w-full text-xs py-2 px-3 rounded-lg text-center font-semibold">
+                            Select Size &amp; Buy &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- SHOWROOM SPOTLIGHT (AHILYANAGAR DELHI GATE) -->
+<section class="py-14 sm:py-18 bg-neutral-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-amber-400 text-xs font-semibold">
+                    <i class="fa-solid fa-store text-xs"></i>
+                    <span>Visit Our Flagship Outlet</span>
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-4xl leading-tight">
+                    Experience The Fit In Person At Delhi Gate.
+                </h2>
+                <p class="text-neutral-400 text-sm leading-relaxed">
+                    Prefer to feel the premium cotton weave or try tailored sizes before purchasing? Visit our Ahilyanagar retail showroom. Our stylists are on hand 7 days a week.
+                </p>
+
+                <div class="space-y-3.5 bg-neutral-900/80 border border-neutral-800 p-5 rounded-xl text-xs sm:text-sm">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-amber-400 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <strong class="text-white block font-semibold">Sadguru Krupa</strong>
+                            <span class="text-neutral-400">Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura, Ahilyanagar 414001</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 pt-2 border-t border-neutral-800/80 text-neutral-400">
+                        <i class="fa-regular fa-clock text-amber-400 flex-shrink-0"></i>
+                        <span>Showroom Hours: 10:00 AM – 10:00 PM (All 7 Days)</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-neutral-400">
+                        <i class="fa-solid fa-phone text-amber-400 flex-shrink-0"></i>
+                        <a href="tel:{{ store_settings.PHONE }}" class="hover:text-amber-400 font-semibold">{{ store_settings.PHONE }}</a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="{% url 'store_locator' %}" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                        <span>Get Directions</span>
+                    </a>
+                    <a href="tel:{{ store_settings.PHONE }}" class="btn-outline bg-transparent text-white border-neutral-700 hover:bg-neutral-900 hover:border-neutral-600 px-5 py-3 rounded-xl text-xs sm:text-sm">
+                        <i class="fa-solid fa-phone text-amber-400"></i>
+                        <span>Call Store</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-xl aspect-[16/10] bg-neutral-900">
+                    <iframe src="{{ store_settings.MAP_EMBED_URL }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMER REVIEWS SECTION -->
+<section class="py-14 sm:py-18 bg-neutral-50 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="text-[11px] font-bold text-amber-700 uppercase tracking-widest block mb-1">Testimonials</span>
+            <h2 class="font-display font-bold text-neutral-900 text-2xl sm:text-3xl">What Ahilyanagar Says</h2>
+            <p class="text-xs sm:text-sm text-neutral-500 mt-2">Real feedback from gentlemen wearing Sadguru Krupa menswear.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {% for review in reviews %}
+            <div class="clean-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-amber-500 text-xs mb-3">
+                        {% for i in "12345" %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    </div>
+                    {% if review.headline %}
+                    <h4 class="font-bold text-neutral-900 text-sm mb-1.5 leading-snug">"{{ review.headline }}"</h4>
+                    {% endif %}
+                    <p class="text-neutral-600 text-xs leading-relaxed italic">
+                        "{{ review.comment }}"
+                    </p>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-neutral-900 text-xs">{{ review.customer_name }}</div>
+                        <div class="text-[11px] text-neutral-400">{{ review.city }}</div>
+                    </div>
+                    {% if review.is_verified %}
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="fa-solid fa-check text-[8px]"></i> Verified
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center text-neutral-400 py-8">Customer reviews will appear here.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 {% endblock %}

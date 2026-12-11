@@ -1,82 +1,126 @@
 {% extends 'base.html' %}
-{% block title %}Sign In | Sadguru Krupa Ahilyanagar{% endblock %}
+{% block title %}Sign In | Sadguru Krupa Menswear Ahilyanagar{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto px-4 py-12 sm:py-16">
-    <div class="bg-white rounded-3xl border border-brand-border shadow-lg p-6 sm:p-8 space-y-6">
-        
-        <!-- Header -->
-        <div class="text-center space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center mx-auto text-brand-gold text-xl shadow-sm">
-                <i class="fa-regular fa-user"></i>
-            </div>
-            <h1 class="font-display font-bold text-brand-dark text-2xl">Welcome to Sadguru Krupa</h1>
-            <p class="text-xs text-gray-500">Sign in with your mobile number or email to view your orders and saved fits.</p>
-        </div>
-
-        <!-- Alert messages -->
-        {% if messages %}
-        <div class="space-y-2.5">
-            {% for message in messages %}
-            <div class="p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 {% if message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200{% else %}bg-green-50 text-green-800 border border-green-200{% endif %}">
-                <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation text-red-500{% else %}fa-circle-check text-green-500{% endif %} text-sm shrink-0"></i>
-                <span>{{ message }}</span>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        <!-- Login Form -->
-        <form method="POST" action="{% url 'customer_login' %}" class="space-y-4 text-xs">
-            {% csrf_token %}
-            <input type="hidden" name="next" value="{{ next|default:'' }}">
-
-            <div>
-                <label class="block font-bold text-gray-700 mb-1.5">Mobile Number or Email *</label>
-                <div class="relative">
-                    <i class="fa-solid fa-phone absolute left-3.5 top-3 text-gray-400"></i>
-                    <input type="text" name="identifier" value="{{ identifier|default:'' }}" required placeholder="e.g. 9876543210 or name@example.com"
-                           class="inp w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-xs transition-all focus:bg-white focus:border-brand-gold">
+<div class="min-h-[75vh] flex items-center justify-center py-12 px-4 bg-neutral-50">
+    <div class="w-full max-w-md">
+        <div class="clean-card bg-white p-8 sm:p-10 shadow-sm space-y-6">
+            
+            <!-- SK Brand Monogram -->
+            <div class="flex justify-center">
+                <div class="w-12 h-12 rounded-xl bg-neutral-900 flex flex-col items-center justify-center text-white shadow-sm">
+                    <span class="font-display font-bold text-amber-400 text-base leading-none">SK</span>
+                    <span class="w-4 h-0.5 bg-amber-400 rounded-full mt-1"></span>
                 </div>
             </div>
 
-            <div>
-                <div class="flex items-center justify-between mb-1.5">
-                    <label class="block font-bold text-gray-700">Password *</label>
-                    <a href="tel:{{ store_settings.PHONE }}" class="text-brand-gold hover:underline text-[11px] font-semibold" title="Call store support for password reset">Need help?</a>
-                </div>
-                <div class="relative">
-                    <i class="fa-solid fa-lock absolute left-3.5 top-3 text-gray-400"></i>
-                    <input type="password" name="password" required placeholder="Enter your password"
-                           class="inp w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-xs transition-all focus:bg-white focus:border-brand-gold">
-                </div>
+            <!-- Title & Subtitle -->
+            <div class="text-center space-y-1">
+                <h1 class="font-display font-bold text-neutral-900 text-xl sm:text-2xl">Welcome Back</h1>
+                <p class="text-xs text-neutral-500">Sign in with your mobile number or email address</p>
             </div>
 
-            <button type="submit" class="btn-dark w-full py-3.5 rounded-xl text-xs font-bold shadow-md cursor-pointer mt-2 flex items-center justify-center gap-2">
-                <span>Sign In to Account</span>
-                <i class="fa-solid fa-arrow-right text-[11px]"></i>
-            </button>
-        </form>
+            <!-- Sign In / Create Account Tabs -->
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-neutral-100 border border-gray-200 text-xs">
+                <span class="py-2 rounded-lg bg-neutral-900 text-white font-bold text-center shadow-sm">
+                    Sign In
+                </span>
+                <a href="{% url 'customer_register' %}{% if next %}?next={{ next|urlencode }}{% endif %}"
+                   class="py-2 rounded-lg text-neutral-600 hover:text-neutral-900 font-semibold text-center transition-colors">
+                    Create Account
+                </a>
+            </div>
 
-        <div class="relative flex py-2 items-center">
-            <div class="flex-grow border-t border-brand-border"></div>
-            <span class="flex-shrink mx-3 text-[10px] text-gray-400 uppercase tracking-widest font-bold">New to Sadguru Krupa?</span>
-            <div class="flex-grow border-t border-brand-border"></div>
-        </div>
+            <!-- Form -->
+            <form method="POST" action="{% url 'customer_login' %}" class="space-y-4 text-xs">
+                {% csrf_token %}
+                {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
 
-        <a href="{% url 'customer_register' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="btn-outline w-full py-3 rounded-xl text-xs font-bold text-center block hover:border-brand-gold transition-colors">
-            Create an Account
-        </a>
+                <!-- Mobile Number or Email -->
+                <div>
+                    <label class="block font-semibold text-neutral-700 mb-1.5">Mobile Number or Email *</label>
+                    <input type="text" name="identifier" value="{{ identifier|default:'' }}" required placeholder="e.g. 9876543210 or yourname@gmail.com"
+                           class="inp w-full px-3.5 py-2.5 rounded-lg border border-gray-200 bg-white text-neutral-900">
+                </div>
 
-        <!-- Fast Order Track Link -->
-        <div class="p-3.5 rounded-xl bg-brand-surface border border-brand-border text-center space-y-1">
-            <p class="text-[11px] text-gray-500">Need to track an order without signing in?</p>
-            <a href="{% url 'track_order' %}" class="text-xs font-bold text-brand-gold hover:underline inline-flex items-center gap-1">
-                <span>Track Order by Phone or Order ID</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                <!-- Password -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="font-semibold text-neutral-700">Password *</label>
+                        <a href="{% url 'forgot_password' %}{% if identifier %}?identifier={{ identifier|urlencode }}{% endif %}" class="text-[11px] font-semibold text-amber-700 hover:text-neutral-900 underline underline-offset-2">
+                            Forgot Password?
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="passwordInput" name="password" required placeholder="Enter your password"
+                               class="inp w-full px-3.5 py-2.5 pr-10 rounded-lg border border-gray-200 bg-white text-neutral-900">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700">
+                            <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="flex items-center justify-between pt-0.5">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-neutral-600 select-none">
+                        <input type="checkbox" name="remember_me" checked class="rounded border-gray-300 text-neutral-900 focus:ring-neutral-900">
+                        <span>Keep me signed in (30 days)</span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-1">
+                    <button type="submit" class="btn-dark w-full py-3 rounded-lg text-xs font-bold shadow-sm">
+                        <span>Sign In</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative flex items-center justify-center pt-2">
+                <div class="border-t border-gray-200 w-full"></div>
+                <span class="bg-white px-3 text-[11px] text-neutral-400 font-medium absolute">OR</span>
+            </div>
+
+            <!-- Passwordless Email OTP Button -->
+            <a href="{% url 'customer_otp_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}"
+               class="btn-outline w-full py-2.5 rounded-lg text-xs font-bold hover:border-neutral-900 flex items-center justify-center gap-2">
+                <i class="fa-regular fa-envelope text-amber-700"></i>
+                <span>Sign In / Sign Up with 6-Digit Email OTP</span>
             </a>
+
+            <!-- New Customer Register Link -->
+            <div class="text-center pt-1 text-xs text-neutral-600">
+                <span>New to Sadguru Krupa?</span>
+                <a href="{% url 'customer_register' %}{% if next %}?next={{ next }}{% endif %}" class="font-bold text-neutral-900 hover:text-amber-700 ml-1 underline underline-offset-2 transition-colors">
+                    Create Account &rarr;
+                </a>
+            </div>
+
         </div>
 
+        <p class="text-center text-[11px] text-neutral-400 mt-4">
+            Sadguru Krupa &bull; Delhi Gate, Sarjepura, Ahilyanagar 414001
+        </p>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function togglePasswordVisibility() {
+    const input = document.getElementById('passwordInput');
+    const icon = document.getElementById('eyeIcon');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+    }
+}
+</script>
 {% endblock %}

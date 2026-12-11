@@ -1,5 +1,9 @@
 from django.contrib import admin
-from .models import Category, Product, ProductVariant, StoreBanner, Order, OrderItem, CustomerReview, Coupon, CustomerProfile
+from .models import (
+    Category, Product, ProductVariant, StoreBanner, Order, OrderItem,
+    CustomerReview, Coupon, CustomerProfile,
+    StoreEmailConfig, NewsletterSubscriber, OfferCampaign, EmailLog
+)
 
 
 class ProductVariantInline(admin.TabularInline):
@@ -124,4 +128,29 @@ class CustomerReviewAdmin(admin.ModelAdmin):
     list_filter = ('rating', 'is_verified', 'is_approved', 'created_at')
     list_editable = ('is_approved', 'is_verified')
     search_fields = ('customer_name', 'headline', 'comment', 'product__name', 'city')
+
+
+@admin.register(StoreEmailConfig)
+class StoreEmailConfigAdmin(admin.ModelAdmin):
+    list_display = ('sender_name', 'smtp_user', 'smtp_host', 'smtp_port', 'is_active', 'updated_at')
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    list_display = ('email', 'name', 'source', 'is_active', 'created_at')
+    list_filter = ('source', 'is_active')
+    search_fields = ('email', 'name')
+
+
+@admin.register(OfferCampaign)
+class OfferCampaignAdmin(admin.ModelAdmin):
+    list_display = ('title', 'coupon_code', 'audience', 'sent_count', 'recipient_count', 'delivery_mode', 'created_at')
+    search_fields = ('title', 'headline', 'coupon_code')
+
+
+@admin.register(EmailLog)
+class EmailLogAdmin(admin.ModelAdmin):
+    list_display = ('recipient_email', 'email_type', 'subject', 'status', 'related_order_id', 'created_at')
+    list_filter = ('email_type', 'status', 'created_at')
+    search_fields = ('recipient_email', 'subject', 'related_order_id')
 

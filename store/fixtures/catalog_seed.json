@@ -1,0 +1,7871 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Formal Shirts",
+      "slug": "formal-shirts",
+      "description": "Crisp cotton formal shirts designed for executive boardroom elegance and comfort.",
+      "icon": "shirt",
+      "image_url": "",
+      "is_featured": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Casual Shirts",
+      "slug": "casual-shirts",
+      "description": "Breathable linen, printed cuban collars, and everyday casual button-downs.",
+      "icon": "shirt",
+      "image_url": "",
+      "is_featured": true,
+      "order": 2
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Denim & Jeans",
+      "slug": "denim-jeans",
+      "description": "Heavy-duty premium stretch denim in dark indigo, mid-blue, and clean black washes.",
+      "icon": "scissors",
+      "image_url": "",
+      "is_featured": true,
+      "order": 3
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 4,
+    "fields": {
+      "name": "Polo & T-Shirts",
+      "slug": "polo-t-shirts",
+      "description": "Bio-washed combed cotton t-shirts and luxury textured pique polo shirts.",
+      "icon": "shirt",
+      "image_url": "",
+      "is_featured": true,
+      "order": 4
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 5,
+    "fields": {
+      "name": "Trousers & Chinos",
+      "slug": "trousers-chinos",
+      "description": "Slim-tailored stretch chinos and formal wrinkle-free trousers for daily wear.",
+      "icon": "user-tie",
+      "image_url": "",
+      "is_featured": true,
+      "order": 5
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 6,
+    "fields": {
+      "name": "Kurta & Festive Wear",
+      "slug": "kurta-festive-wear",
+      "description": "Designer kurtas, festive sets, and wedding wear crafted for celebratory occasions.",
+      "icon": "star",
+      "image_url": "",
+      "is_featured": true,
+      "order": 6
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 7,
+    "fields": {
+      "name": "Activewear & Gymwear",
+      "slug": "activewear-gymwear",
+      "description": "High-performance men's gym t-shirts, compression wear, joggers, and trackpants.",
+      "icon": "dumbbell",
+      "image_url": "",
+      "is_featured": true,
+      "order": 7
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 8,
+    "fields": {
+      "name": "Skates",
+      "slug": "skates",
+      "description": "",
+      "icon": "Shoe",
+      "image_url": "",
+      "is_featured": true,
+      "order": 10
+    }
+  },
+  {
+    "model": "store.storebanner",
+    "pk": 1,
+    "fields": {
+      "title": "Upgrade Your Look With Premium Menswear",
+      "subtitle": "Explore high-grade formal shirts, casual linen, stretch denim, and festival kurtas. Visit our showroom at Delhi Gate, Sarjepura or order online.",
+      "badge": "Ahilyanagar's Exclusive Menswear Hub",
+      "button_text": "Explore Collection",
+      "button_link": "/products/",
+      "image": "banners/IMG-20260929-WA0005.jpg",
+      "image_url": "",
+      "is_active": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "store.coupon",
+    "pk": 1,
+    "fields": {
+      "code": "SKF10",
+      "discount_percentage": 10,
+      "min_order_amount": "499.00",
+      "is_active": true,
+      "description": "10% OFF on orders above ₹499",
+      "created_at": "2026-09-30T02:50:49.083Z"
+    }
+  },
+  {
+    "model": "store.coupon",
+    "pk": 2,
+    "fields": {
+      "code": "WELCOME15",
+      "discount_percentage": 15,
+      "min_order_amount": "999.00",
+      "is_active": false,
+      "description": "15% OFF on orders above ₹999",
+      "created_at": "2026-09-30T02:50:49.128Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 13,
+    "fields": {
+      "name": "Astrike Sports Men's Performance Trackpants (A-15)",
+      "slug": "astrike-sports-mens-performance-trackpants-a-15-d1d17a",
+      "category": 7,
+      "sku": "SKF-ASTR-BE2A",
+      "description": "Premium men's athletic sports lower and trackpants by Astrike Sports. Features comfortable elasticated drawstring waistband, vertical front crease line, dual side pockets, and durable breathable all-day stretch fabric.",
+      "fabric": "4-Way Stretch Breathable Poly-Cotton",
+      "fit": "Regular Fit",
+      "color": "Multi (Navy, Black, Grey, Khaki)",
+      "price": "899.00",
+      "discount_price": "699.00",
+      "image": "products/astrike_sports_trackpant_a15.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 24,
+      "created_at": "2026-09-29T05:03:03.972Z",
+      "updated_at": "2026-09-29T05:03:03.972Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 14,
+    "fields": {
+      "name": "Men's Quarter-Zip Athletic Gym Training T-Shirt (J-145)",
+      "slug": "mens-quarter-zip-athletic-gym-training-t-shirt-j-145-a8ceac",
+      "category": 7,
+      "sku": "SKF-MENS-D33C",
+      "description": "High-definition men's workout pullover engineered for maximum mobility. Features mock-neck quarter-zip collar, rapid-dry moisture-wicking compression fabric, and structured athletic seam construction.",
+      "fabric": "Rapid-Dry Breathable Lycra Stretch",
+      "fit": "Slim Fit",
+      "color": "Multi (Black, Olive, Charcoal, Light Grey, Navy)",
+      "price": "649.00",
+      "discount_price": "499.00",
+      "image": "products/gym_quarter_zip_j145.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 1,
+      "created_at": "2026-09-29T05:04:31.301Z",
+      "updated_at": "2026-09-29T05:04:31.301Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 15,
+    "fields": {
+      "name": "Konex Premium Inline Skates",
+      "slug": "konex-premium-inline-skates",
+      "category": 8,
+      "sku": "CLS-1055 / CLS-1056",
+      "description": "High-performance inline skates designed for stability and speed. Built with a two-piece aluminium alloy frame and equipped with high-rebound PU wheels featuring ABEC-9 carbon steel bearings. The outer shell is crafted from PP high-impact resistant material, enclosing a breathable, anti-vibration shaped lining for maximum comfort.",
+      "fabric": "Premium Inline Skates",
+      "fit": "Standard",
+      "color": "Classic",
+      "price": "7800.00",
+      "discount_price": "6999.00",
+      "image": "products/IMG-20260929-WA0001.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 18,
+      "created_at": "2026-09-30T04:02:18.646Z",
+      "updated_at": "2026-09-30T04:03:14.946Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 17,
+    "fields": {
+      "name": "Royal Giza Oxford Formal Shirt - Sky Blue",
+      "slug": "royal-giza-oxford-formal-shirt-sky-blue-skf-fs-001",
+      "category": 1,
+      "sku": "SKF-FS-001",
+      "description": "Tailored from double-ply Egyptian Giza cotton with a crisp semi-spread collar and pearlized buttons. Engineered with an easy-care finish for wrinkle-free confidence from morning boardrooms to evening dinners.",
+      "fabric": "100% Egyptian Giza Cotton",
+      "fit": "Slim Fit",
+      "color": "Sky Blue",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_formal_shirts_sky_blue_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 15,
+      "created_at": "2026-12-09T10:00:47.509Z",
+      "updated_at": "2026-12-09T10:00:47.509Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 18,
+    "fields": {
+      "name": "Executive Structure Weave Formal Shirt - Pure White",
+      "slug": "executive-structure-weave-formal-shirt-pure-w-skf-fs-002",
+      "category": 1,
+      "sku": "SKF-FS-002",
+      "description": "Fine micro-structured dobby weave in luminous pure white. Features single-needle side seams, mitered barrel cuffs, and a structured collar that holds its shape under blazers and ties.",
+      "fabric": "100% Combed Mercerized Cotton",
+      "fit": "Slim Fit",
+      "color": "Pristine White",
+      "price": "1999.00",
+      "discount_price": "1149.00",
+      "image": "products/skf_formal_shirts_white_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 18,
+      "created_at": "2026-12-09T10:00:47.538Z",
+      "updated_at": "2026-12-09T10:00:47.538Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 19,
+    "fields": {
+      "name": "Sovereign Herringbone Formal Shirt - Midnight Navy",
+      "slug": "sovereign-herringbone-formal-shirt-midnight-n-skf-fs-003",
+      "category": 1,
+      "sku": "SKF-FS-003",
+      "description": "Rich midnight navy shirt woven in an understated herringbone pattern. Breathable 2-ply yarn construction delivers a luxurious drape and soft hand-feel throughout long workdays.",
+      "fabric": "100% Superfine Cotton",
+      "fit": "Tailored Fit",
+      "color": "Midnight Navy",
+      "price": "2099.00",
+      "discount_price": "1199.00",
+      "image": "products/skf_formal_shirts_navy_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 20,
+      "created_at": "2026-12-09T10:00:47.563Z",
+      "updated_at": "2026-12-09T10:00:47.563Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 20,
+    "fields": {
+      "name": "Imperial Satin Finish Formal Shirt - Jet Black",
+      "slug": "imperial-satin-finish-formal-shirt-jet-black-skf-fs-004",
+      "category": 1,
+      "sku": "SKF-FS-004",
+      "description": "Sleek jet black dress shirt with a subtle silk-touch satin sheen and 2% comfort stretch. Ideal for cocktail evenings, formal receptions, and sharp monochrome business attire.",
+      "fabric": "98% Cotton, 2% Elastane Satin",
+      "fit": "Slim Fit",
+      "color": "Jet Black",
+      "price": "1899.00",
+      "discount_price": "1049.00",
+      "image": "products/skf_formal_shirts_black_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 53,
+      "created_at": "2026-12-09T10:00:47.586Z",
+      "updated_at": "2026-12-09T10:00:47.586Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 21,
+    "fields": {
+      "name": "Savile Gingham Micro-Check Formal Shirt - Blue",
+      "slug": "savile-gingham-micro-check-formal-shirt-blue-skf-fs-005",
+      "category": 1,
+      "sku": "SKF-FS-005",
+      "description": "Crisp micro-gingham checks on a breathable cotton poplin base. Designed with a classic French placket and curved hem that stays neatly tucked in all day.",
+      "fabric": "100% Long-Staple Cotton",
+      "fit": "Slim Fit",
+      "color": "Powder Blue & White",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_formal_shirts_checked_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 69,
+      "created_at": "2026-12-09T10:00:47.610Z",
+      "updated_at": "2026-12-09T10:00:47.610Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 22,
+    "fields": {
+      "name": "Pinstripe Executive Formal Shirt - Slate Grey",
+      "slug": "pinstripe-executive-formal-shirt-slate-grey-skf-fs-006",
+      "category": 1,
+      "sku": "SKF-FS-006",
+      "description": "Refined vertical pinstripe formal shirt in versatile slate grey. Tailored in a comfortable regular fit with reinforced collar stays and durable lock-stitched buttons.",
+      "fabric": "100% Combed Twill Cotton",
+      "fit": "Regular Fit",
+      "color": "Slate Grey",
+      "price": "1699.00",
+      "discount_price": "949.00",
+      "image": "products/skf_formal_shirts_striped_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 25,
+      "created_at": "2026-12-09T10:00:47.633Z",
+      "updated_at": "2026-12-09T10:00:47.633Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 23,
+    "fields": {
+      "name": "Pastel Rose Poplin Formal Shirt - Blush Pink",
+      "slug": "pastel-rose-poplin-formal-shirt-blush-pink-skf-fs-007",
+      "category": 1,
+      "sku": "SKF-FS-007",
+      "description": "Soft pastel pink formal shirt woven from high-count 100s poplin yarns. Adds effortless warmth to charcoal, navy, or beige tailored trousers.",
+      "fabric": "100% Giza Cotton Poplin",
+      "fit": "Slim Fit",
+      "color": "Blush Pink",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_formal_shirts_pastel_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 83,
+      "created_at": "2026-12-09T10:00:47.655Z",
+      "updated_at": "2026-12-09T10:00:47.655Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 24,
+    "fields": {
+      "name": "Classic Ice Blue Twill Formal Shirt",
+      "slug": "classic-ice-blue-twill-formal-shirt-skf-fs-008",
+      "category": 1,
+      "sku": "SKF-FS-008",
+      "description": "A timeless everyday office staple finished with anti-crease treatment. Soft collar interlining ensures zero neck discomfort even during summer commutes.",
+      "fabric": "100% Wrinkle-Free Cotton",
+      "fit": "Regular Fit",
+      "color": "Ice Blue",
+      "price": "1599.00",
+      "discount_price": "899.00",
+      "image": "products/skf_formal_shirts_sky_blue_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 83,
+      "created_at": "2026-12-09T10:00:47.677Z",
+      "updated_at": "2026-12-09T10:00:47.677Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 25,
+    "fields": {
+      "name": "Textured Jacquard Formal Shirt - Ivory White",
+      "slug": "textured-jacquard-formal-shirt-ivory-white-skf-fs-009",
+      "category": 1,
+      "sku": "SKF-FS-009",
+      "description": "Subtle tonal jacquard motifs elevate this crisp white shirt for weddings, client presentations, and formal celebrations. Breathable weave keeps you cool indoors and out.",
+      "fabric": "100% Egyptian Cotton Jacquard",
+      "fit": "Tailored Fit",
+      "color": "Ivory White",
+      "price": "2199.00",
+      "discount_price": "1299.00",
+      "image": "products/skf_formal_shirts_white_09.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 68,
+      "created_at": "2026-12-09T10:00:47.698Z",
+      "updated_at": "2026-12-09T10:00:47.698Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 26,
+    "fields": {
+      "name": "Deep Marine Stretch Formal Shirt - Navy",
+      "slug": "deep-marine-stretch-formal-shirt-navy-skf-fs-010",
+      "category": 1,
+      "sku": "SKF-FS-010",
+      "description": "Engineered with bi-stretch cotton yarns for unrestricted shoulder and arm movement. Features clean contrast inner-collar piping and precision-tailored cuffs.",
+      "fabric": "97% Cotton, 3% Spandex",
+      "fit": "Slim Fit",
+      "color": "Deep Navy",
+      "price": "1999.00",
+      "discount_price": "1149.00",
+      "image": "products/skf_formal_shirts_navy_10.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 43,
+      "created_at": "2026-12-09T10:00:47.718Z",
+      "updated_at": "2026-12-09T10:00:47.718Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 27,
+    "fields": {
+      "name": "Noir Non-Iron Formal Shirt - Charcoal Black",
+      "slug": "noir-non-iron-formal-shirt-charcoal-black-skf-fs-011",
+      "category": 1,
+      "sku": "SKF-FS-011",
+      "description": "Deep charcoal-black business shirt with a smooth matte finish and moisture-wicking treatment. Pairs effortlessly with grey check or jet black formal trousers.",
+      "fabric": "100% Combed Cotton",
+      "fit": "Regular Fit",
+      "color": "Charcoal Black",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_formal_shirts_black_11.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 71,
+      "created_at": "2026-12-09T10:00:47.738Z",
+      "updated_at": "2026-12-09T10:00:47.738Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 28,
+    "fields": {
+      "name": "Regent Tattersall Check Formal Shirt - Sky & Navy",
+      "slug": "regent-tattersall-check-formal-shirt-sky-navy-skf-fs-012",
+      "category": 1,
+      "sku": "SKF-FS-012",
+      "description": "Fine tattersall grid checks tailored for smart executive dressing. Complete with single chest pocket, twin back pleats, and anti-fray buttonholes.",
+      "fabric": "100% Breathable Poplin Cotton",
+      "fit": "Tailored Fit",
+      "color": "Sky Blue Check",
+      "price": "1899.00",
+      "discount_price": "1049.00",
+      "image": "products/skf_formal_shirts_checked_12.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 24,
+      "created_at": "2026-12-09T10:00:47.758Z",
+      "updated_at": "2026-12-09T10:00:47.758Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 29,
+    "fields": {
+      "name": "Banker Bengal Stripe Formal Shirt - Steel Blue",
+      "slug": "banker-bengal-stripe-formal-shirt-steel-blue-skf-fs-013",
+      "category": 1,
+      "sku": "SKF-FS-013",
+      "description": "Classic banker stripes in crisp steel blue and white. Cut in a flattering slim silhouette with structured collar points that look sharp with or without a tie.",
+      "fabric": "100% Fine Fil-a-Fil Cotton",
+      "fit": "Slim Fit",
+      "color": "Steel Blue & White",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_formal_shirts_striped_13.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 81,
+      "created_at": "2026-12-09T10:00:47.780Z",
+      "updated_at": "2026-12-09T10:00:47.780Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 30,
+    "fields": {
+      "name": "Lilac Lavender Silk-Touch Formal Shirt",
+      "slug": "lilac-lavender-silk-touch-formal-shirt-skf-fs-014",
+      "category": 1,
+      "sku": "SKF-FS-014",
+      "description": "Silky cotton-modal blend in contemporary pastel lavender. Offers superior drape, vivid color retention, and effortless ironing after every wash.",
+      "fabric": "Cotton Modal Blend",
+      "fit": "Slim Fit",
+      "color": "Soft Lavender",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_formal_shirts_pastel_14.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 56,
+      "created_at": "2026-12-09T10:00:47.804Z",
+      "updated_at": "2026-12-09T10:00:47.804Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 31,
+    "fields": {
+      "name": "Cerulean Royal Oxford Formal Shirt",
+      "slug": "cerulean-royal-oxford-formal-shirt-skf-fs-015",
+      "category": 1,
+      "sku": "SKF-FS-015",
+      "description": "Substantial yet breathable royal oxford weave in rich cerulean blue. Crafted for dependable everyday office wear and crisp evening layering.",
+      "fabric": "100% Double-Ply Oxford Cotton",
+      "fit": "Regular Fit",
+      "color": "Cerulean Blue",
+      "price": "1699.00",
+      "discount_price": "949.00",
+      "image": "products/skf_formal_shirts_sky_blue_15.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 68,
+      "created_at": "2026-12-09T10:00:47.824Z",
+      "updated_at": "2026-12-09T10:00:47.824Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 32,
+    "fields": {
+      "name": "Signature Diamond Dobby Formal Shirt - Crisp White",
+      "slug": "signature-diamond-dobby-formal-shirt-crisp-wh-skf-fs-016",
+      "category": 1,
+      "sku": "SKF-FS-016",
+      "description": "Micro-diamond dobby texture gives depth to this sharp white formal shirt. Designed at Sadguru Krupa for executive polish and all-season comfort.",
+      "fabric": "100% Mercerized Cotton",
+      "fit": "Slim Fit",
+      "color": "Crisp White",
+      "price": "1849.00",
+      "discount_price": "1049.00",
+      "image": "products/skf_formal_shirts_white_16.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 30,
+      "created_at": "2026-12-09T10:00:47.844Z",
+      "updated_at": "2026-12-09T10:00:47.844Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 33,
+    "fields": {
+      "name": "Mediterranean Pure Linen Casual Shirt - Natural Sand",
+      "slug": "mediterranean-pure-linen-casual-shirt-natural-skf-cs-001",
+      "category": 2,
+      "sku": "SKF-CS-001",
+      "description": "Pre-washed 100% European flax linen that softens with every wear. Breathable open weave and mandarin collar styling keep you effortlessly cool in warm weather.",
+      "fabric": "100% European Washed Linen",
+      "fit": "Relaxed Fit",
+      "color": "Natural Sand",
+      "price": "2199.00",
+      "discount_price": "1299.00",
+      "image": "products/skf_casual_shirts_linen_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 70,
+      "created_at": "2026-12-09T10:00:47.865Z",
+      "updated_at": "2026-12-09T10:00:47.865Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 34,
+    "fields": {
+      "name": "Highland Brushed Flannel Check Shirt - Sage Green",
+      "slug": "highland-brushed-flannel-check-shirt-sage-gre-skf-cs-002",
+      "category": 2,
+      "sku": "SKF-CS-002",
+      "description": "Soft brushed twill flannel in earthy sage green checks. Features dual buttoned flap pockets and a rugged curved hem suited for weekend getaways and layering.",
+      "fabric": "100% Brushed Cotton Flannel",
+      "fit": "Regular Fit",
+      "color": "Sage & Charcoal",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_casual_shirts_flannel_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 55,
+      "created_at": "2026-12-09T10:00:47.894Z",
+      "updated_at": "2026-12-09T10:00:47.894Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 35,
+    "fields": {
+      "name": "Vintage Indigo Washed Denim Casual Shirt",
+      "slug": "vintage-indigo-washed-denim-casual-shirt-skf-cs-003",
+      "category": 2,
+      "sku": "SKF-CS-003",
+      "description": "Enzyme-washed lightweight 7.5 oz cotton denim shirt with contrast amber topstitching and metallic snap buttons. Wear buttoned up or open over a white tee.",
+      "fabric": "100% Ring-Spun Indigo Denim",
+      "fit": "Slim Fit",
+      "color": "Dark Indigo",
+      "price": "1999.00",
+      "discount_price": "1149.00",
+      "image": "products/skf_casual_shirts_denim_shirt_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 71,
+      "created_at": "2026-12-09T10:00:47.917Z",
+      "updated_at": "2026-12-09T10:00:47.917Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 36,
+    "fields": {
+      "name": "Havana Botanical Resort Cuban Collar Shirt",
+      "slug": "havana-botanical-resort-cuban-collar-shirt-skf-cs-004",
+      "category": 2,
+      "sku": "SKF-CS-004",
+      "description": "Relaxed camp-collar silhouette printed with subtle resort botanicals. Ultra-lightweight fluid rayon drapes smoothly without clinging in humid weather.",
+      "fabric": "100% Fluid Viscose Rayon",
+      "fit": "Relaxed Fit",
+      "color": "Tropical Navy",
+      "price": "1499.00",
+      "discount_price": "849.00",
+      "image": "products/skf_casual_shirts_printed_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "4.8",
+      "reviews_count": 39,
+      "created_at": "2026-12-09T10:00:47.937Z",
+      "updated_at": "2026-12-09T10:00:47.937Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 37,
+    "fields": {
+      "name": "Utility Olive Twill Overshirt Casual Shirt",
+      "slug": "utility-olive-twill-overshirt-casual-shirt-skf-cs-005",
+      "category": 2,
+      "sku": "SKF-CS-005",
+      "description": "Garment-dyed olive twill casual shirt with clean matte horn buttons and reinforced utility chest pocket. Works seamlessly as a standalone shirt or light shacket.",
+      "fabric": "100% Heavy Cotton Twill",
+      "fit": "Regular Fit",
+      "color": "Olive Green",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_casual_shirts_olive_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 85,
+      "created_at": "2026-12-09T10:00:47.958Z",
+      "updated_at": "2026-12-09T10:00:47.958Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 38,
+    "fields": {
+      "name": "Hamptons Garment-Washed Oxford Shirt - Off White",
+      "slug": "hamptons-garment-washed-oxford-shirt-off-whit-skf-cs-006",
+      "category": 2,
+      "sku": "SKF-CS-006",
+      "description": "Classic button-down collar Oxford shirt in warm off-white. Enzyme-washed for a lived-in soft hand-feel right out of the box.",
+      "fabric": "100% Heavyweight Oxford Cotton",
+      "fit": "Slim Fit",
+      "color": "Off White",
+      "price": "1699.00",
+      "discount_price": "949.00",
+      "image": "products/skf_casual_shirts_oxford_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 63,
+      "created_at": "2026-12-09T10:00:47.980Z",
+      "updated_at": "2026-12-09T10:00:47.980Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 39,
+    "fields": {
+      "name": "Coastal Breezy Linen Band-Collar Shirt - White",
+      "slug": "coastal-breezy-linen-band-collar-shirt-white-skf-cs-007",
+      "category": 2,
+      "sku": "SKF-CS-007",
+      "description": "Minimalist band-collar shirt crafted from a cool linen-cotton blend. Features rolled-sleeve button tabs for easy day-to-night transitions.",
+      "fabric": "Cotton Linen Blend (55/45)",
+      "fit": "Relaxed Fit",
+      "color": "Cloud White",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_casual_shirts_linen_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 59,
+      "created_at": "2026-12-09T10:00:48.000Z",
+      "updated_at": "2026-12-09T10:00:48.001Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 40,
+    "fields": {
+      "name": "Lumberjack Heritage Tartan Casual Shirt - Crimson",
+      "slug": "lumberjack-heritage-tartan-casual-shirt-crims-skf-cs-008",
+      "category": 2,
+      "sku": "SKF-CS-008",
+      "description": "Bold yarn-dyed tartan checks with brushed interior comfort. Double-stitched yoke and durable cuffs make it an enduring casual wardrobe hero.",
+      "fabric": "100% Yarn-Dyed Cotton Twill",
+      "fit": "Regular Fit",
+      "color": "Crimson & Navy",
+      "price": "1699.00",
+      "discount_price": "949.00",
+      "image": "products/skf_casual_shirts_flannel_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 64,
+      "created_at": "2026-12-09T10:00:48.021Z",
+      "updated_at": "2026-12-09T10:00:48.021Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 41,
+    "fields": {
+      "name": "Chambray Indigo Fade Casual Shirt - Mid Blue",
+      "slug": "chambray-indigo-fade-casual-shirt-mid-blue-skf-cs-009",
+      "category": 2,
+      "sku": "SKF-CS-009",
+      "description": "Lighter-weight chambray alternative to heavy denim, washed for authentic vintage highs and lows along the seams and collar.",
+      "fabric": "100% Soft Chambray Cotton",
+      "fit": "Slim Fit",
+      "color": "Mid Indigo",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_casual_shirts_denim_shirt_09.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 45,
+      "created_at": "2026-12-09T10:00:48.040Z",
+      "updated_at": "2026-12-09T10:00:48.040Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 42,
+    "fields": {
+      "name": "Retro Geometric Camp Collar Casual Shirt",
+      "slug": "retro-geometric-camp-collar-casual-shirt-skf-cs-010",
+      "category": 2,
+      "sku": "SKF-CS-010",
+      "description": "Contemporary geometric print on airy cotton poplin with relaxed drop shoulders and straight boxy hem for modern streetwear appeal.",
+      "fabric": "100% Breathable Poplin",
+      "fit": "Relaxed Fit",
+      "color": "Terracotta Print",
+      "price": "1499.00",
+      "discount_price": "849.00",
+      "image": "products/skf_casual_shirts_printed_10.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 20,
+      "created_at": "2026-12-09T10:00:48.063Z",
+      "updated_at": "2026-12-09T10:00:48.063Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 43,
+    "fields": {
+      "name": "Safari Military Pocket Casual Shirt - Army Olive",
+      "slug": "safari-military-pocket-casual-shirt-army-oliv-skf-cs-011",
+      "category": 2,
+      "sku": "SKF-CS-011",
+      "description": "Structured safari-inspired casual shirt featuring twin pleated chest pockets and subtle stretch for active everyday comfort.",
+      "fabric": "98% Cotton, 2% Lycra Ripstop",
+      "fit": "Slim Fit",
+      "color": "Army Olive",
+      "price": "1799.00",
+      "discount_price": "1049.00",
+      "image": "products/skf_casual_shirts_olive_11.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 19,
+      "created_at": "2026-12-09T10:00:48.087Z",
+      "updated_at": "2026-12-09T10:00:48.087Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 44,
+    "fields": {
+      "name": "Riviera Yarn-Dyed Textured Oxford Shirt - Sky",
+      "slug": "riviera-yarn-dyed-textured-oxford-shirt-sky-skf-cs-012",
+      "category": 2,
+      "sku": "SKF-CS-012",
+      "description": "Subtle slub yarn texture adds artisanal character to a classic casual button-down. Pairs cleanly with beige chinos or dark indigo denim.",
+      "fabric": "100% Slub Oxford Cotton",
+      "fit": "Regular Fit",
+      "color": "Slub Sky Blue",
+      "price": "1699.00",
+      "discount_price": "949.00",
+      "image": "products/skf_casual_shirts_oxford_12.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 43,
+      "created_at": "2026-12-09T10:00:48.108Z",
+      "updated_at": "2026-12-09T10:00:48.108Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 45,
+    "fields": {
+      "name": "Amalfi Striped Linen Blend Casual Shirt - Beige",
+      "slug": "amalfi-striped-linen-blend-casual-shirt-beige-skf-cs-013",
+      "category": 2,
+      "sku": "SKF-CS-013",
+      "description": "Vertical resort stripes in soft oatmeal and ivory tones. Breathable natural fibers deliver effortless weekend sophistication.",
+      "fabric": "Pure Linen Cotton Slub",
+      "fit": "Relaxed Fit",
+      "color": "Oatmeal Stripe",
+      "price": "1999.00",
+      "discount_price": "1199.00",
+      "image": "products/skf_casual_shirts_linen_13.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 33,
+      "created_at": "2026-12-09T10:00:48.129Z",
+      "updated_at": "2026-12-09T10:00:48.129Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 46,
+    "fields": {
+      "name": "Urban Charcoal Buffalo Check Casual Shirt",
+      "slug": "urban-charcoal-buffalo-check-casual-shirt-skf-cs-014",
+      "category": 2,
+      "sku": "SKF-CS-014",
+      "description": "Monochrome buffalo checks tailored in a sharper slim cut. Layer over a black crew-neck tee with dark jeans for instant street style.",
+      "fabric": "100% Cotton Flannel",
+      "fit": "Slim Fit",
+      "color": "Charcoal & Black",
+      "price": "1749.00",
+      "discount_price": "999.00",
+      "image": "products/skf_casual_shirts_flannel_14.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 32,
+      "created_at": "2026-12-09T10:00:48.151Z",
+      "updated_at": "2026-12-09T10:00:48.151Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 47,
+    "fields": {
+      "name": "Stone-Washed Western Denim Snap Shirt - Blue",
+      "slug": "stone-washed-western-denim-snap-shirt-blue-skf-cs-015",
+      "category": 2,
+      "sku": "SKF-CS-015",
+      "description": "Classic western yoke detailing with pearl-style snap closures and dual chest pockets. Pre-shrunk for consistent fit after laundering.",
+      "fabric": "100% Softened Cotton Denim",
+      "fit": "Regular Fit",
+      "color": "Washed Blue",
+      "price": "1999.00",
+      "discount_price": "1149.00",
+      "image": "products/skf_casual_shirts_denim_shirt_15.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 61,
+      "created_at": "2026-12-09T10:00:48.171Z",
+      "updated_at": "2026-12-09T10:00:48.171Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 48,
+    "fields": {
+      "name": "Monsoon Abstract Breeze Short-Sleeve Shirt",
+      "slug": "monsoon-abstract-breeze-short-sleeve-shirt-skf-cs-016",
+      "category": 2,
+      "sku": "SKF-CS-016",
+      "description": "Cool short-sleeve casual shirt with an understated monochrome brush print. Silky modal fibers keep skin cool all day.",
+      "fabric": "100% Soft Modal Cotton",
+      "fit": "Relaxed Fit",
+      "color": "Midnight Print",
+      "price": "1399.00",
+      "discount_price": "799.00",
+      "image": "products/skf_casual_shirts_printed_16.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 74,
+      "created_at": "2026-12-09T10:00:48.192Z",
+      "updated_at": "2026-12-09T10:00:48.192Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 49,
+    "fields": {
+      "name": "Raw Deep Indigo Power-Stretch Slim Jeans",
+      "slug": "raw-deep-indigo-power-stretch-slim-jeans-skf-dj-001",
+      "category": 3,
+      "sku": "SKF-DJ-001",
+      "description": "12.5 oz ring-spun denim infused with 3% power stretch for effortless movement. Clean dark indigo wash with subtle whisker fade transitions seamlessly from office Fridays to weekend nights.",
+      "fabric": "97% Cotton, 3% Elastane Denim",
+      "fit": "Slim Fit",
+      "color": "Deep Indigo",
+      "price": "2499.00",
+      "discount_price": "1449.00",
+      "image": "products/skf_denim_jeans_indigo_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 27,
+      "created_at": "2026-12-09T10:00:48.215Z",
+      "updated_at": "2026-12-09T10:00:48.215Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 50,
+    "fields": {
+      "name": "Never-Fade Jet Black Skinny-Slim Denim Jeans",
+      "slug": "never-fade-jet-black-skinny-slim-denim-jeans-skf-dj-002",
+      "category": 3,
+      "sku": "SKF-DJ-002",
+      "description": "Dyed with stay-black pigment technology to resist fading wash after wash. Clean pocket stitching and matte gunmetal hardware.",
+      "fabric": "98% Cotton, 2% Lycra",
+      "fit": "Slim Fit",
+      "color": "Jet Black",
+      "price": "2399.00",
+      "discount_price": "1399.00",
+      "image": "products/skf_denim_jeans_black_jeans_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 43,
+      "created_at": "2026-12-09T10:00:48.242Z",
+      "updated_at": "2026-12-09T10:00:48.242Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 51,
+    "fields": {
+      "name": "Sun-Bleached Vintage Ice Wash Slim Jeans",
+      "slug": "sun-bleached-vintage-ice-wash-slim-jeans-skf-dj-003",
+      "category": 3,
+      "sku": "SKF-DJ-003",
+      "description": "Light vintage wash finished with natural hand-sanding along the thighs. Breathable medium-weight denim ideal for all-day casual wear.",
+      "fabric": "99% Cotton, 1% Elastane",
+      "fit": "Slim Fit",
+      "color": "Ice Blue",
+      "price": "2299.00",
+      "discount_price": "1299.00",
+      "image": "products/skf_denim_jeans_light_blue_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 44,
+      "created_at": "2026-12-09T10:00:48.270Z",
+      "updated_at": "2026-12-09T10:00:48.270Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 52,
+    "fields": {
+      "name": "Smoke Charcoal Light-Fade Straight Jeans",
+      "slug": "smoke-charcoal-light-fade-straight-jeans-skf-dj-004",
+      "category": 3,
+      "sku": "SKF-DJ-004",
+      "description": "Versatile charcoal-grey denim featuring a balanced straight leg and subtle knee fade. Pairs cleanly with crisp white shirts or black polos.",
+      "fabric": "98% Cotton, 2% Elastane",
+      "fit": "Regular Fit",
+      "color": "Smoke Grey",
+      "price": "2299.00",
+      "discount_price": "1349.00",
+      "image": "products/skf_denim_jeans_grey_jeans_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 70,
+      "created_at": "2026-12-09T10:00:48.299Z",
+      "updated_at": "2026-12-09T10:00:48.299Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 53,
+    "fields": {
+      "name": "Classic Mid-Blue Tapered Stretch Jeans",
+      "slug": "classic-mid-blue-tapered-stretch-jeans-skf-dj-005",
+      "category": 3,
+      "sku": "SKF-DJ-005",
+      "description": "Clean mid-blue enzyme wash in a flattering tapered fit—roomy through the thigh with a clean narrow ankle opening.",
+      "fabric": "97% Cotton, 3% Spandex",
+      "fit": "Tailored Fit",
+      "color": "Mid Blue",
+      "price": "2199.00",
+      "discount_price": "1249.00",
+      "image": "products/skf_denim_jeans_mid_blue_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 43,
+      "created_at": "2026-12-09T10:00:48.326Z",
+      "updated_at": "2026-12-09T10:00:48.326Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 54,
+    "fields": {
+      "name": "Selvedge Heritage Raw Rinse Indigo Jeans",
+      "slug": "selvedge-heritage-raw-rinse-indigo-jeans-skf-dj-006",
+      "category": 3,
+      "sku": "SKF-DJ-006",
+      "description": "Heavyweight 13 oz heritage-inspired indigo denim with contrast copper rivets and chain-stitched hems built for years of character.",
+      "fabric": "98% Cotton, 2% Elastane 13oz",
+      "fit": "Regular Fit",
+      "color": "Raw Indigo",
+      "price": "2799.00",
+      "discount_price": "1699.00",
+      "image": "products/skf_denim_jeans_indigo_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 73,
+      "created_at": "2026-12-09T10:00:48.351Z",
+      "updated_at": "2026-12-09T10:00:48.351Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 55,
+    "fields": {
+      "name": "Obsidian Clean Coated Tapered Black Jeans",
+      "slug": "obsidian-clean-coated-tapered-black-jeans-skf-dj-007",
+      "category": 3,
+      "sku": "SKF-DJ-007",
+      "description": "Sharp, zero-whisker clean black denim that pairs effortlessly with formal blazers, Chelsea boots, or crisp loafers.",
+      "fabric": "97% Cotton, 3% Elastane",
+      "fit": "Tailored Fit",
+      "color": "Obsidian Black",
+      "price": "2499.00",
+      "discount_price": "1499.00",
+      "image": "products/skf_denim_jeans_black_jeans_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 56,
+      "created_at": "2026-12-09T10:00:48.373Z",
+      "updated_at": "2026-12-09T10:00:48.373Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 56,
+    "fields": {
+      "name": "Pacific Blue Enzyme-Washed Relaxed Jeans",
+      "slug": "pacific-blue-enzyme-washed-relaxed-jeans-skf-dj-008",
+      "category": 3,
+      "sku": "SKF-DJ-008",
+      "description": "Authentic 90s-inspired relaxed-straight silhouette with reinforced belt loops and deep utility pockets.",
+      "fabric": "100% Combed Ring-Spun Cotton",
+      "fit": "Relaxed Fit",
+      "color": "Pacific Blue",
+      "price": "2199.00",
+      "discount_price": "1249.00",
+      "image": "products/skf_denim_jeans_light_blue_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 80,
+      "created_at": "2026-12-09T10:00:48.400Z",
+      "updated_at": "2026-12-09T10:00:48.400Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 57,
+    "fields": {
+      "name": "Ash Grey Acid-Tint Slim Tapered Jeans",
+      "slug": "ash-grey-acid-tint-slim-tapered-jeans-skf-dj-009",
+      "category": 3,
+      "sku": "SKF-DJ-009",
+      "description": "Subtle acid-wash slate grey texture with soft brushed interior and flexible comfort waistband.",
+      "fabric": "98% Cotton, 2% Spandex",
+      "fit": "Slim Fit",
+      "color": "Ash Grey",
+      "price": "2399.00",
+      "discount_price": "1399.00",
+      "image": "products/skf_denim_jeans_grey_jeans_09.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 84,
+      "created_at": "2026-12-09T10:00:48.423Z",
+      "updated_at": "2026-12-09T10:00:48.423Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 58,
+    "fields": {
+      "name": "Cobalt Clean-Look Mid-Rise Stretch Jeans",
+      "slug": "cobalt-clean-look-mid-rise-stretch-jeans-skf-dj-010",
+      "category": 3,
+      "sku": "SKF-DJ-010",
+      "description": "Smart clean-look blue jeans free from loud distressing, engineered for modern smart-casual office dress codes.",
+      "fabric": "97% Cotton, 3% Elastane",
+      "fit": "Tailored Fit",
+      "color": "Cobalt Blue",
+      "price": "2299.00",
+      "discount_price": "1299.00",
+      "image": "products/skf_denim_jeans_mid_blue_10.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 18,
+      "created_at": "2026-12-09T10:00:48.446Z",
+      "updated_at": "2026-12-09T10:00:48.446Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 59,
+    "fields": {
+      "name": "Midnight Rinse Straight-Cut Heritage Jeans",
+      "slug": "midnight-rinse-straight-cut-heritage-jeans-skf-dj-011",
+      "category": 3,
+      "sku": "SKF-DJ-011",
+      "description": "Classic 5-pocket dark rinse denim offering structured hold and timeless proportions that never go out of style.",
+      "fabric": "99% Cotton, 1% Elastane",
+      "fit": "Regular Fit",
+      "color": "Midnight Indigo",
+      "price": "2499.00",
+      "discount_price": "1449.00",
+      "image": "products/skf_denim_jeans_indigo_11.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 50,
+      "created_at": "2026-12-09T10:00:48.469Z",
+      "updated_at": "2026-12-09T10:00:48.469Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 60,
+    "fields": {
+      "name": "Carbon Slate Whisker-Fade Slim Jeans",
+      "slug": "carbon-slate-whisker-fade-slim-jeans-skf-dj-012",
+      "category": 3,
+      "sku": "SKF-DJ-012",
+      "description": "Washed charcoal-black denim featuring subtle thigh whiskering and vintage nickel rivets.",
+      "fabric": "98% Cotton, 2% Elastane",
+      "fit": "Slim Fit",
+      "color": "Carbon Black",
+      "price": "2399.00",
+      "discount_price": "1349.00",
+      "image": "products/skf_denim_jeans_black_jeans_12.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 34,
+      "created_at": "2026-12-09T10:00:48.492Z",
+      "updated_at": "2026-12-09T10:00:48.492Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 61,
+    "fields": {
+      "name": "Sky Wash Distressed-Free Weekend Jeans",
+      "slug": "sky-wash-distressed-free-weekend-jeans-skf-dj-013",
+      "category": 3,
+      "sku": "SKF-DJ-013",
+      "description": "Airy light-blue washed denim crafted for sunny weekend outings with white sneakers and linen shirts.",
+      "fabric": "98% Cotton, 2% Lycra",
+      "fit": "Relaxed Fit",
+      "color": "Sky Blue",
+      "price": "2199.00",
+      "discount_price": "1249.00",
+      "image": "products/skf_denim_jeans_light_blue_13.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 77,
+      "created_at": "2026-12-09T10:00:48.516Z",
+      "updated_at": "2026-12-09T10:00:48.516Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 62,
+    "fields": {
+      "name": "Pewter Heavy-Twill Stretch Denim Jeans",
+      "slug": "pewter-heavy-twill-stretch-denim-jeans-skf-dj-014",
+      "category": 3,
+      "sku": "SKF-DJ-014",
+      "description": "Rich pewter grey stretch denim offering trouser-like flexibility with rugged denim durability.",
+      "fabric": "97% Cotton, 3% Spandex",
+      "fit": "Slim Fit",
+      "color": "Pewter Grey",
+      "price": "2399.00",
+      "discount_price": "1399.00",
+      "image": "products/skf_denim_jeans_grey_jeans_14.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 40,
+      "created_at": "2026-12-09T10:00:48.538Z",
+      "updated_at": "2026-12-09T10:00:48.538Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 63,
+    "fields": {
+      "name": "Denim Blue Heavy-Fade Tapered Jeans",
+      "slug": "denim-blue-heavy-fade-tapered-jeans-skf-dj-015",
+      "category": 3,
+      "sku": "SKF-DJ-015",
+      "description": "Artisanal hand-faded blue denim with tonal bar-tacks and YKK brass zipper closure.",
+      "fabric": "98% Cotton, 2% Elastane",
+      "fit": "Tailored Fit",
+      "color": "Fade Blue",
+      "price": "2499.00",
+      "discount_price": "1449.00",
+      "image": "products/skf_denim_jeans_mid_blue_15.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 79,
+      "created_at": "2026-12-09T10:00:48.565Z",
+      "updated_at": "2026-12-09T10:00:48.565Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 64,
+    "fields": {
+      "name": "Signature 240 GSM Combed Pique Polo - Emerald",
+      "slug": "signature-240-gsm-combed-pique-polo-emerald-skf-pt-001",
+      "category": 4,
+      "sku": "SKF-PT-001",
+      "description": "Crafted from plush 240 GSM combed honeycomb pique cotton with ribbed collar and cuffs that resist curling. Finished with a clean two-button placket.",
+      "fabric": "100% Honeycomb Pique Cotton",
+      "fit": "Slim Fit",
+      "color": "Emerald Green",
+      "price": "1299.00",
+      "discount_price": "699.00",
+      "image": "products/skf_polo_t_shirts_polo_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 47,
+      "created_at": "2026-12-09T10:00:48.587Z",
+      "updated_at": "2026-12-09T10:00:48.587Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 65,
+    "fields": {
+      "name": "Breton Tipped Collar Striped Polo - Navy & White",
+      "slug": "breton-tipped-collar-striped-polo-navy-white-skf-pt-002",
+      "category": 4,
+      "sku": "SKF-PT-002",
+      "description": "Horizontal yarn-dyed stripes paired with a crisp contrast collar. Pre-shrunk and enzyme-washed for cloud-soft comfort.",
+      "fabric": "100% Bio-Washed Pique Cotton",
+      "fit": "Regular Fit",
+      "color": "Navy & White",
+      "price": "1399.00",
+      "discount_price": "749.00",
+      "image": "products/skf_polo_t_shirts_striped_polo_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 64,
+      "created_at": "2026-12-09T10:00:48.613Z",
+      "updated_at": "2026-12-09T10:00:48.613Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 66,
+    "fields": {
+      "name": "Essential Supima Crew-Neck T-Shirt - Charcoal",
+      "slug": "essential-supima-crew-neck-t-shirt-charcoal-skf-pt-003",
+      "category": 4,
+      "sku": "SKF-PT-003",
+      "description": "Silky-smooth 200 GSM extra-long staple cotton crew neck featuring double-stitched neckline ribbing that keeps its shape wash after wash.",
+      "fabric": "100% Extra-Long Staple Cotton",
+      "fit": "Slim Fit",
+      "color": "Charcoal Grey",
+      "price": "999.00",
+      "discount_price": "549.00",
+      "image": "products/skf_polo_t_shirts_crew_tee_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 26,
+      "created_at": "2026-12-09T10:00:48.635Z",
+      "updated_at": "2026-12-09T10:00:48.635Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 67,
+    "fields": {
+      "name": "Street Heavyweight Drop-Shoulder Oversized Tee",
+      "slug": "street-heavyweight-drop-shoulder-oversized-te-skf-pt-004",
+      "category": 4,
+      "sku": "SKF-PT-004",
+      "description": "Boxy drop-shoulder oversized silhouette with bold back typography print and thick high-rib crew collar.",
+      "fabric": "100% 240 GSM French Terry Cotton",
+      "fit": "Relaxed Fit",
+      "color": "Jet Black",
+      "price": "1299.00",
+      "discount_price": "699.00",
+      "image": "products/skf_polo_t_shirts_oversized_tee_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 67,
+      "created_at": "2026-12-09T10:00:48.656Z",
+      "updated_at": "2026-12-09T10:00:48.656Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 68,
+    "fields": {
+      "name": "Heritage Waffle-Knit Henley T-Shirt - Olive",
+      "slug": "heritage-waffle-knit-henley-t-shirt-olive-skf-pt-005",
+      "category": 4,
+      "sku": "SKF-PT-005",
+      "description": "Textured thermal-light waffle knit with a rugged 3-button henley placket. Great standalone or layered beneath denim jackets.",
+      "fabric": "100% Combed Waffle Cotton",
+      "fit": "Slim Fit",
+      "color": "Olive Moss",
+      "price": "1199.00",
+      "discount_price": "649.00",
+      "image": "products/skf_polo_t_shirts_henley_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 31,
+      "created_at": "2026-12-09T10:00:48.676Z",
+      "updated_at": "2026-12-09T10:00:48.676Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 69,
+    "fields": {
+      "name": "Classic Mercerized Golf Polo T-Shirt - Ivory",
+      "slug": "classic-mercerized-golf-polo-t-shirt-ivory-skf-pt-006",
+      "category": 4,
+      "sku": "SKF-PT-006",
+      "description": "Double-mercerized cotton delivers a refined subtle sheen and ultra-cool breathability for smart-casual lunches and weekend outings.",
+      "fabric": "100% Mercerized Pique Cotton",
+      "fit": "Tailored Fit",
+      "color": "Ivory White",
+      "price": "1499.00",
+      "discount_price": "849.00",
+      "image": "products/skf_polo_t_shirts_polo_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 41,
+      "created_at": "2026-12-09T10:00:48.696Z",
+      "updated_at": "2026-12-09T10:00:48.696Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 70,
+    "fields": {
+      "name": "Varsity Tipped Rugby Stripe Polo - Burgundy",
+      "slug": "varsity-tipped-rugby-stripe-polo-burgundy-skf-pt-007",
+      "category": 4,
+      "sku": "SKF-PT-007",
+      "description": "Bold yarn-dyed rugby stripes with concealed twill placket and side hem vents for effortless everyday layering.",
+      "fabric": "100% Heavy Jersey Cotton",
+      "fit": "Regular Fit",
+      "color": "Burgundy & Navy",
+      "price": "1399.00",
+      "discount_price": "799.00",
+      "image": "products/skf_polo_t_shirts_striped_polo_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 85,
+      "created_at": "2026-12-09T10:00:48.719Z",
+      "updated_at": "2026-12-09T10:00:48.719Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 71,
+    "fields": {
+      "name": "Ultra-Soft Bio-Washed Everyday Tee - Pure White",
+      "slug": "ultra-soft-bio-washed-everyday-tee-pure-white-skf-pt-008",
+      "category": 4,
+      "sku": "SKF-PT-008",
+      "description": "Silicone and bio-washed everyday essential white crew-neck tee. Opaque single-jersey knit offers zero transparency and cool breathability.",
+      "fabric": "100% 190 GSM Combed Cotton",
+      "fit": "Regular Fit",
+      "color": "Pure White",
+      "price": "899.00",
+      "discount_price": "499.00",
+      "image": "products/skf_polo_t_shirts_crew_tee_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "5.0",
+      "reviews_count": 24,
+      "created_at": "2026-12-09T10:00:48.739Z",
+      "updated_at": "2026-12-09T10:00:48.739Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 72,
+    "fields": {
+      "name": "Urban Acid-Wash Oversized Boxy T-Shirt - Slate",
+      "slug": "urban-acid-wash-oversized-boxy-t-shirt-slate-skf-pt-009",
+      "category": 4,
+      "sku": "SKF-PT-009",
+      "description": "Garment-washed vintage mineral tint on heavyweight 230 GSM jersey with dropped shoulders and clean chest emblem.",
+      "fabric": "100% 230 GSM Heavy Cotton",
+      "fit": "Relaxed Fit",
+      "color": "Acid Slate",
+      "price": "1399.00",
+      "discount_price": "749.00",
+      "image": "products/skf_polo_t_shirts_oversized_tee_09.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 52,
+      "created_at": "2026-12-09T10:00:48.758Z",
+      "updated_at": "2026-12-09T10:00:48.758Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 73,
+    "fields": {
+      "name": "Minimalist Slub Jersey Henley Tee - Navy",
+      "slug": "minimalist-slub-jersey-henley-tee-navy-skf-pt-010",
+      "category": 4,
+      "sku": "SKF-PT-010",
+      "description": "Subtle slub yarn texture paired with matte wooden-finish placket buttons. Soft, lightweight, and tailored cleanly at the biceps.",
+      "fabric": "100% Breathable Slub Cotton",
+      "fit": "Slim Fit",
+      "color": "Deep Navy",
+      "price": "1099.00",
+      "discount_price": "599.00",
+      "image": "products/skf_polo_t_shirts_henley_10.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.8",
+      "reviews_count": 25,
+      "created_at": "2026-12-09T10:00:48.777Z",
+      "updated_at": "2026-12-09T10:00:48.777Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 74,
+    "fields": {
+      "name": "Royal Jacquard Knit Collar Polo - Maroon",
+      "slug": "royal-jacquard-knit-collar-polo-maroon-skf-pt-011",
+      "category": 4,
+      "sku": "SKF-PT-011",
+      "description": "Elevated knitted polo featuring geometric micro-jacquard texture and seamless shoulder construction.",
+      "fabric": "100% Breathable Cotton Knit",
+      "fit": "Tailored Fit",
+      "color": "Deep Maroon",
+      "price": "1499.00",
+      "discount_price": "849.00",
+      "image": "products/skf_polo_t_shirts_polo_11.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 71,
+      "created_at": "2026-12-09T10:00:48.798Z",
+      "updated_at": "2026-12-09T10:00:48.798Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 75,
+    "fields": {
+      "name": "Riviera Engineered Chest-Stripe Polo - Sky",
+      "slug": "riviera-engineered-chest-stripe-polo-sky-skf-pt-012",
+      "category": 4,
+      "sku": "SKF-PT-012",
+      "description": "Clean geometric chest-stripe block on cool sky blue pique cotton with breathable side-slit hems.",
+      "fabric": "100% Pique Cotton",
+      "fit": "Slim Fit",
+      "color": "Sky & Navy",
+      "price": "1299.00",
+      "discount_price": "699.00",
+      "image": "products/skf_polo_t_shirts_striped_polo_12.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 29,
+      "created_at": "2026-12-09T10:00:48.818Z",
+      "updated_at": "2026-12-09T10:00:48.818Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 76,
+    "fields": {
+      "name": "Athletic Fit Stretch Crew-Neck T-Shirt - Olive",
+      "slug": "athletic-fit-stretch-crew-neck-t-shirt-olive-skf-pt-013",
+      "category": 4,
+      "sku": "SKF-PT-013",
+      "description": "Tailored athletic cut engineered to hug shoulders cleanly while leaving comfortable ease through the torso.",
+      "fabric": "95% Cotton, 5% Elastane",
+      "fit": "Slim Fit",
+      "color": "Forest Olive",
+      "price": "999.00",
+      "discount_price": "549.00",
+      "image": "products/skf_polo_t_shirts_crew_tee_13.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 73,
+      "created_at": "2026-12-09T10:00:48.840Z",
+      "updated_at": "2026-12-09T10:00:48.840Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 77,
+    "fields": {
+      "name": "Studio Monochrome Back-Print Oversized Tee",
+      "slug": "studio-monochrome-back-print-oversized-tee-skf-pt-014",
+      "category": 4,
+      "sku": "SKF-PT-014",
+      "description": "Relaxed street-fit heavyweight tee with high-density puff graphic detailing and reinforced shoulder tape.",
+      "fabric": "100% 240 GSM Combed Cotton",
+      "fit": "Relaxed Fit",
+      "color": "Off White",
+      "price": "1349.00",
+      "discount_price": "749.00",
+      "image": "products/skf_polo_t_shirts_oversized_tee_14.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.8",
+      "reviews_count": 48,
+      "created_at": "2026-12-09T10:00:48.860Z",
+      "updated_at": "2026-12-09T10:00:48.861Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 78,
+    "fields": {
+      "name": "Classic Heather Melange 3-Button Henley - Grey",
+      "slug": "classic-heather-melange-3-button-henley-grey-skf-pt-015",
+      "category": 4,
+      "sku": "SKF-PT-015",
+      "description": "Timeless marled heather grey henley featuring ribbed cuffs and soft tagless neck labeling.",
+      "fabric": "Cotton Melange Jersey",
+      "fit": "Regular Fit",
+      "color": "Heather Grey",
+      "price": "1099.00",
+      "discount_price": "599.00",
+      "image": "products/skf_polo_t_shirts_henley_15.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 47,
+      "created_at": "2026-12-09T10:00:48.882Z",
+      "updated_at": "2026-12-09T10:00:48.882Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 79,
+    "fields": {
+      "name": "Executive Zipper-Placket Knit Polo - Black",
+      "slug": "executive-zipper-placket-knit-polo-black-skf-pt-016",
+      "category": 4,
+      "sku": "SKF-PT-016",
+      "description": "Modern zip-collar polo shirt crafted in ultra-fine black pique cotton—an effortless upgrade to evening smart-casual dressing.",
+      "fabric": "100% Mercerized Cotton Pique",
+      "fit": "Slim Fit",
+      "color": "Jet Black",
+      "price": "1599.00",
+      "discount_price": "899.00",
+      "image": "products/skf_polo_t_shirts_polo_16.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 85,
+      "created_at": "2026-12-09T10:00:48.902Z",
+      "updated_at": "2026-12-09T10:00:48.902Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 80,
+    "fields": {
+      "name": "Smart-Flex 4-Way Stretch Chinos - Classic Khaki",
+      "slug": "smart-flex-4-way-stretch-chinos-classic-khaki-skf-tc-001",
+      "category": 5,
+      "sku": "SKF-TC-001",
+      "description": "Flat-front chinos engineered with 4-way comfort stretch and an internal concealed flex waistband. Crisp twill weave resists creasing during long commutes.",
+      "fabric": "97% Cotton, 3% Elastane Twill",
+      "fit": "Tailored Fit",
+      "color": "Classic Khaki",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_trousers_chinos_khaki_chino_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 32,
+      "created_at": "2026-12-09T10:00:48.922Z",
+      "updated_at": "2026-12-09T10:00:48.922Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 81,
+    "fields": {
+      "name": "Coastal Relaxed Tapered Chinos - Midnight Navy",
+      "slug": "coastal-relaxed-tapered-chinos-midnight-navy-skf-tc-002",
+      "category": 5,
+      "sku": "SKF-TC-002",
+      "description": "Soft peach-finished cotton twill chinos in versatile navy. Features deep slant pockets and horn-finish back button closures.",
+      "fabric": "98% Cotton, 2% Lycra",
+      "fit": "Regular Fit",
+      "color": "Midnight Navy",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_trousers_chinos_navy_chino_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.8",
+      "reviews_count": 83,
+      "created_at": "2026-12-09T10:00:48.944Z",
+      "updated_at": "2026-12-09T10:00:48.944Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 82,
+    "fields": {
+      "name": "Executive Wrinkle-Free Formal Trousers - Charcoal",
+      "slug": "executive-wrinkle-free-formal-trousers-charco-skf-tc-003",
+      "category": 5,
+      "sku": "SKF-TC-003",
+      "description": "Sharp central crease, concealed hook-and-bar closure, and breathable wool-touch poly-viscose suiting fabric ideal for boardrooms and weddings.",
+      "fabric": "Poly-Viscose Wool Touch",
+      "fit": "Tailored Fit",
+      "color": "Charcoal Grey",
+      "price": "1999.00",
+      "discount_price": "1199.00",
+      "image": "products/skf_trousers_chinos_formal_trouser_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 70,
+      "created_at": "2026-12-09T10:00:48.969Z",
+      "updated_at": "2026-12-09T10:00:48.969Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 83,
+    "fields": {
+      "name": "Noir Stretch Slim Formal Trousers - Jet Black",
+      "slug": "noir-stretch-slim-formal-trousers-jet-black-skf-tc-004",
+      "category": 5,
+      "sku": "SKF-TC-004",
+      "description": "Sleek jet-black tailored formal pants with rubberized inner shirt-grip waistband to keep formal shirts neatly tucked.",
+      "fabric": "78% Polyester, 20% Viscose, 2% Elastane",
+      "fit": "Slim Fit",
+      "color": "Jet Black",
+      "price": "1999.00",
+      "discount_price": "1149.00",
+      "image": "products/skf_trousers_chinos_black_trouser_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 81,
+      "created_at": "2026-12-09T10:00:48.993Z",
+      "updated_at": "2026-12-09T10:00:48.993Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 84,
+    "fields": {
+      "name": "Expedition Utility Stretch Chinos - Olive Green",
+      "slug": "expedition-utility-stretch-chinos-olive-green-skf-tc-005",
+      "category": 5,
+      "sku": "SKF-TC-005",
+      "description": "Rugged yet refined olive twill chinos featuring double-stitched seams, reinforced pocket bags, and comfortable ankle taper.",
+      "fabric": "97% Cotton, 3% Spandex Ripstop",
+      "fit": "Regular Fit",
+      "color": "Olive Green",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_trousers_chinos_olive_cargo_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 41,
+      "created_at": "2026-12-09T10:00:49.019Z",
+      "updated_at": "2026-12-09T10:00:49.019Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 85,
+    "fields": {
+      "name": "Weekend Relaxed Pleated Chinos - Warm Camel",
+      "slug": "weekend-relaxed-pleated-chinos-warm-camel-skf-tc-006",
+      "category": 5,
+      "sku": "SKF-TC-006",
+      "description": "Contemporary relaxed-leg khaki chinos offering generous thigh room and effortless drape with loafers or canvas sneakers.",
+      "fabric": "100% Brushed Cotton Twill",
+      "fit": "Relaxed Fit",
+      "color": "Warm Camel",
+      "price": "1799.00",
+      "discount_price": "999.00",
+      "image": "products/skf_trousers_chinos_khaki_chino_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.8",
+      "reviews_count": 41,
+      "created_at": "2026-12-09T10:00:49.041Z",
+      "updated_at": "2026-12-09T10:00:49.041Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 86,
+    "fields": {
+      "name": "Corporate Stretch Flat-Front Trousers - Deep Blue",
+      "slug": "corporate-stretch-flat-front-trousers-deep-bl-skf-tc-007",
+      "category": 5,
+      "sku": "SKF-TC-007",
+      "description": "Lightweight all-season trousers crafted for clean everyday office styling. Moisture-wicking pocketing ensures lasting comfort.",
+      "fabric": "Cotton Poly Elastane Blend",
+      "fit": "Slim Fit",
+      "color": "Deep Blue",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_trousers_chinos_navy_chino_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 67,
+      "created_at": "2026-12-09T10:00:49.065Z",
+      "updated_at": "2026-12-09T10:00:49.065Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 87,
+    "fields": {
+      "name": "Savile Crease-Guard Formal Trousers - Steel Grey",
+      "slug": "savile-crease-guard-formal-trousers-steel-gre-skf-tc-008",
+      "category": 5,
+      "sku": "SKF-TC-008",
+      "description": "Fine cross-dyed steel grey suiting fabric engineered with crease-recovery technology and clean tapered hems.",
+      "fabric": "Terry-Rayon Stretch Suiting",
+      "fit": "Slim Fit",
+      "color": "Steel Grey",
+      "price": "2099.00",
+      "discount_price": "1249.00",
+      "image": "products/skf_trousers_chinos_formal_trouser_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 75,
+      "created_at": "2026-12-09T10:00:49.088Z",
+      "updated_at": "2026-12-09T10:00:49.088Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 88,
+    "fields": {
+      "name": "Boardroom Classic Slim Trousers - Pitch Black",
+      "slug": "boardroom-classic-slim-trousers-pitch-black-skf-tc-009",
+      "category": 5,
+      "sku": "SKF-TC-009",
+      "description": "Ultra-clean flat-front formal trousers featuring French fly construction and breathable half-lined knee panels.",
+      "fabric": "Premium Poly-Wool Blend",
+      "fit": "Slim Fit",
+      "color": "Pitch Black",
+      "price": "2199.00",
+      "discount_price": "1299.00",
+      "image": "products/skf_trousers_chinos_black_trouser_09.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 86,
+      "created_at": "2026-12-09T10:00:49.115Z",
+      "updated_at": "2026-12-09T10:00:49.115Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 89,
+    "fields": {
+      "name": "Desert Sand Comfort-Waist Chinos - Beige",
+      "slug": "desert-sand-comfort-waist-chinos-beige-skf-tc-010",
+      "category": 5,
+      "sku": "SKF-TC-010",
+      "description": "Pre-washed sand beige chinos that pair seamlessly with navy polos, white linens, or black casual shirts.",
+      "fabric": "98% Combed Cotton, 2% Elastane",
+      "fit": "Regular Fit",
+      "color": "Desert Beige",
+      "price": "1699.00",
+      "discount_price": "949.00",
+      "image": "products/skf_trousers_chinos_khaki_chino_10.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 33,
+      "created_at": "2026-12-09T10:00:49.137Z",
+      "updated_at": "2026-12-09T10:00:49.137Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 90,
+    "fields": {
+      "name": "Imperial Dress Formal Trousers - Carbon Black",
+      "slug": "imperial-dress-formal-trousers-carbon-black-skf-tc-011",
+      "category": 5,
+      "sku": "SKF-TC-011",
+      "description": "Crisp dress trousers tailored for weddings, receptions, and formal evening occasions with impeccable leg drape.",
+      "fabric": "Fine Viscose Stretch Suiting",
+      "fit": "Tailored Fit",
+      "color": "Carbon Black",
+      "price": "2099.00",
+      "discount_price": "1199.00",
+      "image": "products/skf_trousers_chinos_black_trouser_11.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 51,
+      "created_at": "2026-12-09T10:00:49.160Z",
+      "updated_at": "2026-12-09T10:00:49.160Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 91,
+    "fields": {
+      "name": "Urban Multi-Pocket Cargo Chinos - Forest Olive",
+      "slug": "urban-multi-pocket-cargo-chinos-forest-olive-skf-tc-012",
+      "category": 5,
+      "sku": "SKF-TC-012",
+      "description": "Modern streamlined cargo pockets flush-mounted onto stretch cotton twill for sleek utility without bulk.",
+      "fabric": "98% Cotton, 2% Spandex",
+      "fit": "Relaxed Fit",
+      "color": "Forest Olive",
+      "price": "1999.00",
+      "discount_price": "1149.00",
+      "image": "products/skf_trousers_chinos_olive_cargo_12.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 26,
+      "created_at": "2026-12-09T10:00:49.190Z",
+      "updated_at": "2026-12-09T10:00:49.190Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 92,
+    "fields": {
+      "name": "Heritage Charcoal Melange Formal Trousers",
+      "slug": "heritage-charcoal-melange-formal-trousers-skf-tc-013",
+      "category": 5,
+      "sku": "SKF-TC-013",
+      "description": "Subtle mottled charcoal weave with superior recovery and crisp front pleats for refined executive tailoring.",
+      "fabric": "Poly-Viscose Lycra Blend",
+      "fit": "Slim Fit",
+      "color": "Charcoal Melange",
+      "price": "2199.00",
+      "discount_price": "1249.00",
+      "image": "products/skf_trousers_chinos_formal_trouser_13.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 14,
+      "created_at": "2026-12-09T10:00:49.214Z",
+      "updated_at": "2026-12-09T10:00:49.214Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 93,
+    "fields": {
+      "name": "Sovereign Evening Tux-Touch Black Trousers",
+      "slug": "sovereign-evening-tux-touch-black-trousers-skf-tc-014",
+      "category": 5,
+      "sku": "SKF-TC-014",
+      "description": "Rich evening-wear trousers featuring satin-piped interior waistband and crisp tailored taper.",
+      "fabric": "Superfine Poly-Viscose Elastane",
+      "fit": "Slim Fit",
+      "color": "Jet Black",
+      "price": "2299.00",
+      "discount_price": "1349.00",
+      "image": "products/skf_trousers_chinos_black_trouser_14.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 83,
+      "created_at": "2026-12-09T10:00:49.238Z",
+      "updated_at": "2026-12-09T10:00:49.238Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 94,
+    "fields": {
+      "name": "Lucknowi Chikankari Mirror-Accent Kurta - Ivory",
+      "slug": "lucknowi-chikankari-mirror-accent-kurta-ivory-skf-kf-001",
+      "category": 6,
+      "sku": "SKF-KF-001",
+      "description": "Intricate tone-on-tone Lucknowi chikankari embroidery accentuated with subtle micro-mirror detailing along the placket and mandarin collar.",
+      "fabric": "100% Soft Slub Cotton",
+      "fit": "Regular Fit",
+      "color": "Ivory Cream",
+      "price": "2499.00",
+      "discount_price": "1499.00",
+      "image": "products/skf_kurta_festive_wear_chikankari_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 79,
+      "created_at": "2026-12-09T10:00:49.266Z",
+      "updated_at": "2026-12-09T10:00:49.266Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 95,
+    "fields": {
+      "name": "Royal Dupion Silk Sequins Festive Kurta Set",
+      "slug": "royal-dupion-silk-sequins-festive-kurta-set-skf-kf-002",
+      "category": 6,
+      "sku": "SKF-KF-002",
+      "description": "Lustrous dupion silk kurta adorned with delicate geometric zari and sequin embroidery, paired with a matching tailored churidar pajama.",
+      "fabric": "Pure Dupion Silk Blend",
+      "fit": "Tailored Fit",
+      "color": "Champagne Gold",
+      "price": "3499.00",
+      "discount_price": "2199.00",
+      "image": "products/skf_kurta_festive_wear_festive_silk_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 30,
+      "created_at": "2026-12-09T10:00:49.289Z",
+      "updated_at": "2026-12-09T10:00:49.289Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 96,
+    "fields": {
+      "name": "Sovereign Handloom Cotton Pathani Kurta - Navy",
+      "slug": "sovereign-handloom-cotton-pathani-kurta-navy-skf-kf-003",
+      "category": 6,
+      "sku": "SKF-KF-003",
+      "description": "Traditional Pathani silhouette featuring structured shoulder epaulettes, dual chest flap pockets, and curved hemline.",
+      "fabric": "100% Heavy Handloom Cotton",
+      "fit": "Relaxed Fit",
+      "color": "Royal Navy",
+      "price": "2299.00",
+      "discount_price": "1349.00",
+      "image": "products/skf_kurta_festive_wear_pathani_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 79,
+      "created_at": "2026-12-09T10:00:49.312Z",
+      "updated_at": "2026-12-09T10:00:49.312Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 97,
+    "fields": {
+      "name": "Nawab Velvet-Touch Kurta & Nehru Jacket Set",
+      "slug": "nawab-velvet-touch-kurta-nehru-jacket-set-skf-kf-004",
+      "category": 6,
+      "sku": "SKF-KF-004",
+      "description": "Complete 3-piece festive ensemble pairing a rich silk-blend kurta and pajama with a tailored woven Nehru waistcoat and pocket square.",
+      "fabric": "Silk Blend & Jacquard Brocade",
+      "fit": "Tailored Fit",
+      "color": "Wine & Gold",
+      "price": "3999.00",
+      "discount_price": "2499.00",
+      "image": "products/skf_kurta_festive_wear_nehru_jacket_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 46,
+      "created_at": "2026-12-09T10:00:49.339Z",
+      "updated_at": "2026-12-09T10:00:49.339Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 98,
+    "fields": {
+      "name": "Minimalist Textured Khadi Cotton Long Kurta - Sage",
+      "slug": "minimalist-textured-khadi-cotton-long-kurta-s-skf-kf-005",
+      "category": 6,
+      "sku": "SKF-KF-005",
+      "description": "Earthy hand-loomed khadi cotton kurta with breathable side slits and wooden-finish loop buttons—ideal for daytime pujas and Diwali gatherings.",
+      "fabric": "100% Organic Slub Khadi",
+      "fit": "Regular Fit",
+      "color": "Sage Green",
+      "price": "1799.00",
+      "discount_price": "1049.00",
+      "image": "products/skf_kurta_festive_wear_cotton_kurta_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 45,
+      "created_at": "2026-12-09T10:00:49.360Z",
+      "updated_at": "2026-12-09T10:00:49.360Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 99,
+    "fields": {
+      "name": "Heritage Pastel Chikankari Festive Kurta - Sky",
+      "slug": "heritage-pastel-chikankari-festive-kurta-sky-skf-kf-006",
+      "category": 6,
+      "sku": "SKF-KF-006",
+      "description": "All-over floral chikankari threadwork in soothing powder blue. Soft breathable cotton keeps you comfortable through long wedding ceremonies.",
+      "fabric": "100% Breathable Mul Cotton",
+      "fit": "Regular Fit",
+      "color": "Powder Sky",
+      "price": "2399.00",
+      "discount_price": "1399.00",
+      "image": "products/skf_kurta_festive_wear_chikankari_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.8",
+      "reviews_count": 38,
+      "created_at": "2026-12-09T10:00:49.382Z",
+      "updated_at": "2026-12-09T10:00:49.382Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 100,
+    "fields": {
+      "name": "Midnight Black Threadwork Pathani Kurta",
+      "slug": "midnight-black-threadwork-pathani-kurta-skf-kf-007",
+      "category": 6,
+      "sku": "SKF-KF-007",
+      "description": "Crisp matte black Pathani kurta detailed with tonal placket embroidery and roll-up sleeve tabs for bold evening presence.",
+      "fabric": "100% Cotton Poplin",
+      "fit": "Relaxed Fit",
+      "color": "Midnight Black",
+      "price": "2199.00",
+      "discount_price": "1299.00",
+      "image": "products/skf_kurta_festive_wear_pathani_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 67,
+      "created_at": "2026-12-09T10:00:49.402Z",
+      "updated_at": "2026-12-09T10:00:49.402Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 101,
+    "fields": {
+      "name": "Regal Jacquard Nehru Jacket & Black Kurta Set",
+      "slug": "regal-jacquard-nehru-jacket-black-kurta-set-skf-kf-008",
+      "category": 6,
+      "sku": "SKF-KF-008",
+      "description": "Timeless black kurta-pajama layered with a structured self-textured Mandarin Nehru jacket and antique brass buttons.",
+      "fabric": "Cotton Silk & Silk Jacquard",
+      "fit": "Tailored Fit",
+      "color": "Black & Charcoal",
+      "price": "3699.00",
+      "discount_price": "2299.00",
+      "image": "products/skf_kurta_festive_wear_nehru_jacket_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 44,
+      "created_at": "2026-12-09T10:00:49.423Z",
+      "updated_at": "2026-12-09T10:00:49.423Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 102,
+    "fields": {
+      "name": "Festive Band-Collar Pure Cotton Kurta - Maroon",
+      "slug": "festive-band-collar-pure-cotton-kurta-maroon-skf-kf-009",
+      "category": 6,
+      "sku": "SKF-KF-009",
+      "description": "Vibrant festive maroon cotton kurta with subtle satin piping along the collar and clean concealed button placket.",
+      "fabric": "100% Mercerized Cotton",
+      "fit": "Slim Fit",
+      "color": "Deep Maroon",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_kurta_festive_wear_cotton_kurta_09.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 55,
+      "created_at": "2026-12-09T10:00:49.442Z",
+      "updated_at": "2026-12-09T10:00:49.442Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 103,
+    "fields": {
+      "name": "Artisan Floral Thread Chikankari Kurta - Mint",
+      "slug": "artisan-floral-thread-chikankari-kurta-mint-skf-kf-010",
+      "category": 6,
+      "sku": "SKF-KF-010",
+      "description": "Fresh mint green kurta richly embroidered across the yoke and sleeves. Pairs cleanly with off-white pyjamas or slim blue denim.",
+      "fabric": "100% Combed Cotton",
+      "fit": "Regular Fit",
+      "color": "Mint Green",
+      "price": "2499.00",
+      "discount_price": "1449.00",
+      "image": "products/skf_kurta_festive_wear_chikankari_10.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 45,
+      "created_at": "2026-12-09T10:00:49.463Z",
+      "updated_at": "2026-12-09T10:00:49.463Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 104,
+    "fields": {
+      "name": "Maharaja Art-Silk Gold Embroidered Kurta Pajama",
+      "slug": "maharaja-art-silk-gold-embroidered-kurta-paja-skf-kf-011",
+      "category": 6,
+      "sku": "SKF-KF-011",
+      "description": "Opulent golden-hue art silk kurta set crafted for haldi, mehendi, and festive poojas. Soft inner cotton lining prevents skin irritation.",
+      "fabric": "Banarasi Art Silk",
+      "fit": "Regular Fit",
+      "color": "Saffron Gold",
+      "price": "2999.00",
+      "discount_price": "1799.00",
+      "image": "products/skf_kurta_festive_wear_festive_silk_11.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 43,
+      "created_at": "2026-12-09T10:00:49.483Z",
+      "updated_at": "2026-12-09T10:00:49.483Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 105,
+    "fields": {
+      "name": "Classic Jet Black Solid Tailored Pathani Kurta",
+      "slug": "classic-jet-black-solid-tailored-pathani-kurt-skf-kf-012",
+      "category": 6,
+      "sku": "SKF-KF-012",
+      "description": "Sharp solid black Pathani cut with crisp shirt collar, cuffed sleeves, and bold contrast stitching.",
+      "fabric": "100% Heavy Twill Cotton",
+      "fit": "Regular Fit",
+      "color": "Jet Black",
+      "price": "2099.00",
+      "discount_price": "1249.00",
+      "image": "products/skf_kurta_festive_wear_pathani_12.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 42,
+      "created_at": "2026-12-09T10:00:49.504Z",
+      "updated_at": "2026-12-09T10:00:49.504Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 106,
+    "fields": {
+      "name": "Udaipur Floral Print Nehru Jacket Kurta Ensemble",
+      "slug": "udaipur-floral-print-nehru-jacket-kurta-ensem-skf-kf-013",
+      "category": 6,
+      "sku": "SKF-KF-013",
+      "description": "Classic ivory kurta and pyjama elevated by a vibrant teal-floral printed bandhgala Nehru jacket.",
+      "fabric": "Cotton Blend & Printed Silk",
+      "fit": "Tailored Fit",
+      "color": "Teal & Ivory",
+      "price": "3499.00",
+      "discount_price": "2099.00",
+      "image": "products/skf_kurta_festive_wear_nehru_jacket_13.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 44,
+      "created_at": "2026-12-09T10:00:49.524Z",
+      "updated_at": "2026-12-09T10:00:49.524Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 107,
+    "fields": {
+      "name": "Everyday Pure Cotton Short-Length Kurta - Mustard",
+      "slug": "everyday-pure-cotton-short-length-kurta-musta-skf-kf-014",
+      "category": 6,
+      "sku": "SKF-KF-014",
+      "description": "Versatile mid-thigh casual kurta styled to pair seamlessly with dark indigo jeans or rolled chinos.",
+      "fabric": "100% Breathable Cambric Cotton",
+      "fit": "Slim Fit",
+      "color": "Mustard Yellow",
+      "price": "1599.00",
+      "discount_price": "899.00",
+      "image": "products/skf_kurta_festive_wear_cotton_kurta_14.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.9",
+      "reviews_count": 29,
+      "created_at": "2026-12-09T10:00:49.545Z",
+      "updated_at": "2026-12-09T10:00:49.545Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 108,
+    "fields": {
+      "name": "Sangeet White-on-White Chikankari Sequins Kurta",
+      "slug": "sangeet-white-on-white-chikankari-sequins-kur-skf-kf-015",
+      "category": 6,
+      "sku": "SKF-KF-015",
+      "description": "Luminous pearl-white chikankari kurta highlighted with subtle silver-thread highlights for evening receptions.",
+      "fabric": "100% Fine Muslin Cotton",
+      "fit": "Tailored Fit",
+      "color": "Pearl White",
+      "price": "2699.00",
+      "discount_price": "1599.00",
+      "image": "products/skf_kurta_festive_wear_chikankari_15.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 23,
+      "created_at": "2026-12-09T10:00:49.566Z",
+      "updated_at": "2026-12-09T10:00:49.566Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 109,
+    "fields": {
+      "name": "AeroDri Perforated Gym Training T-Shirt - Charcoal",
+      "slug": "aerodri-perforated-gym-training-t-shirt-charc-skf-aw-001",
+      "category": 7,
+      "sku": "SKF-AW-001",
+      "description": "Featherweight 4-way stretch dry-fit tee engineered with laser-perforated back ventilation zones to accelerate sweat evaporation during intense lifts.",
+      "fabric": "92% Polyester, 8% Spandex Mesh",
+      "fit": "Slim Fit",
+      "color": "Charcoal Black",
+      "price": "999.00",
+      "discount_price": "549.00",
+      "image": "products/skf_activewear_gymwear_gym_tee_01.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "5.0",
+      "reviews_count": 58,
+      "created_at": "2026-12-09T10:00:49.587Z",
+      "updated_at": "2026-12-09T10:00:49.587Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 110,
+    "fields": {
+      "name": "FlexPro Tapered Athletic Gym Joggers - Black",
+      "slug": "flexpro-tapered-athletic-gym-joggers-black-skf-aw-002",
+      "category": 7,
+      "sku": "SKF-AW-002",
+      "description": "4-way stretch training trackpants with zippered side pockets for phone security, articulated knee darts, and sleek ankle cuffs.",
+      "fabric": "88% Nylon, 12% Elastane",
+      "fit": "Slim Fit",
+      "color": "Stealth Black",
+      "price": "1599.00",
+      "discount_price": "899.00",
+      "image": "products/skf_activewear_gymwear_joggers_02.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.6",
+      "reviews_count": 17,
+      "created_at": "2026-12-09T10:00:49.608Z",
+      "updated_at": "2026-12-09T10:00:49.608Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 111,
+    "fields": {
+      "name": "Velocity Quarter-Zip Athletic Sweatshirt - Navy",
+      "slug": "velocity-quarter-zip-athletic-sweatshirt-navy-skf-aw-003",
+      "category": 7,
+      "sku": "SKF-AW-003",
+      "description": "Structured quarter-zip training pullover featuring a mock funnel neck, raglan sleeves, and breathable sweat-wicking interior.",
+      "fabric": "260 GSM Cotton-Poly Tech Fleece",
+      "fit": "Slim Fit",
+      "color": "Midnight Navy",
+      "price": "1899.00",
+      "discount_price": "1099.00",
+      "image": "products/skf_activewear_gymwear_hoodie_zip_03.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.9",
+      "reviews_count": 31,
+      "created_at": "2026-12-09T10:00:49.627Z",
+      "updated_at": "2026-12-09T10:00:49.627Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 112,
+    "fields": {
+      "name": "Pulse Moisture-Wicking Running Tee - Neon Olive",
+      "slug": "pulse-moisture-wicking-running-tee-neon-olive-skf-aw-004",
+      "category": 7,
+      "sku": "SKF-AW-004",
+      "description": "Anti-chafe flatlock seam construction and reflective chest strip make this tee ideal for early morning runs and HIIT workouts.",
+      "fabric": "100% Micro-Pique DryFit Poly",
+      "fit": "Regular Fit",
+      "color": "Neon Olive",
+      "price": "899.00",
+      "discount_price": "499.00",
+      "image": "products/skf_activewear_gymwear_gym_tee_04.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": false,
+      "rating": "4.7",
+      "reviews_count": 21,
+      "created_at": "2026-12-09T10:00:49.649Z",
+      "updated_at": "2026-12-09T10:00:49.649Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 113,
+    "fields": {
+      "name": "Core Cotton-Tech Slim Trackpants - Heather Grey",
+      "slug": "core-cotton-tech-slim-trackpants-heather-grey-skf-aw-005",
+      "category": 7,
+      "sku": "SKF-AW-005",
+      "description": "Soft double-knit French terry joggers combining street-ready lounge comfort with gym-grade durability and drawstring waist.",
+      "fabric": "75% Cotton, 20% Poly, 5% Spandex",
+      "fit": "Tailored Fit",
+      "color": "Heather Grey",
+      "price": "1499.00",
+      "discount_price": "849.00",
+      "image": "products/skf_activewear_gymwear_joggers_05.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 14,
+      "created_at": "2026-12-09T10:00:49.671Z",
+      "updated_at": "2026-12-09T10:00:49.671Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 114,
+    "fields": {
+      "name": "Endurance Thermal Tech Training Hoodie - Black",
+      "slug": "endurance-thermal-tech-training-hoodie-black-skf-aw-006",
+      "category": 7,
+      "sku": "SKF-AW-006",
+      "description": "Lightweight structured gym jacket with full-zip storm guard, thumbhole cuffs, and zippered utility arm pocket.",
+      "fabric": "Poly-Spandex Scuba Fleece",
+      "fit": "Regular Fit",
+      "color": "Matte Black",
+      "price": "1999.00",
+      "discount_price": "1199.00",
+      "image": "products/skf_activewear_gymwear_hoodie_zip_06.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.8",
+      "reviews_count": 70,
+      "created_at": "2026-12-09T10:00:49.692Z",
+      "updated_at": "2026-12-09T10:00:49.692Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 115,
+    "fields": {
+      "name": "Titan Compression Muscle Fit Training Top - Blue",
+      "slug": "titan-compression-muscle-fit-training-top-blu-skf-aw-007",
+      "category": 7,
+      "sku": "SKF-AW-007",
+      "description": "Second-skin compression fit supports muscle recovery and maximizes range of motion across bench, pull, and cardio sessions.",
+      "fabric": "85% Nylon, 15% Elastane",
+      "fit": "Slim Fit",
+      "color": "Cobalt Blue",
+      "price": "1099.00",
+      "discount_price": "599.00",
+      "image": "products/skf_activewear_gymwear_gym_tee_07.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_new_arrival": true,
+      "rating": "4.7",
+      "reviews_count": 16,
+      "created_at": "2026-12-09T10:00:49.712Z",
+      "updated_at": "2026-12-09T10:00:49.712Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 116,
+    "fields": {
+      "name": "Sprint Ankle-Length Gym Trackpants - Ink Black",
+      "slug": "sprint-ankle-length-gym-trackpants-ink-black-skf-aw-008",
+      "category": 7,
+      "sku": "SKF-AW-008",
+      "description": "Tapered ankle-length training joggers crafted from water-repellent quick-dry stretch fabric for seamless gym-to-street transitions.",
+      "fabric": "90% Polyamide, 10% Elastane",
+      "fit": "Slim Fit",
+      "color": "Ink Black",
+      "price": "1549.00",
+      "discount_price": "899.00",
+      "image": "products/skf_activewear_gymwear_joggers_08.jpg",
+      "image_url": "",
+      "image_2_url": "",
+      "image_3_url": "",
+      "is_available": true,
+      "is_featured": false,
+      "is_bestseller": false,
+      "is_new_arrival": false,
+      "rating": "4.6",
+      "reviews_count": 85,
+      "created_at": "2026-12-09T10:00:49.734Z",
+      "updated_at": "2026-12-09T10:00:49.734Z"
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 52,
+    "fields": {
+      "product": 13,
+      "size": "30",
+      "stock_quantity": 25
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 53,
+    "fields": {
+      "product": 13,
+      "size": "32",
+      "stock_quantity": 24
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 54,
+    "fields": {
+      "product": 13,
+      "size": "34",
+      "stock_quantity": 25
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 55,
+    "fields": {
+      "product": 13,
+      "size": "36",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 56,
+    "fields": {
+      "product": 13,
+      "size": "38",
+      "stock_quantity": 25
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 57,
+    "fields": {
+      "product": 14,
+      "size": "M",
+      "stock_quantity": 30
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 58,
+    "fields": {
+      "product": 14,
+      "size": "L",
+      "stock_quantity": 30
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 59,
+    "fields": {
+      "product": 14,
+      "size": "XL",
+      "stock_quantity": 30
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 60,
+    "fields": {
+      "product": 14,
+      "size": "XXL",
+      "stock_quantity": 28
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 62,
+    "fields": {
+      "product": 17,
+      "size": "S",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 63,
+    "fields": {
+      "product": 17,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 64,
+    "fields": {
+      "product": 17,
+      "size": "L",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 65,
+    "fields": {
+      "product": 17,
+      "size": "XL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 66,
+    "fields": {
+      "product": 17,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 67,
+    "fields": {
+      "product": 18,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 68,
+    "fields": {
+      "product": 18,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 69,
+    "fields": {
+      "product": 18,
+      "size": "L",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 70,
+    "fields": {
+      "product": 18,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 71,
+    "fields": {
+      "product": 18,
+      "size": "XXL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 72,
+    "fields": {
+      "product": 19,
+      "size": "S",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 73,
+    "fields": {
+      "product": 19,
+      "size": "M",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 74,
+    "fields": {
+      "product": 19,
+      "size": "L",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 75,
+    "fields": {
+      "product": 19,
+      "size": "XL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 76,
+    "fields": {
+      "product": 19,
+      "size": "XXL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 77,
+    "fields": {
+      "product": 20,
+      "size": "S",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 78,
+    "fields": {
+      "product": 20,
+      "size": "M",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 79,
+    "fields": {
+      "product": 20,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 80,
+    "fields": {
+      "product": 20,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 81,
+    "fields": {
+      "product": 20,
+      "size": "XXL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 82,
+    "fields": {
+      "product": 21,
+      "size": "S",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 83,
+    "fields": {
+      "product": 21,
+      "size": "M",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 84,
+    "fields": {
+      "product": 21,
+      "size": "L",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 85,
+    "fields": {
+      "product": 21,
+      "size": "XL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 86,
+    "fields": {
+      "product": 21,
+      "size": "XXL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 87,
+    "fields": {
+      "product": 22,
+      "size": "S",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 88,
+    "fields": {
+      "product": 22,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 89,
+    "fields": {
+      "product": 22,
+      "size": "L",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 90,
+    "fields": {
+      "product": 22,
+      "size": "XL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 91,
+    "fields": {
+      "product": 22,
+      "size": "XXL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 92,
+    "fields": {
+      "product": 23,
+      "size": "S",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 93,
+    "fields": {
+      "product": 23,
+      "size": "M",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 94,
+    "fields": {
+      "product": 23,
+      "size": "L",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 95,
+    "fields": {
+      "product": 23,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 96,
+    "fields": {
+      "product": 23,
+      "size": "XXL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 97,
+    "fields": {
+      "product": 24,
+      "size": "S",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 98,
+    "fields": {
+      "product": 24,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 99,
+    "fields": {
+      "product": 24,
+      "size": "L",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 100,
+    "fields": {
+      "product": 24,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 101,
+    "fields": {
+      "product": 24,
+      "size": "XXL",
+      "stock_quantity": 0
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 102,
+    "fields": {
+      "product": 25,
+      "size": "S",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 103,
+    "fields": {
+      "product": 25,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 104,
+    "fields": {
+      "product": 25,
+      "size": "L",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 105,
+    "fields": {
+      "product": 25,
+      "size": "XL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 106,
+    "fields": {
+      "product": 25,
+      "size": "XXL",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 107,
+    "fields": {
+      "product": 26,
+      "size": "S",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 108,
+    "fields": {
+      "product": 26,
+      "size": "M",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 109,
+    "fields": {
+      "product": 26,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 110,
+    "fields": {
+      "product": 26,
+      "size": "XL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 111,
+    "fields": {
+      "product": 26,
+      "size": "XXL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 112,
+    "fields": {
+      "product": 27,
+      "size": "S",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 113,
+    "fields": {
+      "product": 27,
+      "size": "M",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 114,
+    "fields": {
+      "product": 27,
+      "size": "L",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 115,
+    "fields": {
+      "product": 27,
+      "size": "XL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 116,
+    "fields": {
+      "product": 27,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 117,
+    "fields": {
+      "product": 28,
+      "size": "S",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 118,
+    "fields": {
+      "product": 28,
+      "size": "M",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 119,
+    "fields": {
+      "product": 28,
+      "size": "L",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 120,
+    "fields": {
+      "product": 28,
+      "size": "XL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 121,
+    "fields": {
+      "product": 28,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 122,
+    "fields": {
+      "product": 29,
+      "size": "S",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 123,
+    "fields": {
+      "product": 29,
+      "size": "M",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 124,
+    "fields": {
+      "product": 29,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 125,
+    "fields": {
+      "product": 29,
+      "size": "XL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 126,
+    "fields": {
+      "product": 29,
+      "size": "XXL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 127,
+    "fields": {
+      "product": 30,
+      "size": "S",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 128,
+    "fields": {
+      "product": 30,
+      "size": "M",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 129,
+    "fields": {
+      "product": 30,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 130,
+    "fields": {
+      "product": 30,
+      "size": "XL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 131,
+    "fields": {
+      "product": 30,
+      "size": "XXL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 132,
+    "fields": {
+      "product": 31,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 133,
+    "fields": {
+      "product": 31,
+      "size": "M",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 134,
+    "fields": {
+      "product": 31,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 135,
+    "fields": {
+      "product": 31,
+      "size": "XL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 136,
+    "fields": {
+      "product": 31,
+      "size": "XXL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 137,
+    "fields": {
+      "product": 32,
+      "size": "S",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 138,
+    "fields": {
+      "product": 32,
+      "size": "M",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 139,
+    "fields": {
+      "product": 32,
+      "size": "L",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 140,
+    "fields": {
+      "product": 32,
+      "size": "XL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 141,
+    "fields": {
+      "product": 32,
+      "size": "XXL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 142,
+    "fields": {
+      "product": 33,
+      "size": "S",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 143,
+    "fields": {
+      "product": 33,
+      "size": "M",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 144,
+    "fields": {
+      "product": 33,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 145,
+    "fields": {
+      "product": 33,
+      "size": "XL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 146,
+    "fields": {
+      "product": 33,
+      "size": "XXL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 147,
+    "fields": {
+      "product": 34,
+      "size": "S",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 148,
+    "fields": {
+      "product": 34,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 149,
+    "fields": {
+      "product": 34,
+      "size": "L",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 150,
+    "fields": {
+      "product": 34,
+      "size": "XL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 151,
+    "fields": {
+      "product": 34,
+      "size": "XXL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 152,
+    "fields": {
+      "product": 35,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 153,
+    "fields": {
+      "product": 35,
+      "size": "M",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 154,
+    "fields": {
+      "product": 35,
+      "size": "L",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 155,
+    "fields": {
+      "product": 35,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 156,
+    "fields": {
+      "product": 35,
+      "size": "XXL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 157,
+    "fields": {
+      "product": 36,
+      "size": "S",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 158,
+    "fields": {
+      "product": 36,
+      "size": "M",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 159,
+    "fields": {
+      "product": 36,
+      "size": "L",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 160,
+    "fields": {
+      "product": 36,
+      "size": "XL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 161,
+    "fields": {
+      "product": 36,
+      "size": "XXL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 162,
+    "fields": {
+      "product": 37,
+      "size": "S",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 163,
+    "fields": {
+      "product": 37,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 164,
+    "fields": {
+      "product": 37,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 165,
+    "fields": {
+      "product": 37,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 166,
+    "fields": {
+      "product": 37,
+      "size": "XXL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 167,
+    "fields": {
+      "product": 38,
+      "size": "S",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 168,
+    "fields": {
+      "product": 38,
+      "size": "M",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 169,
+    "fields": {
+      "product": 38,
+      "size": "L",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 170,
+    "fields": {
+      "product": 38,
+      "size": "XL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 171,
+    "fields": {
+      "product": 38,
+      "size": "XXL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 172,
+    "fields": {
+      "product": 39,
+      "size": "S",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 173,
+    "fields": {
+      "product": 39,
+      "size": "M",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 174,
+    "fields": {
+      "product": 39,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 175,
+    "fields": {
+      "product": 39,
+      "size": "XL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 176,
+    "fields": {
+      "product": 39,
+      "size": "XXL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 177,
+    "fields": {
+      "product": 40,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 178,
+    "fields": {
+      "product": 40,
+      "size": "M",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 179,
+    "fields": {
+      "product": 40,
+      "size": "L",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 180,
+    "fields": {
+      "product": 40,
+      "size": "XL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 181,
+    "fields": {
+      "product": 40,
+      "size": "XXL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 182,
+    "fields": {
+      "product": 41,
+      "size": "S",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 183,
+    "fields": {
+      "product": 41,
+      "size": "M",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 184,
+    "fields": {
+      "product": 41,
+      "size": "L",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 185,
+    "fields": {
+      "product": 41,
+      "size": "XL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 186,
+    "fields": {
+      "product": 41,
+      "size": "XXL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 187,
+    "fields": {
+      "product": 42,
+      "size": "S",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 188,
+    "fields": {
+      "product": 42,
+      "size": "M",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 189,
+    "fields": {
+      "product": 42,
+      "size": "L",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 190,
+    "fields": {
+      "product": 42,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 191,
+    "fields": {
+      "product": 42,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 192,
+    "fields": {
+      "product": 43,
+      "size": "S",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 193,
+    "fields": {
+      "product": 43,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 194,
+    "fields": {
+      "product": 43,
+      "size": "L",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 195,
+    "fields": {
+      "product": 43,
+      "size": "XL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 196,
+    "fields": {
+      "product": 43,
+      "size": "XXL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 197,
+    "fields": {
+      "product": 44,
+      "size": "S",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 198,
+    "fields": {
+      "product": 44,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 199,
+    "fields": {
+      "product": 44,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 200,
+    "fields": {
+      "product": 44,
+      "size": "XL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 201,
+    "fields": {
+      "product": 44,
+      "size": "XXL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 202,
+    "fields": {
+      "product": 45,
+      "size": "S",
+      "stock_quantity": 0
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 203,
+    "fields": {
+      "product": 45,
+      "size": "M",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 204,
+    "fields": {
+      "product": 45,
+      "size": "L",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 205,
+    "fields": {
+      "product": 45,
+      "size": "XL",
+      "stock_quantity": 0
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 206,
+    "fields": {
+      "product": 45,
+      "size": "XXL",
+      "stock_quantity": 0
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 207,
+    "fields": {
+      "product": 46,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 208,
+    "fields": {
+      "product": 46,
+      "size": "M",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 209,
+    "fields": {
+      "product": 46,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 210,
+    "fields": {
+      "product": 46,
+      "size": "XL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 211,
+    "fields": {
+      "product": 46,
+      "size": "XXL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 212,
+    "fields": {
+      "product": 47,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 213,
+    "fields": {
+      "product": 47,
+      "size": "M",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 214,
+    "fields": {
+      "product": 47,
+      "size": "L",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 215,
+    "fields": {
+      "product": 47,
+      "size": "XL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 216,
+    "fields": {
+      "product": 47,
+      "size": "XXL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 217,
+    "fields": {
+      "product": 48,
+      "size": "S",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 218,
+    "fields": {
+      "product": 48,
+      "size": "M",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 219,
+    "fields": {
+      "product": 48,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 220,
+    "fields": {
+      "product": 48,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 221,
+    "fields": {
+      "product": 48,
+      "size": "XXL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 222,
+    "fields": {
+      "product": 49,
+      "size": "28",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 223,
+    "fields": {
+      "product": 49,
+      "size": "30",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 224,
+    "fields": {
+      "product": 49,
+      "size": "32",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 225,
+    "fields": {
+      "product": 49,
+      "size": "34",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 226,
+    "fields": {
+      "product": 49,
+      "size": "36",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 227,
+    "fields": {
+      "product": 49,
+      "size": "38",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 228,
+    "fields": {
+      "product": 50,
+      "size": "28",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 229,
+    "fields": {
+      "product": 50,
+      "size": "30",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 230,
+    "fields": {
+      "product": 50,
+      "size": "32",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 231,
+    "fields": {
+      "product": 50,
+      "size": "34",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 232,
+    "fields": {
+      "product": 50,
+      "size": "36",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 233,
+    "fields": {
+      "product": 50,
+      "size": "38",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 234,
+    "fields": {
+      "product": 51,
+      "size": "28",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 235,
+    "fields": {
+      "product": 51,
+      "size": "30",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 236,
+    "fields": {
+      "product": 51,
+      "size": "32",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 237,
+    "fields": {
+      "product": 51,
+      "size": "34",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 238,
+    "fields": {
+      "product": 51,
+      "size": "36",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 239,
+    "fields": {
+      "product": 51,
+      "size": "38",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 240,
+    "fields": {
+      "product": 52,
+      "size": "28",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 241,
+    "fields": {
+      "product": 52,
+      "size": "30",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 242,
+    "fields": {
+      "product": 52,
+      "size": "32",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 243,
+    "fields": {
+      "product": 52,
+      "size": "34",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 244,
+    "fields": {
+      "product": 52,
+      "size": "36",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 245,
+    "fields": {
+      "product": 52,
+      "size": "38",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 246,
+    "fields": {
+      "product": 53,
+      "size": "28",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 247,
+    "fields": {
+      "product": 53,
+      "size": "30",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 248,
+    "fields": {
+      "product": 53,
+      "size": "32",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 249,
+    "fields": {
+      "product": 53,
+      "size": "34",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 250,
+    "fields": {
+      "product": 53,
+      "size": "36",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 251,
+    "fields": {
+      "product": 53,
+      "size": "38",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 252,
+    "fields": {
+      "product": 54,
+      "size": "28",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 253,
+    "fields": {
+      "product": 54,
+      "size": "30",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 254,
+    "fields": {
+      "product": 54,
+      "size": "32",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 255,
+    "fields": {
+      "product": 54,
+      "size": "34",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 256,
+    "fields": {
+      "product": 54,
+      "size": "36",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 257,
+    "fields": {
+      "product": 54,
+      "size": "38",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 258,
+    "fields": {
+      "product": 55,
+      "size": "28",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 259,
+    "fields": {
+      "product": 55,
+      "size": "30",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 260,
+    "fields": {
+      "product": 55,
+      "size": "32",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 261,
+    "fields": {
+      "product": 55,
+      "size": "34",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 262,
+    "fields": {
+      "product": 55,
+      "size": "36",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 263,
+    "fields": {
+      "product": 55,
+      "size": "38",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 264,
+    "fields": {
+      "product": 56,
+      "size": "28",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 265,
+    "fields": {
+      "product": 56,
+      "size": "30",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 266,
+    "fields": {
+      "product": 56,
+      "size": "32",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 267,
+    "fields": {
+      "product": 56,
+      "size": "34",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 268,
+    "fields": {
+      "product": 56,
+      "size": "36",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 269,
+    "fields": {
+      "product": 56,
+      "size": "38",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 270,
+    "fields": {
+      "product": 57,
+      "size": "28",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 271,
+    "fields": {
+      "product": 57,
+      "size": "30",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 272,
+    "fields": {
+      "product": 57,
+      "size": "32",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 273,
+    "fields": {
+      "product": 57,
+      "size": "34",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 274,
+    "fields": {
+      "product": 57,
+      "size": "36",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 275,
+    "fields": {
+      "product": 57,
+      "size": "38",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 276,
+    "fields": {
+      "product": 58,
+      "size": "28",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 277,
+    "fields": {
+      "product": 58,
+      "size": "30",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 278,
+    "fields": {
+      "product": 58,
+      "size": "32",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 279,
+    "fields": {
+      "product": 58,
+      "size": "34",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 280,
+    "fields": {
+      "product": 58,
+      "size": "36",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 281,
+    "fields": {
+      "product": 58,
+      "size": "38",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 282,
+    "fields": {
+      "product": 59,
+      "size": "28",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 283,
+    "fields": {
+      "product": 59,
+      "size": "30",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 284,
+    "fields": {
+      "product": 59,
+      "size": "32",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 285,
+    "fields": {
+      "product": 59,
+      "size": "34",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 286,
+    "fields": {
+      "product": 59,
+      "size": "36",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 287,
+    "fields": {
+      "product": 59,
+      "size": "38",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 288,
+    "fields": {
+      "product": 60,
+      "size": "28",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 289,
+    "fields": {
+      "product": 60,
+      "size": "30",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 290,
+    "fields": {
+      "product": 60,
+      "size": "32",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 291,
+    "fields": {
+      "product": 60,
+      "size": "34",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 292,
+    "fields": {
+      "product": 60,
+      "size": "36",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 293,
+    "fields": {
+      "product": 60,
+      "size": "38",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 294,
+    "fields": {
+      "product": 61,
+      "size": "28",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 295,
+    "fields": {
+      "product": 61,
+      "size": "30",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 296,
+    "fields": {
+      "product": 61,
+      "size": "32",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 297,
+    "fields": {
+      "product": 61,
+      "size": "34",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 298,
+    "fields": {
+      "product": 61,
+      "size": "36",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 299,
+    "fields": {
+      "product": 61,
+      "size": "38",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 300,
+    "fields": {
+      "product": 62,
+      "size": "28",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 301,
+    "fields": {
+      "product": 62,
+      "size": "30",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 302,
+    "fields": {
+      "product": 62,
+      "size": "32",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 303,
+    "fields": {
+      "product": 62,
+      "size": "34",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 304,
+    "fields": {
+      "product": 62,
+      "size": "36",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 305,
+    "fields": {
+      "product": 62,
+      "size": "38",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 306,
+    "fields": {
+      "product": 63,
+      "size": "28",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 307,
+    "fields": {
+      "product": 63,
+      "size": "30",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 308,
+    "fields": {
+      "product": 63,
+      "size": "32",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 309,
+    "fields": {
+      "product": 63,
+      "size": "34",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 310,
+    "fields": {
+      "product": 63,
+      "size": "36",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 311,
+    "fields": {
+      "product": 63,
+      "size": "38",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 312,
+    "fields": {
+      "product": 64,
+      "size": "S",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 313,
+    "fields": {
+      "product": 64,
+      "size": "M",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 314,
+    "fields": {
+      "product": 64,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 315,
+    "fields": {
+      "product": 64,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 316,
+    "fields": {
+      "product": 64,
+      "size": "XXL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 317,
+    "fields": {
+      "product": 65,
+      "size": "S",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 318,
+    "fields": {
+      "product": 65,
+      "size": "M",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 319,
+    "fields": {
+      "product": 65,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 320,
+    "fields": {
+      "product": 65,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 321,
+    "fields": {
+      "product": 65,
+      "size": "XXL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 322,
+    "fields": {
+      "product": 66,
+      "size": "S",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 323,
+    "fields": {
+      "product": 66,
+      "size": "M",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 324,
+    "fields": {
+      "product": 66,
+      "size": "L",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 325,
+    "fields": {
+      "product": 66,
+      "size": "XL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 326,
+    "fields": {
+      "product": 66,
+      "size": "XXL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 327,
+    "fields": {
+      "product": 67,
+      "size": "S",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 328,
+    "fields": {
+      "product": 67,
+      "size": "M",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 329,
+    "fields": {
+      "product": 67,
+      "size": "L",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 330,
+    "fields": {
+      "product": 67,
+      "size": "XL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 331,
+    "fields": {
+      "product": 67,
+      "size": "XXL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 332,
+    "fields": {
+      "product": 68,
+      "size": "S",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 333,
+    "fields": {
+      "product": 68,
+      "size": "M",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 334,
+    "fields": {
+      "product": 68,
+      "size": "L",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 335,
+    "fields": {
+      "product": 68,
+      "size": "XL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 336,
+    "fields": {
+      "product": 68,
+      "size": "XXL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 337,
+    "fields": {
+      "product": 69,
+      "size": "S",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 338,
+    "fields": {
+      "product": 69,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 339,
+    "fields": {
+      "product": 69,
+      "size": "L",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 340,
+    "fields": {
+      "product": 69,
+      "size": "XL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 341,
+    "fields": {
+      "product": 69,
+      "size": "XXL",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 342,
+    "fields": {
+      "product": 70,
+      "size": "S",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 343,
+    "fields": {
+      "product": 70,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 344,
+    "fields": {
+      "product": 70,
+      "size": "L",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 345,
+    "fields": {
+      "product": 70,
+      "size": "XL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 346,
+    "fields": {
+      "product": 70,
+      "size": "XXL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 347,
+    "fields": {
+      "product": 71,
+      "size": "S",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 348,
+    "fields": {
+      "product": 71,
+      "size": "M",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 349,
+    "fields": {
+      "product": 71,
+      "size": "L",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 350,
+    "fields": {
+      "product": 71,
+      "size": "XL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 351,
+    "fields": {
+      "product": 71,
+      "size": "XXL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 352,
+    "fields": {
+      "product": 72,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 353,
+    "fields": {
+      "product": 72,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 354,
+    "fields": {
+      "product": 72,
+      "size": "L",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 355,
+    "fields": {
+      "product": 72,
+      "size": "XL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 356,
+    "fields": {
+      "product": 72,
+      "size": "XXL",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 357,
+    "fields": {
+      "product": 73,
+      "size": "S",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 358,
+    "fields": {
+      "product": 73,
+      "size": "M",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 359,
+    "fields": {
+      "product": 73,
+      "size": "L",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 360,
+    "fields": {
+      "product": 73,
+      "size": "XL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 361,
+    "fields": {
+      "product": 73,
+      "size": "XXL",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 362,
+    "fields": {
+      "product": 74,
+      "size": "S",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 363,
+    "fields": {
+      "product": 74,
+      "size": "M",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 364,
+    "fields": {
+      "product": 74,
+      "size": "L",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 365,
+    "fields": {
+      "product": 74,
+      "size": "XL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 366,
+    "fields": {
+      "product": 74,
+      "size": "XXL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 367,
+    "fields": {
+      "product": 75,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 368,
+    "fields": {
+      "product": 75,
+      "size": "M",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 369,
+    "fields": {
+      "product": 75,
+      "size": "L",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 370,
+    "fields": {
+      "product": 75,
+      "size": "XL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 371,
+    "fields": {
+      "product": 75,
+      "size": "XXL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 372,
+    "fields": {
+      "product": 76,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 373,
+    "fields": {
+      "product": 76,
+      "size": "M",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 374,
+    "fields": {
+      "product": 76,
+      "size": "L",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 375,
+    "fields": {
+      "product": 76,
+      "size": "XL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 376,
+    "fields": {
+      "product": 76,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 377,
+    "fields": {
+      "product": 77,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 378,
+    "fields": {
+      "product": 77,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 379,
+    "fields": {
+      "product": 77,
+      "size": "L",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 380,
+    "fields": {
+      "product": 77,
+      "size": "XL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 381,
+    "fields": {
+      "product": 77,
+      "size": "XXL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 382,
+    "fields": {
+      "product": 78,
+      "size": "S",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 383,
+    "fields": {
+      "product": 78,
+      "size": "M",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 384,
+    "fields": {
+      "product": 78,
+      "size": "L",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 385,
+    "fields": {
+      "product": 78,
+      "size": "XL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 386,
+    "fields": {
+      "product": 78,
+      "size": "XXL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 387,
+    "fields": {
+      "product": 79,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 388,
+    "fields": {
+      "product": 79,
+      "size": "M",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 389,
+    "fields": {
+      "product": 79,
+      "size": "L",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 390,
+    "fields": {
+      "product": 79,
+      "size": "XL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 391,
+    "fields": {
+      "product": 79,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 392,
+    "fields": {
+      "product": 80,
+      "size": "28",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 393,
+    "fields": {
+      "product": 80,
+      "size": "30",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 394,
+    "fields": {
+      "product": 80,
+      "size": "32",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 395,
+    "fields": {
+      "product": 80,
+      "size": "34",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 396,
+    "fields": {
+      "product": 80,
+      "size": "36",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 397,
+    "fields": {
+      "product": 80,
+      "size": "38",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 398,
+    "fields": {
+      "product": 81,
+      "size": "28",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 399,
+    "fields": {
+      "product": 81,
+      "size": "30",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 400,
+    "fields": {
+      "product": 81,
+      "size": "32",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 401,
+    "fields": {
+      "product": 81,
+      "size": "34",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 402,
+    "fields": {
+      "product": 81,
+      "size": "36",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 403,
+    "fields": {
+      "product": 81,
+      "size": "38",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 404,
+    "fields": {
+      "product": 82,
+      "size": "28",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 405,
+    "fields": {
+      "product": 82,
+      "size": "30",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 406,
+    "fields": {
+      "product": 82,
+      "size": "32",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 407,
+    "fields": {
+      "product": 82,
+      "size": "34",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 408,
+    "fields": {
+      "product": 82,
+      "size": "36",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 409,
+    "fields": {
+      "product": 82,
+      "size": "38",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 410,
+    "fields": {
+      "product": 83,
+      "size": "28",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 411,
+    "fields": {
+      "product": 83,
+      "size": "30",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 412,
+    "fields": {
+      "product": 83,
+      "size": "32",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 413,
+    "fields": {
+      "product": 83,
+      "size": "34",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 414,
+    "fields": {
+      "product": 83,
+      "size": "36",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 415,
+    "fields": {
+      "product": 83,
+      "size": "38",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 416,
+    "fields": {
+      "product": 84,
+      "size": "28",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 417,
+    "fields": {
+      "product": 84,
+      "size": "30",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 418,
+    "fields": {
+      "product": 84,
+      "size": "32",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 419,
+    "fields": {
+      "product": 84,
+      "size": "34",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 420,
+    "fields": {
+      "product": 84,
+      "size": "36",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 421,
+    "fields": {
+      "product": 84,
+      "size": "38",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 422,
+    "fields": {
+      "product": 85,
+      "size": "28",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 423,
+    "fields": {
+      "product": 85,
+      "size": "30",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 424,
+    "fields": {
+      "product": 85,
+      "size": "32",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 425,
+    "fields": {
+      "product": 85,
+      "size": "34",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 426,
+    "fields": {
+      "product": 85,
+      "size": "36",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 427,
+    "fields": {
+      "product": 85,
+      "size": "38",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 428,
+    "fields": {
+      "product": 86,
+      "size": "28",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 429,
+    "fields": {
+      "product": 86,
+      "size": "30",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 430,
+    "fields": {
+      "product": 86,
+      "size": "32",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 431,
+    "fields": {
+      "product": 86,
+      "size": "34",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 432,
+    "fields": {
+      "product": 86,
+      "size": "36",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 433,
+    "fields": {
+      "product": 86,
+      "size": "38",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 434,
+    "fields": {
+      "product": 87,
+      "size": "28",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 435,
+    "fields": {
+      "product": 87,
+      "size": "30",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 436,
+    "fields": {
+      "product": 87,
+      "size": "32",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 437,
+    "fields": {
+      "product": 87,
+      "size": "34",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 438,
+    "fields": {
+      "product": 87,
+      "size": "36",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 439,
+    "fields": {
+      "product": 87,
+      "size": "38",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 440,
+    "fields": {
+      "product": 88,
+      "size": "28",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 441,
+    "fields": {
+      "product": 88,
+      "size": "30",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 442,
+    "fields": {
+      "product": 88,
+      "size": "32",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 443,
+    "fields": {
+      "product": 88,
+      "size": "34",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 444,
+    "fields": {
+      "product": 88,
+      "size": "36",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 445,
+    "fields": {
+      "product": 88,
+      "size": "38",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 446,
+    "fields": {
+      "product": 89,
+      "size": "28",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 447,
+    "fields": {
+      "product": 89,
+      "size": "30",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 448,
+    "fields": {
+      "product": 89,
+      "size": "32",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 449,
+    "fields": {
+      "product": 89,
+      "size": "34",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 450,
+    "fields": {
+      "product": 89,
+      "size": "36",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 451,
+    "fields": {
+      "product": 89,
+      "size": "38",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 452,
+    "fields": {
+      "product": 90,
+      "size": "28",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 453,
+    "fields": {
+      "product": 90,
+      "size": "30",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 454,
+    "fields": {
+      "product": 90,
+      "size": "32",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 455,
+    "fields": {
+      "product": 90,
+      "size": "34",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 456,
+    "fields": {
+      "product": 90,
+      "size": "36",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 457,
+    "fields": {
+      "product": 90,
+      "size": "38",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 458,
+    "fields": {
+      "product": 91,
+      "size": "28",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 459,
+    "fields": {
+      "product": 91,
+      "size": "30",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 460,
+    "fields": {
+      "product": 91,
+      "size": "32",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 461,
+    "fields": {
+      "product": 91,
+      "size": "34",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 462,
+    "fields": {
+      "product": 91,
+      "size": "36",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 463,
+    "fields": {
+      "product": 91,
+      "size": "38",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 464,
+    "fields": {
+      "product": 92,
+      "size": "28",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 465,
+    "fields": {
+      "product": 92,
+      "size": "30",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 466,
+    "fields": {
+      "product": 92,
+      "size": "32",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 467,
+    "fields": {
+      "product": 92,
+      "size": "34",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 468,
+    "fields": {
+      "product": 92,
+      "size": "36",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 469,
+    "fields": {
+      "product": 92,
+      "size": "38",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 470,
+    "fields": {
+      "product": 93,
+      "size": "28",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 471,
+    "fields": {
+      "product": 93,
+      "size": "30",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 472,
+    "fields": {
+      "product": 93,
+      "size": "32",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 473,
+    "fields": {
+      "product": 93,
+      "size": "34",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 474,
+    "fields": {
+      "product": 93,
+      "size": "36",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 475,
+    "fields": {
+      "product": 93,
+      "size": "38",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 476,
+    "fields": {
+      "product": 94,
+      "size": "S",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 477,
+    "fields": {
+      "product": 94,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 478,
+    "fields": {
+      "product": 94,
+      "size": "L",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 479,
+    "fields": {
+      "product": 94,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 480,
+    "fields": {
+      "product": 94,
+      "size": "XXL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 481,
+    "fields": {
+      "product": 95,
+      "size": "S",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 482,
+    "fields": {
+      "product": 95,
+      "size": "M",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 483,
+    "fields": {
+      "product": 95,
+      "size": "L",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 484,
+    "fields": {
+      "product": 95,
+      "size": "XL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 485,
+    "fields": {
+      "product": 95,
+      "size": "XXL",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 486,
+    "fields": {
+      "product": 96,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 487,
+    "fields": {
+      "product": 96,
+      "size": "M",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 488,
+    "fields": {
+      "product": 96,
+      "size": "L",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 489,
+    "fields": {
+      "product": 96,
+      "size": "XL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 490,
+    "fields": {
+      "product": 96,
+      "size": "XXL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 491,
+    "fields": {
+      "product": 97,
+      "size": "S",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 492,
+    "fields": {
+      "product": 97,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 493,
+    "fields": {
+      "product": 97,
+      "size": "L",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 494,
+    "fields": {
+      "product": 97,
+      "size": "XL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 495,
+    "fields": {
+      "product": 97,
+      "size": "XXL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 496,
+    "fields": {
+      "product": 98,
+      "size": "S",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 497,
+    "fields": {
+      "product": 98,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 498,
+    "fields": {
+      "product": 98,
+      "size": "L",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 499,
+    "fields": {
+      "product": 98,
+      "size": "XL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 500,
+    "fields": {
+      "product": 98,
+      "size": "XXL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 501,
+    "fields": {
+      "product": 99,
+      "size": "S",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 502,
+    "fields": {
+      "product": 99,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 503,
+    "fields": {
+      "product": 99,
+      "size": "L",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 504,
+    "fields": {
+      "product": 99,
+      "size": "XL",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 505,
+    "fields": {
+      "product": 99,
+      "size": "XXL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 506,
+    "fields": {
+      "product": 100,
+      "size": "S",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 507,
+    "fields": {
+      "product": 100,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 508,
+    "fields": {
+      "product": 100,
+      "size": "L",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 509,
+    "fields": {
+      "product": 100,
+      "size": "XL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 510,
+    "fields": {
+      "product": 100,
+      "size": "XXL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 511,
+    "fields": {
+      "product": 101,
+      "size": "S",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 512,
+    "fields": {
+      "product": 101,
+      "size": "M",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 513,
+    "fields": {
+      "product": 101,
+      "size": "L",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 514,
+    "fields": {
+      "product": 101,
+      "size": "XL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 515,
+    "fields": {
+      "product": 101,
+      "size": "XXL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 516,
+    "fields": {
+      "product": 102,
+      "size": "S",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 517,
+    "fields": {
+      "product": 102,
+      "size": "M",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 518,
+    "fields": {
+      "product": 102,
+      "size": "L",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 519,
+    "fields": {
+      "product": 102,
+      "size": "XL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 520,
+    "fields": {
+      "product": 102,
+      "size": "XXL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 521,
+    "fields": {
+      "product": 103,
+      "size": "S",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 522,
+    "fields": {
+      "product": 103,
+      "size": "M",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 523,
+    "fields": {
+      "product": 103,
+      "size": "L",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 524,
+    "fields": {
+      "product": 103,
+      "size": "XL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 525,
+    "fields": {
+      "product": 103,
+      "size": "XXL",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 526,
+    "fields": {
+      "product": 104,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 527,
+    "fields": {
+      "product": 104,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 528,
+    "fields": {
+      "product": 104,
+      "size": "L",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 529,
+    "fields": {
+      "product": 104,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 530,
+    "fields": {
+      "product": 104,
+      "size": "XXL",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 531,
+    "fields": {
+      "product": 105,
+      "size": "S",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 532,
+    "fields": {
+      "product": 105,
+      "size": "M",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 533,
+    "fields": {
+      "product": 105,
+      "size": "L",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 534,
+    "fields": {
+      "product": 105,
+      "size": "XL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 535,
+    "fields": {
+      "product": 105,
+      "size": "XXL",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 536,
+    "fields": {
+      "product": 106,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 537,
+    "fields": {
+      "product": 106,
+      "size": "M",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 538,
+    "fields": {
+      "product": 106,
+      "size": "L",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 539,
+    "fields": {
+      "product": 106,
+      "size": "XL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 540,
+    "fields": {
+      "product": 106,
+      "size": "XXL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 541,
+    "fields": {
+      "product": 107,
+      "size": "S",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 542,
+    "fields": {
+      "product": 107,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 543,
+    "fields": {
+      "product": 107,
+      "size": "L",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 544,
+    "fields": {
+      "product": 107,
+      "size": "XL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 545,
+    "fields": {
+      "product": 107,
+      "size": "XXL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 546,
+    "fields": {
+      "product": 108,
+      "size": "S",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 547,
+    "fields": {
+      "product": 108,
+      "size": "M",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 548,
+    "fields": {
+      "product": 108,
+      "size": "L",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 549,
+    "fields": {
+      "product": 108,
+      "size": "XL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 550,
+    "fields": {
+      "product": 108,
+      "size": "XXL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 551,
+    "fields": {
+      "product": 109,
+      "size": "S",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 552,
+    "fields": {
+      "product": 109,
+      "size": "M",
+      "stock_quantity": 10
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 553,
+    "fields": {
+      "product": 109,
+      "size": "L",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 554,
+    "fields": {
+      "product": 109,
+      "size": "XL",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 555,
+    "fields": {
+      "product": 109,
+      "size": "XXL",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 556,
+    "fields": {
+      "product": 110,
+      "size": "S",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 557,
+    "fields": {
+      "product": 110,
+      "size": "M",
+      "stock_quantity": 16
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 558,
+    "fields": {
+      "product": 110,
+      "size": "L",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 559,
+    "fields": {
+      "product": 110,
+      "size": "XL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 560,
+    "fields": {
+      "product": 110,
+      "size": "XXL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 561,
+    "fields": {
+      "product": 111,
+      "size": "S",
+      "stock_quantity": 17
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 562,
+    "fields": {
+      "product": 111,
+      "size": "M",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 563,
+    "fields": {
+      "product": 111,
+      "size": "L",
+      "stock_quantity": 21
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 564,
+    "fields": {
+      "product": 111,
+      "size": "XL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 565,
+    "fields": {
+      "product": 111,
+      "size": "XXL",
+      "stock_quantity": 22
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 566,
+    "fields": {
+      "product": 112,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 567,
+    "fields": {
+      "product": 112,
+      "size": "M",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 568,
+    "fields": {
+      "product": 112,
+      "size": "L",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 569,
+    "fields": {
+      "product": 112,
+      "size": "XL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 570,
+    "fields": {
+      "product": 112,
+      "size": "XXL",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 571,
+    "fields": {
+      "product": 113,
+      "size": "S",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 572,
+    "fields": {
+      "product": 113,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 573,
+    "fields": {
+      "product": 113,
+      "size": "L",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 574,
+    "fields": {
+      "product": 113,
+      "size": "XL",
+      "stock_quantity": 9
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 575,
+    "fields": {
+      "product": 113,
+      "size": "XXL",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 576,
+    "fields": {
+      "product": 114,
+      "size": "S",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 577,
+    "fields": {
+      "product": 114,
+      "size": "M",
+      "stock_quantity": 15
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 578,
+    "fields": {
+      "product": 114,
+      "size": "L",
+      "stock_quantity": 14
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 579,
+    "fields": {
+      "product": 114,
+      "size": "XL",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 580,
+    "fields": {
+      "product": 114,
+      "size": "XXL",
+      "stock_quantity": 13
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 581,
+    "fields": {
+      "product": 115,
+      "size": "S",
+      "stock_quantity": 19
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 582,
+    "fields": {
+      "product": 115,
+      "size": "M",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 583,
+    "fields": {
+      "product": 115,
+      "size": "L",
+      "stock_quantity": 12
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 584,
+    "fields": {
+      "product": 115,
+      "size": "XL",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 585,
+    "fields": {
+      "product": 115,
+      "size": "XXL",
+      "stock_quantity": 18
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 586,
+    "fields": {
+      "product": 116,
+      "size": "S",
+      "stock_quantity": 20
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 587,
+    "fields": {
+      "product": 116,
+      "size": "M",
+      "stock_quantity": 11
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 588,
+    "fields": {
+      "product": 116,
+      "size": "L",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 589,
+    "fields": {
+      "product": 116,
+      "size": "XL",
+      "stock_quantity": 8
+    }
+  },
+  {
+    "model": "store.productvariant",
+    "pk": 590,
+    "fields": {
+      "product": 116,
+      "size": "XXL",
+      "stock_quantity": 16
+    }
+  }
+]

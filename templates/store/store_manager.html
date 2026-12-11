@@ -40,7 +40,17 @@
                     Manage online orders, track daily revenue velocity, inspect customer pickups, and adjust inventory.
                 </p>
             </div>
-            <div class="flex items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="openAddProductModal()"
+                        class="btn-dark px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-plus text-amber-400"></i>
+                    <span>Add Garment</span>
+                </button>
+                <a href="{% url 'promotions_dashboard' %}"
+                   class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-envelope-open-text text-brand-gold"></i>
+                    <span>Promo Mails</span>
+                </a>
                 <a href="{% url 'barcode_label_generator' %}"
                    class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-tags text-brand-gold"></i>
@@ -57,9 +67,9 @@
                     <span>Django Admin</span>
                 </a>
                 <a href="{% url 'product_list' %}"
-                   class="btn-dark px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                   class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-store"></i>
-                    <span>View Live Shop</span>
+                    <span>Live Shop</span>
                 </a>
             </div>
         </div>
@@ -383,6 +393,12 @@
                                     <i class="fa-solid fa-headset text-amber-400 text-[10px]"></i>
                                     <span>Call Desk</span>
                                 </button>
+                                <button type="button"
+                                        onclick="sendOrderWhatsApp('{{ order.order_id }}', '{{ order.customer_name|escapejs }}', '{{ order.customer_phone }}', '{{ order.total_amount|floatformat:0 }}')"
+                                        class="btn-wa px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-sm"
+                                        title="Send Status Update on WhatsApp">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </button>
                             </td>
                         </tr>
                         {% empty %}
@@ -463,6 +479,68 @@
                             </td>
                         </tr>
                         {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4.5 FULL PRODUCT & INVENTORY CONTROL CENTER -->
+        <div class="bg-white rounded-3xl border border-brand-border shadow-sm p-6 sm:p-7 space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-brand-border">
+                <div>
+                    <div class="section-label" style="font-size:10px;">Catalog &amp; Price Control ({{ total_products_count }} Garments)</div>
+                    <h2 class="font-display font-bold text-brand-dark text-xl flex items-center gap-2">
+                        <i class="fa-solid fa-shirt text-brand-gold"></i>
+                        <span>Quick Product, Price &amp; Stock Manager</span>
+                    </h2>
+                    <p class="text-xs text-gray-500 mt-0.5">Search any garment to edit prices, toggle visibility, restock sizes, or add new stock without opening Django Admin.</p>
+                </div>
+                <button type="button" onclick="openAddProductModal()" class="btn-gold px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 shadow self-start lg:self-auto">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add New Garment</span>
+                </button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
+                <div class="sm:col-span-6 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="invSearchInput" oninput="loadInventoryGrid()" placeholder="Search garment name, SKU, fabric, color..."
+                           class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div class="sm:col-span-3">
+                    <select id="invCategorySelect" onchange="loadInventoryGrid()" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-semibold">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <select id="invStockFilter" onchange="loadInventoryGrid()" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-semibold">
+                        <option value="all">All Stock Levels</option>
+                        <option value="low">Low Stock (&le; 5 pcs)</option>
+                        <option value="out">Out of Stock (0 pcs)</option>
+                        <option value="hidden">Hidden / Disabled</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="overflow-x-auto max-h-[540px] overflow-y-auto border border-brand-border rounded-2xl">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-brand-surface text-gray-500 font-bold uppercase tracking-wider text-[10px] border-b border-brand-border sticky top-0 z-10">
+                        <tr>
+                            <th class="py-3 px-4">Garment &amp; SKU</th>
+                            <th class="py-3 px-4">MRP / Offer Price (&#8377;)</th>
+                            <th class="py-3 px-4">Size-wise Stock</th>
+                            <th class="py-3 px-4 text-right">Quick Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryManagerBody" class="divide-y divide-brand-border bg-white">
+                        <tr>
+                            <td colspan="4" class="text-center py-8 text-gray-400">Loading showroom catalog...</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -595,6 +673,193 @@
         </div>
     </div>
 </div>
+
+<!-- ADD NEW GARMENT MODAL -->
+<div id="addProductModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-brand-border space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-brand-gold flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base text-brand-dark">Add New Garment</h3>
+                    <p class="text-[11px] text-gray-400">Publishes immediately to Online Store &amp; Showroom POS</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeAddProductModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="addProductForm" onsubmit="submitAddProduct(event)" class="space-y-3.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 mb-1">Garment Name *</label>
+                    <input type="text" name="name" required placeholder="e.g. Royal Giza Cotton Formal Shirt - Sky Blue"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Category *</label>
+                    <select name="category_id" id="addProdCategory" required onchange="autoSelectSizePreset()"
+                            class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-semibold">
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}" data-slug="{{ cat.slug }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Fit Type</label>
+                    <select name="fit" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-semibold">
+                        {% for code, label in fit_choices %}
+                        <option value="{{ code }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Fabric</label>
+                    <input type="text" name="fabric" value="100% Premium Cotton"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Color</label>
+                    <input type="text" name="color" value="Classic"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">MRP (&#8377;) *</label>
+                    <input type="number" name="price" required min="1" placeholder="1999"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-bold">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Selling Price (&#8377;) *</label>
+                    <input type="number" name="discount_price" required min="1" placeholder="1199"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-bold">
+                </div>
+
+                <div class="sm:col-span-2 p-4 rounded-2xl bg-brand-surface border border-brand-border space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="font-bold text-brand-dark text-xs">Sizes &amp; Stock Quantities *</label>
+                        <!-- Separate Size Category Tabs -->
+                        <div class="inline-flex rounded-xl bg-white p-1 border border-brand-border gap-1" id="addSizeTabs">
+                            <button type="button" onclick="switchSizeTab('add', 'topwear')" data-tab="topwear" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-dark text-white">Topwear (S-XXL)</button>
+                            <button type="button" onclick="switchSizeTab('add', 'bottomwear')" data-tab="bottomwear" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-gray-600 hover:bg-gray-100">Bottomwear (28-38)</button>
+                            <button type="button" onclick="switchSizeTab('add', 'custom')" data-tab="custom" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-gray-600 hover:bg-gray-100">Free / Custom</button>
+                        </div>
+                    </div>
+
+                    <!-- Same Quantity for All Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-brand-border">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold text-gray-600">Same Qty for All:</span>
+                            <input type="number" id="addSameQtyInput" value="10" min="0" class="w-16 text-center text-xs font-bold px-2 py-1 rounded-lg border border-brand-border bg-brand-surface outline-none focus:border-brand-gold">
+                            <button type="button" onclick="applySameQty('add')" class="btn-dark px-2.5 py-1 rounded-lg text-[10px] font-bold">Apply All</button>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="applySameQty('add', 5)" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-900">5 each</button>
+                            <button type="button" onclick="applySameQty('add', 10)" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-900">10 each</button>
+                            <button type="button" onclick="applySameQty('add', 15)" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-900">15 each</button>
+                            <button type="button" onclick="applySameQty('add', 20)" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-900">20 each</button>
+                        </div>
+                    </div>
+
+                    <!-- Individual Size & Qty Cards -->
+                    <div id="addSizeMatrix" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+                    <!-- Add Custom Size -->
+                    <div id="addCustomSizeRow" class="hidden flex items-center gap-2 pt-1">
+                        <input type="text" id="addCustomSizeName" placeholder="Custom size (e.g. 3XL, 40)" class="flex-1 px-3 py-1.5 rounded-lg border border-brand-border bg-white text-xs outline-none">
+                        <input type="number" id="addCustomSizeQty" value="10" min="0" class="w-20 text-center px-2 py-1.5 rounded-lg border border-brand-border bg-white text-xs font-bold outline-none">
+                        <button type="button" onclick="addCustomSizeToMatrix('add')" class="btn-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">+ Add Size</button>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 mb-1">Upload Garment Photo (Recommended)</label>
+                    <input type="file" name="image" accept="image/*"
+                           class="w-full px-3 py-2 rounded-xl border border-dashed border-gray-300 bg-brand-surface text-xs">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 mb-1">Description (Optional)</label>
+                    <textarea name="description" rows="2" placeholder="Fabric weave, collar style, occasion..."
+                              class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-brand-border">
+                <button type="button" onclick="closeAddProductModal()" class="btn-outline px-4 py-2.5 rounded-xl font-bold">Cancel</button>
+                <button type="submit" id="btnAddProductSubmit" class="btn-gold px-5 py-2.5 rounded-xl font-bold shadow">
+                    <i class="fa-solid fa-check"></i> Save &amp; Publish Garment
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MANAGE SIZES & STOCK MODAL (For Existing Garments) -->
+<div id="manageSizesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-brand-border space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <div class="min-w-0 pr-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold block">Size-Wise Inventory Editor</span>
+                <h3 class="font-bold text-base text-brand-dark truncate" id="editSizesProdName">Manage Sizes &amp; Stock</h3>
+            </div>
+            <button type="button" onclick="closeManageSizesModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Separate Size Tabs -->
+        <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold text-gray-600">Select Size Group:</span>
+            <div class="inline-flex rounded-xl bg-brand-surface p-1 border border-brand-border gap-1" id="editSizeTabs">
+                <button type="button" onclick="switchSizeTab('edit', 'topwear')" data-tab="topwear" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-dark text-white">Topwear (S-XXL)</button>
+                <button type="button" onclick="switchSizeTab('edit', 'bottomwear')" data-tab="bottomwear" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-gray-600 hover:bg-gray-100">Bottomwear (28-38)</button>
+                <button type="button" onclick="switchSizeTab('edit', 'custom')" data-tab="custom" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-gray-600 hover:bg-gray-100">Free / Custom</button>
+            </div>
+        </div>
+
+        <!-- Same Quantity for All Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-brand-surface p-3 rounded-xl border border-brand-border text-xs">
+            <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-gray-700">Same Qty for All:</span>
+                <input type="number" id="editSameQtyInput" value="10" min="0" class="w-16 text-center text-xs font-bold px-2 py-1 rounded-lg border border-brand-border bg-white outline-none focus:border-brand-gold">
+                <button type="button" onclick="applySameQty('edit')" class="btn-dark px-2.5 py-1 rounded-lg text-[10px] font-bold">Apply All</button>
+            </div>
+            <div class="flex items-center gap-1">
+                <button type="button" onclick="applySameQty('edit', 0)" class="px-2 py-1 rounded bg-white hover:bg-red-50 border border-brand-border text-[10px] font-bold text-red-600">0</button>
+                <button type="button" onclick="applySameQty('edit', 5)" class="px-2 py-1 rounded bg-white hover:bg-amber-50 border border-brand-border text-[10px] font-bold">5</button>
+                <button type="button" onclick="applySameQty('edit', 10)" class="px-2 py-1 rounded bg-white hover:bg-amber-50 border border-brand-border text-[10px] font-bold">10</button>
+                <button type="button" onclick="applySameQty('edit', 15)" class="px-2 py-1 rounded bg-white hover:bg-amber-50 border border-brand-border text-[10px] font-bold">15</button>
+                <button type="button" onclick="applySameQty('edit', 20)" class="px-2 py-1 rounded bg-white hover:bg-amber-50 border border-brand-border text-[10px] font-bold">20</button>
+            </div>
+        </div>
+
+        <!-- Individual Size & Qty Cards -->
+        <div id="editSizeMatrix" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+        <!-- Add Custom Size -->
+        <div id="editCustomSizeRow" class="hidden flex items-center gap-2 pt-1">
+            <input type="text" id="editCustomSizeName" placeholder="Custom size (e.g. 3XL, 40)" class="flex-1 px-3 py-1.5 rounded-lg border border-brand-border bg-brand-surface text-xs outline-none">
+            <input type="number" id="editCustomSizeQty" value="10" min="0" class="w-20 text-center px-2 py-1.5 rounded-lg border border-brand-border bg-brand-surface text-xs font-bold outline-none">
+            <button type="button" onclick="addCustomSizeToMatrix('edit')" class="btn-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">+ Add Size</button>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-brand-border text-xs">
+            <button type="button" onclick="closeManageSizesModal()" class="btn-outline px-4 py-2.5 rounded-xl font-bold">Cancel</button>
+            <button type="button" id="btnSaveSizesModal" onclick="saveManagedSizes()" class="btn-gold px-5 py-2.5 rounded-xl font-bold shadow">
+                <i class="fa-solid fa-check"></i> Save All Sizes &amp; Stock
+            </button>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}
@@ -604,6 +869,7 @@ const rawDailySales = {{ daily_sales_json|safe }};
 
 document.addEventListener('DOMContentLoaded', () => {
     initSalesChart();
+    loadInventoryGrid();
 });
 
 function initSalesChart() {
@@ -932,6 +1198,468 @@ async function updateCallStatus(orderId, newStatus, notes = '') {
         }
     } catch (e) {
         showToast('Network error while updating call status.', false);
+    }
+}
+
+// 1-Click WhatsApp Order Status Update
+function sendOrderWhatsApp(orderId, customerName, phone, amount) {
+    const cleanPhone = (phone || '').replace(/\D/g, '').slice(-10);
+    const statusSelect = document.getElementById(`order-select-${orderId}`);
+    const statusLabel = statusSelect && statusSelect.selectedIndex >= 0
+        ? statusSelect.options[statusSelect.selectedIndex].text.trim()
+        : 'Updated';
+
+    const msg = `Namaste ${customerName} sir! Update from *Sadguru Krupa Menswear, Ahilyanagar*:\n\nYour order *#${orderId}* (₹${amount}) is currently marked as: *${statusLabel}*.\n\nTrack anytime at: ${window.location.origin}/track-order/?order_id=${orderId}\n\nThank you for shopping with us!`;
+    const url = cleanPhone.length === 10 && cleanPhone !== '9999999999'
+        ? `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+
+// Quick Product, Price & Stock Manager
+let invTimer = null;
+function loadInventoryGrid() {
+    clearTimeout(invTimer);
+    invTimer = setTimeout(fetchInventoryGrid, 180);
+}
+
+function escapeInvHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+async function fetchInventoryGrid() {
+    const tbody = document.getElementById('inventoryManagerBody');
+    if (!tbody) return;
+
+    const q = document.getElementById('invSearchInput')?.value || '';
+    const cat = document.getElementById('invCategorySelect')?.value || '';
+    const stock = document.getElementById('invStockFilter')?.value || 'all';
+
+    const params = new URLSearchParams({ q, category: cat, stock });
+    try {
+        const res = await fetch(`{% url 'manager_inventory_search' %}?${params.toString()}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data.status !== 'success') return;
+
+        if (data.products.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-gray-400">No garments match this filter.</td></tr>';
+            return;
+        }
+
+        let html = '';
+        window.inventoryProductsMap = {};
+        data.products.forEach(p => {
+            window.inventoryProductsMap[p.id] = p;
+            const sizePills = p.variants.map(v => {
+                const badgeCls = v.stock_quantity === 0
+                    ? 'bg-red-50 text-red-700 border-red-200'
+                    : (v.stock_quantity <= 5 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200');
+                return `
+                    <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-bold ${badgeCls}">
+                        <span>${escapeInvHtml(v.size)}:</span>
+                        <span id="inv-var-${v.id}">${v.stock_quantity}</span>
+                        <button type="button" onclick="quickBumpVariant(${v.id}, 1)" title="Add +1 unit" class="ml-0.5 w-4 h-4 rounded bg-white/80 hover:bg-white text-brand-dark flex items-center justify-center border border-black/10">+</button>
+                    </div>
+                `;
+            }).join('');
+
+            html += `
+                <tr class="hover:bg-amber-50/20 transition-colors ${p.is_available ? '' : 'opacity-60 bg-gray-50'}">
+                    <td class="py-3 px-4 align-top">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.main_image}" alt="" class="w-11 h-14 rounded-lg object-cover object-top border border-brand-border shrink-0">
+                            <div class="min-w-0">
+                                <div class="font-bold text-brand-dark truncate max-w-[220px]" title="${escapeInvHtml(p.name)}">${escapeInvHtml(p.name)}</div>
+                                <div class="text-[10px] text-gray-500">${escapeInvHtml(p.category_name)} &bull; <span class="font-mono">${escapeInvHtml(p.sku)}</span></div>
+                                <span class="text-[10px] font-semibold ${p.is_available ? 'text-emerald-700' : 'text-red-600'}">${p.is_available ? 'Visible Online & POS' : 'Hidden'}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 align-top">
+                        <div class="flex items-center gap-1.5">
+                            <div>
+                                <span class="text-[9px] text-gray-400 block">MRP</span>
+                                <input type="number" id="inv-mrp-${p.id}" value="${Math.round(p.price)}" min="1"
+                                       class="w-16 text-xs font-semibold px-2 py-1 rounded-lg border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                            </div>
+                            <div>
+                                <span class="text-[9px] text-gray-400 block">Offer</span>
+                                <input type="number" id="inv-offer-${p.id}" value="${Math.round(p.discount_price)}" min="1"
+                                       class="w-16 text-xs font-bold px-2 py-1 rounded-lg border border-brand-border bg-white focus:border-brand-gold outline-none">
+                            </div>
+                            <button type="button" onclick="saveQuickProductPrice(${p.id})" class="btn-dark px-2.5 py-1.5 rounded-lg text-[10px] font-bold mt-3.5">Save</button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 align-top">
+                        <div class="flex flex-wrap gap-1.5 max-w-[280px]">${sizePills || '<span class="text-gray-400">No variants</span>'}</div>
+                    </td>
+                    <td class="py-3 px-4 align-top text-right whitespace-nowrap space-y-1.5">
+                        <button type="button" onclick="openManageSizesModal(${p.id})" class="btn-dark px-2.5 py-1 rounded-lg text-[10px] font-bold">
+                            <i class="fa-solid fa-ruler-combined text-amber-400"></i> Sizes &amp; Qty
+                        </button>
+                        <button type="button" onclick="bulkRestockProduct(${p.id}, 5)" class="btn-outline px-2.5 py-1 rounded-lg text-[10px] font-bold hover:border-emerald-500 hover:text-emerald-700">
+                            <i class="fa-solid fa-boxes-stacked"></i> +5 All
+                        </button>
+                        <button type="button" onclick="toggleProductAvailability(${p.id}, ${!p.is_available})"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${p.is_available ? 'bg-white border-gray-200 text-gray-600 hover:border-red-300 hover:text-red-600' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}">
+                            ${p.is_available ? 'Hide' : 'Publish'}
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-red-500">Failed to load catalog.</td></tr>';
+    }
+}
+
+async function saveQuickProductPrice(productId) {
+    const price = document.getElementById(`inv-mrp-${productId}`)?.value;
+    const discountPrice = document.getElementById(`inv-offer-${productId}`)?.value;
+    try {
+        const res = await fetch("{% url 'manager_product_quick_update' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ product_id: productId, price, discount_price: discountPrice })
+        });
+        const data = await res.json();
+        showToast(data.message || 'Price updated.', data.status === 'success');
+    } catch (e) {
+        showToast('Network error saving price.', false);
+    }
+}
+
+async function toggleProductAvailability(productId, makeAvailable) {
+    try {
+        const res = await fetch("{% url 'manager_product_quick_update' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ product_id: productId, is_available: makeAvailable })
+        });
+        const data = await res.json();
+        showToast(data.message || 'Visibility updated.', data.status === 'success');
+        fetchInventoryGrid();
+    } catch (e) {
+        showToast('Network error updating availability.', false);
+    }
+}
+
+async function bulkRestockProduct(productId, addQty) {
+    try {
+        const res = await fetch("{% url 'manager_product_quick_update' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ product_id: productId, add_all_stock: addQty })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+            showToast(`Added +${addQty} units across all sizes!`);
+            fetchInventoryGrid();
+        } else {
+            showToast(data.message || 'Restock failed.', false);
+        }
+    } catch (e) {
+        showToast('Network error restocking garment.', false);
+    }
+}
+
+async function quickBumpVariant(variantId, delta) {
+    const el = document.getElementById(`inv-var-${variantId}`);
+    const current = el ? parseInt(el.innerText) || 0 : 0;
+    const nextQty = Math.max(0, current + delta);
+    try {
+        const res = await fetch("{% url 'manager_update_stock' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ variant_id: variantId, stock_quantity: nextQty })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+            if (el) el.innerText = data.new_quantity;
+            showToast(data.message);
+        } else {
+            showToast(data.message || 'Stock update failed.', false);
+        }
+    } catch (e) {
+        showToast('Network error updating stock.', false);
+    }
+}
+
+// Shared Size & Quantity Tabs State (used by Add Product & Edit Sizes modals)
+const SIZE_GROUPS = {
+    topwear: ['S', 'M', 'L', 'XL', 'XXL'],
+    bottomwear: ['28', '30', '32', '34', '36', '38'],
+    custom: ['Free Size'],
+};
+
+const sizeMatrixState = {
+    add: { tab: 'topwear', items: {} },
+    edit: { tab: 'topwear', items: {}, productId: null },
+};
+
+function renderSizeMatrix(mode) {
+    const container = document.getElementById(`${mode}SizeMatrix`);
+    const customRow = document.getElementById(`${mode}CustomSizeRow`);
+    const tabsWrap = document.getElementById(`${mode}SizeTabs`);
+    if (!container) return;
+
+    const state = sizeMatrixState[mode];
+    if (tabsWrap) {
+        tabsWrap.querySelectorAll('button[data-tab]').forEach(btn => {
+            const active = btn.getAttribute('data-tab') === state.tab;
+            btn.className = active
+                ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-dark text-white'
+                : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-gray-600 hover:bg-gray-100';
+        });
+    }
+
+    if (customRow) {
+        if (state.tab === 'custom') customRow.classList.remove('hidden');
+        else customRow.classList.add('hidden');
+    }
+
+    const baseSizes = SIZE_GROUPS[state.tab] || [];
+    const allKnown = state.tab === 'custom'
+        ? Array.from(new Set([...baseSizes, ...Object.keys(state.items)]))
+        : baseSizes;
+
+    let html = '';
+    allKnown.forEach(sz => {
+        const entry = state.items[sz];
+        const checked = entry ? entry.enabled : false;
+        const qty = entry ? entry.qty : 10;
+        const safeSz = escapeInvHtml(sz);
+        html += `
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl border transition-all ${checked ? 'bg-white border-brand-dark shadow-sm' : 'bg-gray-50 border-gray-200 opacity-70'}">
+                <label class="flex items-center gap-1.5 cursor-pointer font-bold text-xs text-brand-dark select-none">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMatrixSize('${mode}', '${safeSz}', this.checked)" class="rounded">
+                    <span>${safeSz}</span>
+                </label>
+                <input type="number" min="0" value="${qty}" ${checked ? '' : 'disabled'}
+                       oninput="updateMatrixQty('${mode}', '${safeSz}', this.value)"
+                       class="w-14 text-center text-xs font-bold px-1.5 py-1 rounded-lg border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function switchSizeTab(mode, tabName) {
+    const state = sizeMatrixState[mode];
+    state.tab = tabName;
+    if (mode === 'add') {
+        // Pre-enable sizes of the chosen tab cleanly while keeping existing custom ones
+        const defaultQty = Math.max(0, parseInt(document.getElementById('addSameQtyInput')?.value) || 10);
+        const groupSizes = SIZE_GROUPS[tabName] || [];
+        Object.keys(state.items).forEach(k => {
+            if (!groupSizes.includes(k) && tabName !== 'custom') {
+                state.items[k].enabled = false;
+            }
+        });
+        groupSizes.forEach(sz => {
+            if (!state.items[sz]) state.items[sz] = { enabled: true, qty: defaultQty };
+            else state.items[sz].enabled = true;
+        });
+    } else {
+        (SIZE_GROUPS[tabName] || []).forEach(sz => {
+            if (!state.items[sz]) state.items[sz] = { enabled: false, qty: 10 };
+        });
+    }
+    renderSizeMatrix(mode);
+}
+
+function toggleMatrixSize(mode, size, isChecked) {
+    const state = sizeMatrixState[mode];
+    const fallbackQty = Math.max(0, parseInt(document.getElementById(`${mode}SameQtyInput`)?.value) || 10);
+    if (!state.items[size]) {
+        state.items[size] = { enabled: isChecked, qty: fallbackQty };
+    } else {
+        state.items[size].enabled = isChecked;
+    }
+    renderSizeMatrix(mode);
+}
+
+function updateMatrixQty(mode, size, val) {
+    const state = sizeMatrixState[mode];
+    const qty = Math.max(0, parseInt(val) || 0);
+    if (!state.items[size]) {
+        state.items[size] = { enabled: true, qty };
+    } else {
+        state.items[size].qty = qty;
+    }
+}
+
+function applySameQty(mode, presetVal = null) {
+    const inp = document.getElementById(`${mode}SameQtyInput`);
+    const qty = presetVal !== null ? presetVal : Math.max(0, parseInt(inp?.value) || 0);
+    if (inp && presetVal !== null) inp.value = qty;
+
+    const state = sizeMatrixState[mode];
+    const activeGroup = SIZE_GROUPS[state.tab] || [];
+    let updatedAny = false;
+    Object.keys(state.items).forEach(sz => {
+        if (state.items[sz].enabled) {
+            state.items[sz].qty = qty;
+            updatedAny = true;
+        }
+    });
+    if (!updatedAny) {
+        activeGroup.forEach(sz => {
+            state.items[sz] = { enabled: true, qty };
+        });
+    }
+    renderSizeMatrix(mode);
+}
+
+function addCustomSizeToMatrix(mode) {
+    const nameInp = document.getElementById(`${mode}CustomSizeName`);
+    const qtyInp = document.getElementById(`${mode}CustomSizeQty`);
+    const sz = (nameInp?.value || '').trim();
+    if (!sz) return;
+    const qty = Math.max(0, parseInt(qtyInp?.value) || 10);
+    sizeMatrixState[mode].items[sz] = { enabled: true, qty };
+    nameInp.value = '';
+    renderSizeMatrix(mode);
+}
+
+function collectEnabledSizeQuantities(mode) {
+    const result = {};
+    const items = sizeMatrixState[mode].items;
+    Object.keys(items).forEach(sz => {
+        if (items[sz].enabled) {
+            result[sz] = items[sz].qty;
+        }
+    });
+    return result;
+}
+
+// Add New Garment Modal
+function openAddProductModal() {
+    sizeMatrixState.add.items = {};
+    document.getElementById('addProductModal')?.classList.remove('hidden');
+    autoSelectSizePreset();
+}
+
+function closeAddProductModal() {
+    document.getElementById('addProductModal')?.classList.add('hidden');
+}
+
+function autoSelectSizePreset() {
+    const sel = document.getElementById('addProdCategory');
+    if (!sel) return;
+    const slug = sel.options[sel.selectedIndex]?.getAttribute('data-slug') || '';
+    if (slug.includes('denim') || slug.includes('trouser')) {
+        switchSizeTab('add', 'bottomwear');
+    } else if (slug.includes('skate')) {
+        switchSizeTab('add', 'custom');
+    } else {
+        switchSizeTab('add', 'topwear');
+    }
+}
+
+async function submitAddProduct(e) {
+    e.preventDefault();
+    const form = e.target;
+    const sizeQtyMap = collectEnabledSizeQuantities('add');
+    if (Object.keys(sizeQtyMap).length === 0) {
+        showToast('Please select at least one size and stock quantity.', false);
+        return;
+    }
+
+    const btn = document.getElementById('btnAddProductSubmit');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        const formData = new FormData(form);
+        formData.append('size_quantities_json', JSON.stringify(sizeQtyMap));
+        const res = await fetch("{% url 'manager_add_product' %}", {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCsrfToken() },
+            body: formData
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+            showToast(data.message);
+            form.reset();
+            closeAddProductModal();
+            fetchInventoryGrid();
+        } else {
+            showToast(data.message || 'Could not save garment.', false);
+        }
+    } catch (err) {
+        showToast('Network error adding garment.', false);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+    }
+}
+
+// Manage Sizes & Stock Modal (for Existing Products)
+function openManageSizesModal(productId) {
+    const p = window.inventoryProductsMap && window.inventoryProductsMap[productId];
+    if (!p) return;
+
+    sizeMatrixState.edit.productId = productId;
+    sizeMatrixState.edit.items = {};
+
+    const hasWaist = p.variants.some(v => ['28', '30', '32', '34', '36', '38'].includes(v.size));
+    const hasCustomOnly = p.variants.length > 0 && p.variants.every(v => !SIZE_GROUPS.topwear.includes(v.size) && !SIZE_GROUPS.bottomwear.includes(v.size));
+    const defaultTab = hasWaist ? 'bottomwear' : (hasCustomOnly ? 'custom' : 'topwear');
+
+    (SIZE_GROUPS[defaultTab] || []).forEach(sz => {
+        sizeMatrixState.edit.items[sz] = { enabled: false, qty: 10 };
+    });
+    p.variants.forEach(v => {
+        sizeMatrixState.edit.items[v.size] = { enabled: true, qty: v.stock_quantity };
+    });
+
+    sizeMatrixState.edit.tab = defaultTab;
+    document.getElementById('editSizesProdName').innerText = p.name;
+    document.getElementById('manageSizesModal')?.classList.remove('hidden');
+    renderSizeMatrix('edit');
+}
+
+function closeManageSizesModal() {
+    document.getElementById('manageSizesModal')?.classList.add('hidden');
+    sizeMatrixState.edit.productId = null;
+}
+
+async function saveManagedSizes() {
+    const productId = sizeMatrixState.edit.productId;
+    if (!productId) return;
+    const sizeQtyMap = collectEnabledSizeQuantities('edit');
+    if (Object.keys(sizeQtyMap).length === 0) {
+        showToast('Enable at least one size to save.', false);
+        return;
+    }
+
+    const btn = document.getElementById('btnSaveSizesModal');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        const res = await fetch("{% url 'manager_product_quick_update' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ product_id: productId, size_quantities: sizeQtyMap })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+            showToast('Updated all size quantities!');
+            closeManageSizesModal();
+            fetchInventoryGrid();
+        } else {
+            showToast(data.message || 'Could not update sizes.', false);
+        }
+    } catch (err) {
+        showToast('Network error updating sizes.', false);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
     }
 }
 </script>

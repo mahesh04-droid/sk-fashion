@@ -87,17 +87,25 @@ Copy `.env.example` to `.env` and fill in your keys:
 cp .env.example .env
 ```
 
-### 5. Apply Migrations & Seed Demo Products
+### 5. Apply Migrations & Load Catalog Seed
 ```bash
 python manage.py migrate
-python seed_data.py
+python manage.py loaddata catalog_seed
 ```
+*(Loads 8 categories, 103 menswear styles, 538 size variants, banners, and promo coupons without customer/order data. You can also run `python seed_data.py` for demo reviews/orders.)*
 
 ### 6. Run the Development Server
 ```bash
 python manage.py runserver
 ```
 Visit **http://127.0.0.1:8000/** in your browser.
+
+---
+
+## 🌐 Production Hosting (GitHub -> Live Site)
+GitHub hosts the repository and runs automated Django CI checks ([`.github/workflows/django.yml`](.github/workflows/django.yml)) on every push to `main`. Since Django requires a Python backend server, deploy the live storefront via one of:
+- **Render (Blueprint)**: Connect this GitHub repo on [Render](https://render.com/) — [`render.yaml`](render.yaml) + [`build.sh`](build.sh) automatically install dependencies, collect static files, run migrations, and load `catalog_seed`. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `EMAIL_*` in Render Environment Variables.
+- **PythonAnywhere**: Follow the step-by-step guide in [`DEPLOY_PYTHONANYWHERE.md`](DEPLOY_PYTHONANYWHERE.md).
 
 ---
 

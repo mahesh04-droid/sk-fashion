@@ -1,202 +1,205 @@
 {% extends 'base.html' %}
-{% block title %}Order Confirmed #{{ order.order_id }} | Sadguru Krupa Ahilyanagar{% endblock %}
+{% load static %}
+{% block title %}Order Confirmed #{{ order.order_id }} | Sadguru Krupa Menswear Ahilyanagar{% endblock %}
+
+{% block extra_head %}
+<style>
+@keyframes checkmarkPop {
+    0%   { transform: scale(0); opacity: 0; }
+    70%  { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.check-anim {
+    animation: checkmarkPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+</style>
+{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-    <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-10 shadow-xl space-y-8">
-        
-        <!-- Header with Success Animation -->
-        <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-brand-border text-center sm:text-left">
-            <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl shrink-0 shadow-inner" style="background:#fdf3e3;color:#b8862b;">
-                <i class="fa-solid fa-circle-check text-4xl text-green-600"></i>
-            </div>
-            <div class="flex-1">
-                <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap mb-1">
-                    <span class="section-label" style="font-size:10px;">Order Placed Successfully</span>
-                    <span class="text-xs text-gray-300">&bull;</span>
-                    <span class="text-xs text-gray-500 font-medium">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+<div class="bg-neutral-50 min-h-screen py-10 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
+
+        <!-- SUCCESS MAIN CARD -->
+        <div class="clean-card p-8 sm:p-10 bg-white text-center shadow-sm space-y-6">
+            
+            <!-- Animated Green Checkmark -->
+            <div class="flex justify-center">
+                <div class="check-anim w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-emerald-50 border-4 border-emerald-500 text-emerald-600 flex items-center justify-center text-3xl sm:text-4xl shadow-sm">
+                    <i class="fa-solid fa-check"></i>
                 </div>
-                <h1 class="font-display font-bold text-brand-dark" style="font-size:clamp(1.5rem,3vw,2.2rem);">
+            </div>
+
+            <div class="space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full inline-block">
+                    Order Confirmed
+                </span>
+                <h1 class="font-display font-extrabold text-neutral-900 text-2xl sm:text-3xl tracking-tight">
                     Thank You, {{ order.customer_name }}!
                 </h1>
-                <p class="text-xs sm:text-sm text-gray-600 mt-1">
-                    Your order <strong class="text-brand-dark font-mono font-bold">#{{ order.order_id }}</strong> has been confirmed. Our Delhi Gate showroom team is preparing your package.
+                <p class="text-neutral-500 text-xs sm:text-sm max-w-md mx-auto">
+                    We've received your order. Our Ahilyanagar store team will inspect the garments and prepare your parcel.
                 </p>
             </div>
-            <div class="flex sm:flex-col gap-2">
-                <a href="{% url 'order_invoice' order_id=order.order_id %}" target="_blank"
-                   class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shadow-sm hover:border-brand-gold">
-                    <i class="fa-solid fa-print"></i> <span>Print Invoice</span>
+
+            <!-- Order ID Copy Pill -->
+            <div class="inline-flex items-center gap-3 bg-neutral-50 border border-gray-200 rounded-xl px-4 py-2.5">
+                <div class="text-left">
+                    <span class="text-[10px] text-neutral-400 block uppercase font-mono">Order Tracking ID</span>
+                    <span class="font-mono font-bold text-sm sm:text-base text-neutral-900" id="orderIdText">#{{ order.order_id }}</span>
+                </div>
+                <button type="button" onclick="copyOrderId()" id="copyBtn" class="p-2 rounded-lg border border-gray-200 bg-white hover:border-neutral-900 text-neutral-500 hover:text-neutral-900 transition-all text-xs" title="Copy Order ID">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+
+            <!-- Primary CTAs: WhatsApp + Invoice -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                {% if whatsapp_confirm_url %}
+                <a href="{{ whatsapp_confirm_url }}" target="_blank" class="btn-wa px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold shadow-md">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Confirm on Store WhatsApp</span>
+                </a>
+                {% endif %}
+
+                <a href="{% url 'order_invoice' order_id=order.order_id %}" target="_blank" class="btn-outline px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold">
+                    <i class="fa-solid fa-file-invoice text-neutral-700"></i>
+                    <span>Download Tax Invoice</span>
                 </a>
             </div>
-        </div>
 
-        <!-- Order Information Cards Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <!-- 1. Customer & Contact -->
-            <div class="p-5 rounded-2xl bg-brand-surface border border-brand-border space-y-1">
-                <span class="text-gray-400 font-bold uppercase tracking-wider text-[10px] block">Customer Contact</span>
-                <strong class="text-brand-dark text-sm block">{{ order.customer_name }}</strong>
-                <div class="text-gray-600 font-medium"><i class="fa-solid fa-phone text-[10px] mr-1 text-gray-400"></i>{{ order.customer_phone }}</div>
-                {% if order.customer_email %}
-                <div class="text-gray-500 truncate"><i class="fa-regular fa-envelope text-[10px] mr-1 text-gray-400"></i>{{ order.customer_email }}</div>
-                {% endif %}
-            </div>
-
-            <!-- 2. Delivery / Showroom Pickup -->
-            <div class="p-5 rounded-2xl bg-brand-surface border border-brand-border space-y-1">
-                <span class="text-gray-400 font-bold uppercase tracking-wider text-[10px] block">Delivery Method</span>
-                <strong class="text-brand-dark text-sm block flex items-center gap-1.5">
-                    {% if order.delivery_type == 'STORE_PICKUP' %}
-                    <i class="fa-solid fa-store text-brand-gold"></i> Showroom Pickup
-                    {% else %}
-                    <i class="fa-solid fa-truck-fast text-brand-gold"></i> Home Delivery
-                    {% endif %}
-                </strong>
-                {% if order.delivery_type == 'STORE_PICKUP' %}
-                <span class="text-gray-600 leading-relaxed block">Delhi Gate Showroom, Sarjepura</span>
-                {% else %}
-                <span class="text-gray-600 leading-relaxed block line-clamp-2">{{ order.address_line }}, {{ order.city }} ({{ order.pincode }})</span>
-                {% endif %}
-            </div>
-
-            <!-- 3. Payment Status & Method -->
-            <div class="p-5 rounded-2xl bg-brand-surface border border-brand-border space-y-1">
-                <span class="text-gray-400 font-bold uppercase tracking-wider text-[10px] block">Payment Summary</span>
-                <div class="font-bold text-sm text-brand-dark">{{ order.get_payment_method_display }}</div>
-                <div class="flex items-center gap-2 pt-0.5">
-                    {% if order.payment_status == 'COMPLETED' or order.payment_status == 'PAID' %}
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-md border border-green-200">
-                        <i class="fa-solid fa-circle-check"></i> Paid Online
-                    </span>
-                    {% elif order.payment_status == 'COD_VERIFIED' %}
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                        <i class="fa-solid fa-money-bill"></i> Pay on Delivery
-                    </span>
-                    {% else %}
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
-                        <i class="fa-solid fa-clock"></i> {{ order.get_payment_status_display }}
-                    </span>
-                    {% endif %}
-                    <span class="font-extrabold text-brand-dark text-sm">&#8377;{{ order.total_amount|floatformat:0 }}</span>
+            {% if order.payment_method == 'UPI_QR' and order.payment_status != 'COMPLETED' %}
+            <!-- UPI QR Payment Prompt -->
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-left space-y-2 text-xs">
+                <div class="font-bold text-amber-900 flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode text-amber-700"></i>
+                    <span>Instant UPI Payment Reference</span>
                 </div>
-                {% if order.upi_transaction_id %}
-                <div class="text-[10px] text-gray-500 font-mono pt-1">UTR: {{ order.upi_transaction_id }}</div>
-                {% elif order.razorpay_payment_id %}
-                <div class="text-[10px] text-gray-500 font-mono pt-1">Txn ID: {{ order.razorpay_payment_id }}</div>
-                {% endif %}
+                <p class="text-amber-800 leading-relaxed">
+                    If you haven't completed your UPI payment yet, you can pay directly to <strong>{{ store_upi_id }}</strong> using the link below:
+                </p>
+                <div class="pt-1">
+                    <a href="{{ upi_intent_url }}" class="btn-gold text-xs px-4 py-2 rounded-lg font-bold inline-flex">
+                        Open in UPI App (₹{{ order.total_amount|floatformat:0 }})
+                    </a>
+                </div>
             </div>
+            {% endif %}
+
         </div>
 
-        <!-- Store Pickup Showroom Alert -->
-        {% if order.delivery_type == 'STORE_PICKUP' %}
-        <div class="p-5 rounded-2xl border flex items-start gap-4" style="background:#fdf3e3;border-color:rgba(184,134,43,.3);">
-            <i class="fa-solid fa-location-dot mt-1 text-xl flex-shrink-0" style="color:#b8862b;"></i>
-            <div class="text-xs space-y-1">
-                <strong class="font-bold text-brand-dark text-sm block">Showroom Collection Address</strong>
-                <p class="text-gray-700 leading-relaxed">
-                    <strong>Sadguru Krupa</strong> &bull; Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura city, Ahilyanagar (Ahmednagar) 414001.
-                </p>
-                <p class="text-gray-600 font-semibold pt-0.5">
-                    Show your Order ID <strong>#{{ order.order_id }}</strong> at our counter. Fitting rooms are open for trial!
+        <!-- ORDER SUMMARY & DETAILS CARD -->
+        <div class="clean-card p-6 sm:p-8 bg-white shadow-sm space-y-6">
+            <h2 class="font-bold text-neutral-900 text-sm sm:text-base pb-3 border-b border-gray-100 flex items-center justify-between">
+                <span>Order Summary</span>
+                <span class="text-xs font-normal text-neutral-400">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+            </h2>
+
+            <!-- Key Specs Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                <div>
+                    <span class="text-neutral-400 block mb-0.5">Customer Name</span>
+                    <strong class="text-neutral-900 block truncate">{{ order.customer_name }}</strong>
+                </div>
+                <div>
+                    <span class="text-neutral-400 block mb-0.5">Phone Number</span>
+                    <strong class="text-neutral-900 block">{{ order.customer_phone }}</strong>
+                </div>
+                <div>
+                    <span class="text-neutral-400 block mb-0.5">Delivery Method</span>
+                    <strong class="text-neutral-900 block">{{ order.get_delivery_type_display }}</strong>
+                </div>
+                <div>
+                    <span class="text-neutral-400 block mb-0.5">Payment Method</span>
+                    <span class="font-semibold text-neutral-900 block truncate">{{ order.get_payment_method_display }}</span>
+                    <span class="text-[10px] font-bold {% if order.payment_status == 'COMPLETED' %}text-emerald-700{% else %}text-amber-700{% endif %}">
+                        ({{ order.get_payment_status_display }})
+                    </span>
+                </div>
+            </div>
+
+            {% if order.delivery_type != 'STORE_PICKUP' and order.address_line %}
+            <div class="p-3.5 rounded-lg bg-neutral-50 border border-gray-100 text-xs">
+                <span class="text-neutral-400 block mb-0.5">Shipping Address:</span>
+                <p class="text-neutral-800 font-medium">
+                    {{ order.address_line }}, {{ order.city }}, {{ order.state }} - {{ order.pincode }}
                 </p>
             </div>
-        </div>
-        {% endif %}
+            {% endif %}
 
-        <!-- Items Ordered Table -->
-        <div class="space-y-4">
-            <h3 class="font-bold text-xs uppercase tracking-widest text-brand-dark flex items-center justify-between">
-                <span>Garments in this Order</span>
-                <span class="text-gray-400 font-normal">Item Total</span>
-            </h3>
-            <div class="divide-y divide-brand-border rounded-2xl border border-brand-border overflow-hidden bg-white">
-                {% for item in items %}
-                <div class="p-4 sm:p-5 flex items-center justify-between text-xs sm:text-sm">
-                    <div class="flex items-center gap-4">
-                        {% if item.product and item.product.main_image %}
-                        <div class="w-12 h-14 rounded-xl overflow-hidden border border-brand-border flex-shrink-0 bg-brand-surface">
-                            <img src="{{ item.product.main_image }}" alt="" class="w-full h-full object-cover object-top">
-                        </div>
-                        {% else %}
-                        <div class="w-12 h-14 rounded-xl border border-brand-border flex items-center justify-center bg-brand-surface text-gray-400">
-                            <i class="fa-solid fa-shirt"></i>
-                        </div>
-                        {% endif %}
+            <!-- Line Items Table -->
+            <div class="space-y-3 pt-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-neutral-900">Garments Ordered</h3>
+                <div class="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden">
+                    {% for item in items %}
+                    <div class="p-3.5 flex items-center justify-between gap-4 text-xs bg-white hover:bg-neutral-50 transition-colors">
                         <div>
-                            <div class="font-bold text-brand-dark">{{ item.product_name }}</div>
-                            <div class="text-gray-500 text-xs mt-0.5">
-                                Size: <strong class="text-brand-dark">{{ item.size }}</strong> &bull; Qty: <strong>{{ item.quantity }}</strong>
-                            </div>
+                            <h4 class="font-bold text-neutral-900">{{ item.product_name }}</h4>
+                            <p class="text-[11px] text-neutral-500">Size: <strong class="text-neutral-800">{{ item.size }}</strong> &bull; Qty: {{ item.quantity }}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-bold text-neutral-950">₹{{ item.total_price|floatformat:0 }}</span>
+                            <span class="block text-[10px] text-neutral-400">₹{{ item.price|floatformat:0 }} each</span>
                         </div>
                     </div>
-                    <span class="font-bold text-brand-dark text-sm sm:text-base">&#8377;{{ item.total_price|floatformat:0 }}</span>
+                    {% endfor %}
                 </div>
-                {% endfor %}
+            </div>
 
-                <!-- Financial Breakdown Footer -->
-                <div class="p-5 bg-brand-surface space-y-2 text-xs">
-                    <div class="flex justify-between text-gray-600">
-                        <span>Items Subtotal</span>
-                        <span class="font-bold text-brand-dark">&#8377;{{ order.subtotal|floatformat:0 }}</span>
-                    </div>
-                    {% if order.discount_amount > 0 %}
-                    <div class="flex justify-between text-green-700 font-semibold">
-                        <span>Coupon Discount ({{ order.coupon_code }})</span>
-                        <span>-&#8377;{{ order.discount_amount|floatformat:0 }}</span>
-                    </div>
+            <!-- Final Cost Breakdown -->
+            <div class="border-t border-gray-100 pt-4 space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between text-neutral-600">
+                    <span>Subtotal</span>
+                    <span class="font-semibold text-neutral-900">₹{{ order.subtotal|floatformat:0 }}</span>
+                </div>
+                {% if order.discount_amount > 0 %}
+                <div class="flex justify-between text-emerald-700 font-semibold">
+                    <span>Coupon Discount ({{ order.coupon_code }})</span>
+                    <span>- ₹{{ order.discount_amount|floatformat:0 }}</span>
+                </div>
+                {% endif %}
+                <div class="flex justify-between text-neutral-600">
+                    <span>Delivery Fee</span>
+                    {% if order.delivery_charge == 0 %}
+                    <span class="font-semibold text-emerald-700">FREE</span>
+                    {% else %}
+                    <span class="font-semibold text-neutral-900">₹{{ order.delivery_charge|floatformat:0 }}</span>
                     {% endif %}
-                    <div class="flex justify-between text-gray-600">
-                        <span>Delivery Fee</span>
-                        <span class="font-bold">
-                            {% if order.delivery_charge == 0 %}
-                            <span class="text-green-600">FREE</span>
-                            {% else %}
-                            &#8377;{{ order.delivery_charge }}
-                            {% endif %}
-                        </span>
-                    </div>
-                    <div class="pt-2 border-t border-brand-border flex justify-between items-baseline font-bold text-brand-dark text-sm sm:text-base">
-                        <span>Total Amount</span>
-                        <span class="font-display font-black text-xl">&#8377;{{ order.total_amount|floatformat:0 }}</span>
-                    </div>
+                </div>
+                <div class="border-t border-gray-200 pt-3 flex justify-between items-baseline">
+                    <span class="font-bold text-neutral-900 text-sm sm:text-base">Total Amount</span>
+                    <span class="font-extrabold text-neutral-950 text-xl">₹{{ order.total_amount|floatformat:0 }}</span>
                 </div>
             </div>
-        </div>
 
-        <!-- Next Actions -->
-        <div class="pt-4 border-t border-brand-border space-y-4">
-            <div class="p-4 rounded-2xl bg-brand-surface border border-brand-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 border border-brand-border flex items-center justify-center text-brand-gold text-base shrink-0">
-                        <i class="fa-solid fa-phone"></i>
-                    </div>
-                    <div>
-                        <div class="font-bold text-brand-dark">Need assistance with your order?</div>
-                        <div class="text-gray-500">Call our Ahilyanagar showroom desk at <a href="tel:{{ store_settings.PHONE }}" class="font-bold text-brand-gold hover:underline">{{ store_settings.PHONE }}</a></div>
-                    </div>
-                </div>
-                <a href="tel:{{ store_settings.PHONE }}" class="btn-dark px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
-                    <i class="fa-solid fa-phone-volume mr-1 text-brand-gold"></i> Call Store Desk
+            <!-- Footer Return / Track Actions -->
+            <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <a href="{% url 'track_order' %}?order_query={{ order.order_id }}" class="text-neutral-900 hover:text-amber-700 font-semibold flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-location-crosshairs text-amber-600"></i>
+                    <span>Track Real-Time Status</span>
+                </a>
+                <a href="{% url 'home' %}" class="btn-dark px-5 py-2.5 rounded-lg font-semibold">
+                    Back to Store Home
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <a href="{% url 'order_invoice' order_id=order.order_id %}" target="_blank"
-                   class="btn-gold text-center py-3.5 rounded-xl text-xs font-bold shadow-sm">
-                    <i class="fa-solid fa-file-invoice mr-1"></i> View Official Invoice
-                </a>
-                <a href="{% url 'track_order' %}?order_query={{ order.order_id }}" 
-                   class="btn-outline text-center py-3.5 rounded-xl text-xs font-bold">
-                    <i class="fa-solid fa-truck-ramp-box mr-1 text-brand-gold"></i> Track Order Status
-                </a>
-                <a href="{% url 'home' %}" 
-                   class="btn-dark text-center py-3.5 rounded-xl text-xs font-bold">
-                    Continue Shopping
-                </a>
-            </div>
         </div>
 
     </div>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function copyOrderId() {
+    const id = document.getElementById('orderIdText').textContent.replace('#', '').trim();
+    navigator.clipboard.writeText(id).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i>';
+        showToast('Order ID copied to clipboard!', 'success');
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+        }, 2000);
+    });
+}
+</script>
 {% endblock %}

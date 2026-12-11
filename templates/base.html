@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ store_settings.NAME }} - {{ store_settings.TAGLINE }}{% endblock %} | Sadguru Krupa Ahilyanagar</title>
+    <title>{% block title %}{{ store_settings.NAME }} - {{ store_settings.TAGLINE }}{% endblock %} | Ahilyanagar</title>
     <meta name="description" content="{% block meta_description %}Sadguru Krupa - Premium Menswear at Delhi Gate, Sarjepura, Ahilyanagar.{% endblock %}">
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
     tailwind.config = {
@@ -15,173 +19,358 @@
             extend: {
                 colors: {
                     brand: {
-                        dark:'#111111',charcoal:'#1e1e1e',
-                        gold:'#b8862b',gold2:'#d4a843',gold3:'#f0c870',
-                        cream:'#fdf8f0',surface:'#f7f5f2',border:'#e5e0d8'
+                        dark: '#111111',
+                        charcoal: '#1a1a1a',
+                        muted: '#666666',
+                        gold: '#b8862b',
+                        gold2: '#d4a843',
+                        gold3: '#f0c870',
+                        light: '#f8f8f8',
+                        surface: '#f3f4f6',
+                        border: '#e5e7eb'
                     }
                 },
                 fontFamily: {
-                    sans:['Inter','system-ui','sans-serif'],
-                    display:['"Playfair Display"','Georgia','serif'],
+                    sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                    display: ['"Playfair Display"', 'Georgia', 'serif'],
                 }
             }
         }
     }
     </script>
+    
+    <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <style>
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{font-family:'Inter',sans-serif;background:#f7f5f2;color:#111;display:flex;flex-direction:column;min-height:100vh;padding-bottom:62px}
-    @media(min-width:768px){body{padding-bottom:0}}
-    ::-webkit-scrollbar{width:4px;height:4px}
-    ::-webkit-scrollbar-thumb{background:#b8862b;border-radius:4px}
-    .scrollbar-none{-ms-overflow-style:none;scrollbar-width:none}
-    .scrollbar-none::-webkit-scrollbar{display:none}
-    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .marquee-track{overflow:hidden}
-    .marquee-inner{display:flex;animation:marquee 40s linear infinite;width:max-content}
-    .marquee-inner:hover{animation-play-state:paused}
-    .glass{background:rgba(255,255,255,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-    .btn-dark{background:#111;color:#fff;font-weight:700;transition:background .2s,transform .2s,box-shadow .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn-dark:hover{background:#2a2a2a;transform:translateY(-1px);box-shadow:0 8px 20px rgba(17,17,17,.2)}
-    .btn-gold{background:linear-gradient(135deg,#b8862b,#d4a843,#b8862b);background-size:200% auto;color:#fff;font-weight:700;transition:background-position .4s,transform .2s,box-shadow .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn-gold:hover{background-position:right center;transform:translateY(-1px);box-shadow:0 8px 24px rgba(184,134,43,.32)}
-    .btn-wa{background:#25D366;color:#fff;font-weight:700;transition:background .2s,transform .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn-wa:hover{background:#128C7E;transform:translateY(-1px)}
-    .btn-outline{background:transparent;color:#111;font-weight:600;border:1.5px solid #e5e0d8;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn-outline:hover{border-color:#b8862b;background:#fdf8f0;transform:translateY(-1px)}
-    .product-card{background:#fff;border:1px solid #e5e0d8;border-radius:16px;overflow:hidden;transition:box-shadow .3s,transform .3s}
-    .product-card:hover{box-shadow:0 20px 60px rgba(17,17,17,.10);transform:translateY(-5px)}
-    .product-card .card-img{transition:transform .55s cubic-bezier(.25,.46,.45,.94)}
-    .product-card:hover .card-img{transform:scale(1.07)}
-    .cat-card{transition:box-shadow .25s,transform .25s}
-    .cat-card:hover{box-shadow:0 8px 32px rgba(184,134,43,.15);transform:translateY(-3px)}
-    .nav-link{position:relative;padding-bottom:2px}
-    .nav-link::after{content:'';position:absolute;left:0;bottom:-1px;width:0;height:2px;background:#b8862b;border-radius:2px;transition:width .25s}
-    .nav-link:hover::after{width:100%}
-    .cat-pill{display:inline-flex;align-items:center;padding:5px 14px;border-radius:9999px;border:1px solid #e5e0d8;font-size:12px;font-weight:600;color:#4b4b4b;background:#fff;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
-    .cat-pill:hover,.cat-pill.active{background:#111;color:#fff;border-color:#111}
-    @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-    .flash-msg{animation:slideDown .35s ease}
-    @keyframes wa-pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}60%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
-    .wa-pulse{animation:wa-pulse 2.8s ease infinite}
-    .inp:focus{outline:none;border-color:#b8862b!important;box-shadow:0 0 0 3px rgba(184,134,43,.12)!important}
-    .mob-nav-link{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 10px;border-radius:10px;transition:color .2s;color:#6b7280;font-size:10px;font-weight:600}
-    .mob-nav-link:hover,.mob-nav-link.active{color:#b8862b}
-    .mob-nav-link i{font-size:1.15rem}
-    .section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#b8862b}
-    .gold-line{display:inline-block;width:40px;height:2px;background:linear-gradient(90deg,#b8862b,#d4a843);border-radius:2px}
-    .badge-off{background:#dc2626;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px;position:absolute;top:12px;left:12px}
-    .badge-fit{background:rgba(17,17,17,.72);color:#fff;font-size:9px;font-weight:600;padding:2px 8px;border-radius:4px;position:absolute;top:12px;right:12px;backdrop-filter:blur(4px)}
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: #f8f8f8;
+        color: #111111;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding-bottom: 66px;
+    }
+    @media (min-width: 768px) {
+        body { padding-bottom: 0; }
+    }
+    
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { overflow: hidden; }
+    .marquee-inner { display: flex; animation: marquee 35s linear infinite; width: max-content; }
+    .marquee-inner:hover { animation-play-state: paused; }
+    
+    .btn-dark {
+        background: #111111;
+        color: #ffffff;
+        font-weight: 600;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .btn-dark:hover {
+        background: #262626;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .btn-dark:active { transform: translateY(0); }
+    
+    .btn-gold {
+        background: linear-gradient(135deg, #b8862b, #d4a843);
+        color: #ffffff;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .btn-gold:hover {
+        opacity: 0.95;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(184, 134, 43, 0.25);
+    }
+    
+    .btn-outline {
+        background: #ffffff;
+        color: #111111;
+        font-weight: 600;
+        border: 1px solid #e5e7eb;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .btn-outline:hover {
+        border-color: #111111;
+        background: #fafafa;
+        transform: translateY(-1px);
+    }
+    
+    .btn-wa {
+        background: #25D366;
+        color: #ffffff;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .btn-wa:hover {
+        background: #1eb956;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+    }
+    
+    .clean-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .clean-card:hover {
+        border-color: #d1d5db;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        transform: translateY(-2px);
+    }
+    
+    .product-card {
+        background: #ffffff;
+        border: 1px solid #ececec;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover {
+        border-color: #d1d5db;
+        box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.08);
+        transform: translateY(-3px);
+    }
+    .product-card .card-img {
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .product-card:hover .card-img {
+        transform: scale(1.04);
+    }
+    
+    .cat-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 16px;
+        border-radius: 9999px;
+        border: 1px solid #e5e7eb;
+        font-size: 13px;
+        font-weight: 500;
+        color: #4b5563;
+        background: #ffffff;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+    .cat-pill:hover {
+        border-color: #111111;
+        color: #111111;
+        background: #f9fafb;
+    }
+    .cat-pill.active {
+        background: #111111;
+        color: #ffffff;
+        border-color: #111111;
+    }
+    
+    .badge-off {
+        background: #dc2626;
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        padding: 3px 8px;
+        border-radius: 4px;
+    }
+    
+    .badge-fit {
+        background: rgba(17, 17, 17, 0.85);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 500;
+        padding: 3px 8px;
+        border-radius: 4px;
+        backdrop-filter: blur(4px);
+    }
+    
+    .inp {
+        transition: all 0.2s ease;
+    }
+    .inp:focus {
+        outline: none;
+        border-color: #111111 !important;
+        box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08) !important;
+    }
+    
+    .mob-nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: #6b7280;
+        font-size: 10px;
+        font-weight: 600;
+        transition: color 0.15s ease;
+    }
+    .mob-nav-link:hover, .mob-nav-link.active {
+        color: #111111;
+    }
+    .mob-nav-link i {
+        font-size: 1.15rem;
+    }
     </style>
     {% block extra_head %}{% endblock %}
 </head>
 <body>
 
-<!-- ANNOUNCEMENT TICKER -->
-<div class="bg-brand-dark marquee-track text-white" style="font-size:11px;padding:7px 0;">
+<!-- TOP ANNOUNCEMENT TICKER -->
+<div class="bg-neutral-900 text-neutral-300 py-1.5 marquee-track text-xs border-b border-neutral-800">
     <div class="marquee-inner">
-        {% for _ in "12" %}
-        <span class="flex items-center gap-8 px-6 whitespace-nowrap font-medium tracking-wide">
-            <span><i class="fa-solid fa-crown mr-1.5" style="color:#d4a843;font-size:9px;"></i>Ahilyanagar's Premier Menswear Showroom</span>
-            <span style="color:#d4a843;">&#x2022;</span>
-            <span><i class="fa-solid fa-truck-fast mr-1.5" style="color:#f0c870;font-size:9px;"></i>Free Shipping Over &#8377;999</span>
-            <span style="color:#d4a843;">&#x2022;</span>
-            <span><i class="fa-solid fa-location-dot mr-1.5" style="color:#d4a843;font-size:9px;"></i>Shop No 01, Delhi Gate, Sarjepura, Ahilyanagar</span>
-            <span style="color:#d4a843;">&#x2022;</span>
-            <span><i class="fa-regular fa-clock mr-1.5" style="color:#f0c870;font-size:9px;"></i>Open Daily 10 AM &ndash; 10 PM</span>
-            <span style="color:#d4a843;">&#x2022;</span>
-            <span><i class="fa-solid fa-credit-card mr-1.5" style="color:#d4a843;font-size:9px;"></i>Instant UPI &amp; Online Payment</span>
-            <span style="color:#d4a843;">&#x2022;</span>
-            <span><i class="fa-solid fa-phone mr-1.5" style="color:#d4a843;font-size:9px;"></i>Call: {{ store_settings.PHONE }}</span>
-            <span style="color:#d4a843;">&#x2022;</span>
+        {% for _ in "123" %}
+        <span class="flex items-center gap-8 px-6 whitespace-nowrap font-medium">
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-crown text-amber-400 text-[10px]"></i>
+                <span>Ahilyanagar's Exclusive Menswear Showroom</span>
+            </span>
+            <span class="text-neutral-600">•</span>
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-truck-fast text-emerald-400 text-[10px]"></i>
+                <span>Free Express Shipping on Orders Above ₹999</span>
+            </span>
+            <span class="text-neutral-600">•</span>
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-location-dot text-amber-400 text-[10px]"></i>
+                <span>Flagship Store: Delhi Gate, Sarjepura, Ahilyanagar</span>
+            </span>
+            <span class="text-neutral-600">•</span>
+            <span class="flex items-center gap-1.5">
+                <i class="fa-regular fa-clock text-blue-400 text-[10px]"></i>
+                <span>Open 7 Days: 10:00 AM – 10:00 PM</span>
+            </span>
+            <span class="text-neutral-600">•</span>
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt text-amber-400 text-[10px]"></i>
+                <span>Instant Razorpay &amp; QR UPI Checkout</span>
+            </span>
+            <span class="text-neutral-600">•</span>
         </span>
         {% endfor %}
     </div>
 </div>
 
-<!-- STICKY HEADER -->
-<header class="glass sticky top-0 z-40 border-b border-brand-border" style="box-shadow:0 1px 12px rgba(17,17,17,.06);">
+<!-- STICKY MAIN HEADER -->
+<header class="sticky top-0 z-40 bg-white border-b border-gray-200 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between py-3 gap-4">
-            <!-- Logo -->
+        <div class="flex items-center justify-between h-16 sm:h-20 gap-4 sm:gap-8">
+            
+            <!-- Logo Section -->
             <a href="{% url 'home' %}" class="flex items-center gap-3 flex-shrink-0 group">
-                <div class="w-11 h-11 rounded-xl flex flex-col items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform" style="background:linear-gradient(135deg,#111,#2a2a2a);">
-                    <span class="font-display font-bold leading-none" style="color:#d4a843;font-size:15px;">SK</span>
-                    <div style="width:20px;height:1.5px;background:linear-gradient(90deg,#b8862b,#d4a843);border-radius:2px;margin-top:3px;"></div>
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-neutral-950 flex flex-col items-center justify-center text-white shadow-sm group-hover:bg-neutral-800 transition-colors">
+                    <span class="font-display font-bold text-amber-400 text-sm sm:text-base leading-none tracking-wider">SK</span>
+                    <span class="w-4 h-0.5 bg-amber-400 rounded-full mt-1"></span>
                 </div>
-                <div class="hidden sm:block leading-none">
-                    <span class="block font-display font-bold tracking-tight group-hover:text-brand-gold transition-colors" style="font-size:20px;color:#111;">SADGURU KRUPA</span>
-                    <span class="block mt-1 text-brand-gold" style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;">Everything For Mens</span>
+                <div>
+                    <span class="block font-display font-bold text-neutral-900 tracking-tight text-base sm:text-xl leading-none">SADGURU KRUPA</span>
+                    <span class="block text-[10px] font-bold text-amber-700 uppercase tracking-widest mt-1">Everything For Mens</span>
                 </div>
             </a>
-            <!-- Desktop Search -->
-            <form action="{% url 'product_list' %}" method="GET" class="hidden md:flex flex-1 max-w-xl mx-4 lg:mx-8 relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" style="font-size:13px;pointer-events:none;"></i>
+
+            <!-- Search Bar (Desktop) -->
+            <form action="{% url 'product_list' %}" method="GET" class="hidden md:flex flex-1 max-w-lg relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
                 <input type="text" name="q" value="{{ search_query|default:'' }}"
-                       placeholder="Search shirts, jeans, kurtas, t-shirts..."
-                       class="inp w-full pl-10 pr-4 py-2.5 rounded-full text-sm border border-brand-border bg-brand-surface transition-all"
-                       style="font-size:13.5px;">
+                       placeholder="Search shirts, linen, jeans, kurtas, jackets..."
+                       class="inp w-full pl-9 pr-4 py-2 rounded-full text-xs sm:text-sm border border-gray-200 bg-gray-50 hover:bg-white transition-all text-neutral-900 placeholder-gray-400">
             </form>
-            <!-- Actions -->
-            <div class="flex items-center gap-1.5 sm:gap-3">
-                <nav class="hidden lg:flex items-center gap-6" style="font-size:13.5px;font-weight:600;color:#333;">
-                    <a href="{% url 'home' %}" class="nav-link hover:text-brand-dark transition-colors">Home</a>
-                    <a href="{% url 'product_list' %}" class="nav-link hover:text-brand-dark transition-colors">Shop</a>
-                    <a href="{% url 'store_locator' %}" class="nav-link flex items-center gap-1.5 hover:text-brand-dark transition-colors">
-                        <i class="fa-solid fa-location-dot text-brand-gold" style="font-size:11px;"></i>Store
+
+            <!-- Navigation Links & Icons -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-neutral-700">
+                    <a href="{% url 'home' %}" class="hover:text-neutral-950 transition-colors">Home</a>
+                    <a href="{% url 'product_list' %}" class="hover:text-neutral-950 transition-colors">Collection</a>
+                    <a href="{% url 'store_locator' %}" class="flex items-center gap-1.5 hover:text-neutral-950 transition-colors">
+                        <i class="fa-solid fa-location-dot text-amber-600 text-xs"></i>
+                        <span>Showroom</span>
                     </a>
-                    <a href="{% url 'track_order' %}" class="nav-link hover:text-brand-dark transition-colors">Track</a>
+                    <a href="{% url 'track_order' %}" class="hover:text-neutral-950 transition-colors">Track Order</a>
                     {% if request.user.is_staff %}
-                    <a href="{% url 'store_manager' %}" class="nav-link flex items-center gap-1 text-brand-gold hover:text-brand-dark transition-colors font-bold">
-                        <i class="fa-solid fa-chart-line text-xs"></i>Manager
+                    <a href="{% url 'store_manager' %}" class="flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-800 rounded-full hover:bg-amber-100 transition-colors text-xs font-bold border border-amber-200">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Manager</span>
                     </a>
                     {% endif %}
                 </nav>
+
+                <div class="h-5 w-px bg-gray-200 hidden lg:block"></div>
+
                 <!-- Wishlist Icon -->
-                <a href="{% url 'wishlist_view' %}" class="relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-brand-surface transition-colors" title="Wishlist">
-                    <i class="fa-regular fa-heart text-brand-dark hover:text-red-500 transition-colors" style="font-size:18px;"></i>
-                    <span id="wishlistBadge" class="absolute -top-0.5 -right-0.5 text-white font-black flex items-center justify-center rounded-full {% if not wishlist_count %}hidden{% endif %}" style="width:18px;height:18px;font-size:9px;background:#dc2626;">{{ wishlist_count|default:0 }}</span>
+                <a href="{% url 'wishlist_view' %}" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors text-neutral-700" title="Wishlist">
+                    <i class="fa-regular fa-heart text-base sm:text-lg"></i>
+                    <span id="wishlistBadge" class="absolute -top-0.5 -right-0.5 bg-red-600 text-white font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center {% if not wishlist_count %}hidden{% endif %}">
+                        {{ wishlist_count|default:0 }}
+                    </span>
                 </a>
-                <!-- Bag Icon -->
-                <a href="{% url 'cart_view' %}" class="relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-brand-surface transition-colors" title="Bag">
-                    <i class="fa-solid fa-bag-shopping text-brand-dark" style="font-size:19px;"></i>
-                    <span id="cartBadge" class="absolute -top-0.5 -right-0.5 text-white font-black flex items-center justify-center rounded-full" style="width:18px;height:18px;font-size:9px;background:linear-gradient(135deg,#b8862b,#d4a843);">{{ cart_count|default:0 }}</span>
+
+                <!-- Cart / Bag Icon -->
+                <a href="{% url 'cart_view' %}" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors text-neutral-700" title="Bag">
+                    <i class="fa-solid fa-bag-shopping text-base sm:text-lg"></i>
+                    <span id="cartBadge" class="absolute -top-0.5 -right-0.5 bg-neutral-900 text-white font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">
+                        {{ cart_count|default:0 }}
+                    </span>
                 </a>
-                <!-- Account / Sign In -->
+
+                <!-- User Account Profile / Login -->
                 {% if request.user.is_authenticated %}
-                {% if request.user.is_staff %}
-                <a href="{% url 'store_manager' %}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-dark text-amber-400 hover:bg-black text-xs font-bold shadow-sm transition-all" title="Store Manager Dashboard">
-                    <i class="fa-solid fa-chart-line text-[11px]"></i>
-                    <span class="hidden md:inline">Dashboard</span>
-                </a>
-                {% endif %}
-                <a href="{% url 'customer_account' %}" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-brand-surface border border-brand-border text-xs font-bold text-brand-dark transition-colors" title="My Account">
-                    <i class="fa-solid fa-circle-user text-brand-gold text-sm"></i>
-                    <span class="hidden sm:inline">{{ request.user.first_name|default:request.user.username|truncatechars:9 }}</span>
+                <a href="{% url 'customer_account' %}" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full border border-gray-200 hover:border-neutral-900 transition-colors text-xs font-semibold text-neutral-900 bg-white shadow-sm" title="My Account">
+                    <div class="w-6 h-6 rounded-full bg-neutral-900 text-amber-400 font-bold flex items-center justify-center text-[11px]">
+                        {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                    </div>
+                    <span class="hidden sm:inline">{{ request.user.first_name|default:request.user.username|truncatechars:10 }}</span>
                 </a>
                 {% else %}
-                <a href="{% url 'customer_login' %}" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-brand-surface border border-brand-border text-xs font-bold text-brand-dark transition-colors" title="Sign In">
-                    <i class="fa-regular fa-user text-gray-500 text-sm"></i>
-                    <span class="hidden sm:inline">Sign In</span>
+                <a href="{% url 'customer_login' %}" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-900 text-white hover:bg-neutral-800 transition-colors text-xs font-semibold shadow-sm">
+                    <i class="fa-regular fa-user text-[11px]"></i>
+                    <span>Sign In</span>
                 </a>
                 {% endif %}
             </div>
         </div>
+
+        <!-- Mobile Search Bar (under logo on small screens) -->
+        <div class="md:hidden pb-3">
+            <form action="{% url 'product_list' %}" method="GET" class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
+                <input type="text" name="q" value="{{ search_query|default:'' }}"
+                       placeholder="Search shirts, jeans, kurtas, jackets..."
+                       class="inp w-full pl-9 pr-4 py-2 rounded-full text-xs border border-gray-200 bg-gray-50 hover:bg-white transition-all text-neutral-900 placeholder-gray-400">
+            </form>
+        </div>
     </div>
-    <!-- Mobile Search -->
-    <div class="md:hidden px-4 pb-3">
-        <form action="{% url 'product_list' %}" method="GET" class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" style="font-size:12px;pointer-events:none;"></i>
-            <input type="text" name="q" value="{{ search_query|default:'' }}" placeholder="Search shirts, jeans, kurtas..."
-                   class="inp w-full pl-9 pr-4 py-2 rounded-full text-sm border border-brand-border bg-brand-surface transition-all" style="font-size:13px;">
-        </form>
-    </div>
-    <!-- Category Bar -->
-    <div class="border-t border-brand-border bg-white overflow-x-auto scrollbar-none">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 py-2.5 whitespace-nowrap">
-            <a href="{% url 'product_list' %}" class="cat-pill">All Styles</a>
+
+    <!-- Category Pills Sub-Bar -->
+    <div class="border-t border-gray-100 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto scrollbar-none flex items-center gap-2">
+            <a href="{% url 'product_list' %}" class="cat-pill">All Menswear</a>
             {% for cat in nav_categories %}
             <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="cat-pill">{{ cat.name }}</a>
             {% endfor %}
@@ -189,115 +378,240 @@
     </div>
 </header>
 
-<!-- Flash Messages -->
+<!-- FLASH MESSAGES -->
 {% if messages %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
     {% for message in messages %}
-    <div class="flash-msg flex items-center gap-3 p-4 rounded-xl text-sm font-medium border
+    <div class="flex items-center gap-3 p-3.5 rounded-xl text-xs sm:text-sm font-medium border shadow-sm transition-all
         {% if message.tags == 'error' %}bg-red-50 text-red-800 border-red-200
         {% elif message.tags == 'warning' %}bg-amber-50 text-amber-800 border-amber-200
-        {% else %}bg-green-50 text-green-800 border-green-200{% endif %}">
-        <i class="fa-solid {% if message.tags == 'error' %}fa-circle-xmark{% elif message.tags == 'warning' %}fa-triangle-exclamation{% else %}fa-circle-check{% endif %}"></i>
-        <span>{{ message }}</span>
+        {% else %}bg-emerald-50 text-emerald-800 border-emerald-200{% endif %}">
+        <i class="fa-solid {% if message.tags == 'error' %}fa-circle-xmark text-red-500{% elif message.tags == 'warning' %}fa-triangle-exclamation text-amber-500{% else %}fa-circle-check text-emerald-500{% endif %}"></i>
+        <span class="flex-1">{{ message }}</span>
     </div>
     {% endfor %}
 </div>
 {% endif %}
 
-<main class="flex-grow" style="min-height:60vh;">{% block content %}{% endblock %}</main>
+<!-- MAIN CONTENT BLOCK -->
+<main class="flex-grow">
+    {% block content %}{% endblock %}
+</main>
 
-<!-- FOOTER -->
-<footer class="bg-brand-dark text-gray-400 mt-20 border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
-            <!-- Brand -->
-            <div class="space-y-5">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#b8862b,#d4a843);">
-                        <span class="font-display text-white font-bold" style="font-size:15px;">SK</span>
+<!-- PREMIUM FOOTER -->
+<footer class="bg-neutral-950 text-neutral-400 mt-20 border-t border-neutral-800">
+    <!-- Trust Strip -->
+    <div class="border-b border-neutral-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-amber-400 flex-shrink-0">
+                        <i class="fa-solid fa-truck-fast text-lg"></i>
                     </div>
                     <div>
-                        <span class="block text-white font-display font-bold text-xl leading-none">SADGURU KRUPA</span>
-                        <span class="block mt-1 text-brand-gold" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;">Everything For Mens</span>
+                        <h4 class="text-white text-xs sm:text-sm font-bold">Fast Pan-India Delivery</h4>
+                        <p class="text-[11px] text-neutral-500">Same day Ahilyanagar dispatch</p>
                     </div>
                 </div>
-                <p class="text-sm text-gray-500 leading-relaxed">Ahilyanagar's trusted menswear destination. Premium fabrics, perfect fits, honest prices.</p>
-                <div class="flex items-center gap-2.5">
-                    <a href="{% url 'store_locator' %}" class="w-9 h-9 rounded-full border border-gray-700 hover:bg-brand-gold hover:border-brand-gold hover:text-white flex items-center justify-center transition-all" title="Visit Showroom"><i class="fa-solid fa-location-dot text-xs"></i></a>
-                    <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-full border border-gray-700 hover:bg-pink-600 hover:border-pink-600 hover:text-white flex items-center justify-center transition-all" title="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
-                    <a href="tel:{{ store_settings.PHONE }}" class="w-9 h-9 rounded-full border border-gray-700 hover:bg-brand-gold hover:border-brand-gold hover:text-white flex items-center justify-center transition-all" title="Call Store"><i class="fa-solid fa-phone" style="font-size:11px;"></i></a>
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-xs sm:text-sm font-bold">100% Genuine Fabrics</h4>
+                        <p class="text-[11px] text-neutral-500">Curated premium cotton &amp; linen</p>
+                    </div>
                 </div>
-            </div>
-            <!-- Collections -->
-            <div>
-                <h3 class="text-white font-bold text-xs uppercase tracking-widest mb-5" style="padding-left:10px;border-left:2px solid #b8862b;">Collections</h3>
-                <ul class="space-y-2.5 text-sm text-gray-500">
-                    {% for cat in nav_categories %}
-                    <li><a href="{% url 'product_list' %}?category={{ cat.slug }}" class="hover:text-brand-gold2 transition-colors">{{ cat.name }}</a></li>
-                    {% empty %}<li><a href="{% url 'product_list' %}" class="hover:text-brand-gold2 transition-colors">All Menswear</a></li>{% endfor %}
-                </ul>
-            </div>
-            <!-- Help -->
-            <div>
-                <h3 class="text-white font-bold text-xs uppercase tracking-widest mb-5" style="padding-left:10px;border-left:2px solid #b8862b;">Customer Help</h3>
-                <ul class="space-y-2.5 text-sm text-gray-500">
-                    <li><a href="{% url 'track_order' %}" class="hover:text-brand-gold2 transition-colors">Track Your Order</a></li>
-                    <li><a href="{% url 'cart_view' %}" class="hover:text-brand-gold2 transition-colors">Shopping Bag</a></li>
-                    <li><a href="{% url 'store_locator' %}" class="hover:text-brand-gold2 transition-colors">Find Our Store</a></li>
-                    <li><a href="tel:{{ store_settings.PHONE }}" class="hover:text-brand-gold2 transition-colors">Customer Support</a></li>
-                    <li><a href="/admin/" class="hover:text-brand-gold2 transition-colors">Owner Login</a></li>
-                </ul>
-            </div>
-            <!-- Showroom -->
-            <div>
-                <h3 class="text-white font-bold text-xs uppercase tracking-widest mb-5" style="padding-left:10px;border-left:2px solid #b8862b;">Our Showroom</h3>
-                <div class="space-y-3 text-sm text-gray-500">
-                    <div class="flex items-start gap-2.5"><i class="fa-solid fa-location-dot text-brand-gold2 mt-0.5 flex-shrink-0" style="font-size:13px;"></i><span>Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura, Ahilyanagar (Ahmednagar), MH 414001</span></div>
-                    <div class="flex items-center gap-2.5"><i class="fa-regular fa-clock text-brand-gold2 flex-shrink-0" style="font-size:12px;"></i><span>Open Daily: 10:00 AM &ndash; 10:00 PM</span></div>
-                    <div class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-brand-gold2 flex-shrink-0" style="font-size:11px;"></i><a href="tel:{{ store_settings.PHONE }}" class="hover:text-brand-gold2 transition-colors">{{ store_settings.PHONE }}</a></div>
-                    <a href="{% url 'store_locator' %}" class="btn-outline inline-flex items-center gap-2 text-xs mt-2 px-4 py-2 rounded-lg" style="color:#d4a843;border-color:rgba(184,134,43,.35);">
-                        <i class="fa-solid fa-diamond-turn-right" style="font-size:11px;"></i> Get Directions
-                    </a>
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-blue-400 flex-shrink-0">
+                        <i class="fa-solid fa-lock text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-xs sm:text-sm font-bold">Secure Online Payments</h4>
+                        <p class="text-[11px] text-neutral-500">Razorpay, UPI QR &amp; Cards</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-purple-400 flex-shrink-0">
+                        <i class="fa-solid fa-store text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-xs sm:text-sm font-bold">Physical Flagship Store</h4>
+                        <p class="text-[11px] text-neutral-500">Delhi Gate, Sarjepura showroom</p>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-600">
-            <p>&#169; 2026 Sadguru Krupa, Ahilyanagar. All rights reserved.</p>
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <span><i class="fa-solid fa-shield-halved text-green-500 mr-1"></i>100% Genuine Fabrics</span>
-                <span><i class="fa-solid fa-credit-card text-brand-gold2 mr-1"></i>UPI &amp; Online Payment</span>
-                <span><i class="fa-solid fa-truck-fast text-blue-400 mr-1"></i>Pan-India Shipping</span>
+    </div>
+
+    <!-- Main Footer Links -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-amber-400 font-bold font-display text-sm">
+                        SK
+                    </div>
+                    <div>
+                        <span class="block text-white font-display font-bold text-lg leading-none">SADGURU KRUPA</span>
+                        <span class="block text-[10px] text-amber-500 font-bold uppercase tracking-wider mt-0.5">Everything For Mens</span>
+                    </div>
+                </div>
+                <p class="text-xs text-neutral-400 leading-relaxed">
+                    Ahilyanagar's definitive destination for fine men's formal shirts, casual linen, stretch denim, tailored trousers, and festive ethnic kurtas.
+                </p>
+                <div class="flex items-center gap-3 pt-2">
+                    <a href="{% url 'store_locator' %}" class="w-8 h-8 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-neutral-700 transition-colors" title="Showroom Location">
+                        <i class="fa-solid fa-location-dot text-xs"></i>
+                    </a>
+                    <a href="tel:{{ store_settings.PHONE }}" class="w-8 h-8 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-neutral-700 transition-colors" title="Call Showroom">
+                        <i class="fa-solid fa-phone text-xs"></i>
+                    </a>
+                    <a href="https://wa.me/{{ store_settings.WHATSAPP_NUMBER }}" target="_blank" class="w-8 h-8 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-emerald-400 hover:border-emerald-600 transition-colors" title="WhatsApp Chat">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div>
+                <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-l-2 border-amber-500 pl-2">Categories</h3>
+                <ul class="space-y-2 text-xs">
+                    {% for cat in nav_categories %}
+                    <li>
+                        <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="hover:text-white transition-colors flex items-center justify-between">
+                            <span>{{ cat.name }}</span>
+                            <i class="fa-solid fa-chevron-right text-[8px] text-neutral-600"></i>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li><a href="{% url 'product_list' %}" class="hover:text-white transition-colors">All Menswear</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-l-2 border-amber-500 pl-2">Quick Services</h3>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="{% url 'track_order' %}" class="hover:text-white transition-colors">Track Order Status</a></li>
+                    <li><a href="{% url 'cart_view' %}" class="hover:text-white transition-colors">Shopping Bag</a></li>
+                    <li><a href="{% url 'wishlist_view' %}" class="hover:text-white transition-colors">Saved Wishlist</a></li>
+                    <li><a href="{% url 'customer_account' %}" class="hover:text-white transition-colors">My Customer Profile</a></li>
+                    <li><a href="{% url 'store_locator' %}" class="hover:text-white transition-colors">Visit Ahilyanagar Showroom</a></li>
+                    {% if request.user.is_staff %}
+                    <li><a href="{% url 'store_manager' %}" class="text-amber-400 hover:text-amber-300 font-semibold">Store Manager Desk</a></li>
+                    <li><a href="{% url 'promotions_dashboard' %}" class="text-amber-400 hover:text-amber-300 font-semibold">Promo Emails Studio</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- Showroom Information -->
+            <div>
+                <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-l-2 border-amber-500 pl-2">Flagship Showroom</h3>
+                <div class="space-y-3 text-xs leading-relaxed">
+                    <p class="text-neutral-400">
+                        <strong class="text-white block font-semibold mb-0.5">Sadguru Krupa</strong>
+                        Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura, Ahilyanagar (Ahmednagar), Maharashtra 414001
+                    </p>
+                    <p class="text-neutral-400 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-amber-500"></i>
+                        <span>Open Daily: 10:00 AM – 10:00 PM</span>
+                    </p>
+                    <p class="text-neutral-400 flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-amber-500"></i>
+                        <a href="tel:{{ store_settings.PHONE }}" class="hover:text-white transition-colors">{{ store_settings.PHONE }}</a>
+                    </p>
+                    <div class="pt-2">
+                        <a href="{% url 'store_locator' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">
+                            <span>Get Google Maps Directions</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exclusive Offers Newsletter Signup Strip -->
+        <div class="mt-10 p-6 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h4 class="text-white font-display font-bold text-base">Get Exclusive Festive Offers &amp; Sale Alerts</h4>
+                <p class="text-xs text-neutral-400 mt-0.5">Drop your email to receive discount coupons and new menswear arrival updates from Sadguru Krupa.</p>
+            </div>
+            <form onsubmit="subscribeFooterOffers(event)" class="flex w-full md:w-auto gap-2">
+                <input type="email" id="footerNewsletterEmail" required placeholder="Enter your email ID..."
+                       class="flex-1 md:w-64 px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-700 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs whitespace-nowrap transition-colors">
+                    Join Offer List
+                </button>
+            </form>
+        </div>
+
+        <!-- Sub Footer -->
+        <div class="mt-12 pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+            <p>© 2026 Sadguru Krupa (Everything For Mens). All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <span>Made for Ahilyanagar</span>
+                <span>•</span>
+                <span>Ahilyanagar, Maharashtra 414001</span>
             </div>
         </div>
     </div>
 </footer>
 
-<!-- MOBILE BOTTOM NAV -->
-<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-brand-border flex justify-around items-center px-1 py-1" style="box-shadow:0 -4px 24px rgba(17,17,17,.08);">
-    <a href="{% url 'home' %}" class="mob-nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
-    <a href="{% url 'product_list' %}" class="mob-nav-link"><i class="fa-solid fa-shirt"></i><span>Shop</span></a>
-    <a href="{% url 'cart_view' %}" class="relative flex flex-col items-center -mt-5">
-        <div class="w-14 h-14 rounded-full flex items-center justify-center relative" style="background:linear-gradient(135deg,#b8862b,#d4a843);box-shadow:0 4px 16px rgba(184,134,43,.35);">
-            <i class="fa-solid fa-bag-shopping text-white" style="font-size:20px;"></i>
-            <span id="cartBadgeMobile" class="absolute -top-1 -right-1 bg-red-500 text-white font-black rounded-full flex items-center justify-center" style="width:18px;height:18px;font-size:9px;">{{ cart_count|default:0 }}</span>
-        </div>
-        <span style="font-size:10px;font-weight:600;color:#6b7280;margin-top:3px;">Bag</span>
+<!-- MOBILE BOTTOM APP-STYLE NAVIGATION BAR -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 flex justify-around items-center px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <a href="{% url 'home' %}" class="mob-nav-link w-14">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
     </a>
-    <a href="{% url 'wishlist_view' %}" class="mob-nav-link relative">
+    <a href="{% url 'product_list' %}" class="mob-nav-link w-14">
+        <i class="fa-solid fa-shirt"></i>
+        <span>Catalog</span>
+    </a>
+    
+    <!-- Central Bag Button (Elevated) -->
+    <a href="{% url 'cart_view' %}" class="relative flex flex-col items-center -mt-5">
+        <div class="w-13 h-13 rounded-full bg-neutral-900 text-white flex items-center justify-center shadow-lg border-2 border-white hover:bg-neutral-800 transition-all p-3">
+            <i class="fa-solid fa-bag-shopping text-base text-amber-400"></i>
+            <span id="cartBadgeMobile" class="absolute -top-1 -right-1 bg-red-600 text-white font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">
+                {{ cart_count|default:0 }}
+            </span>
+        </div>
+        <span class="text-[10px] font-bold text-neutral-900 mt-0.5">Bag</span>
+    </a>
+
+    <a href="{% url 'wishlist_view' %}" class="mob-nav-link w-14 relative">
         <i class="fa-regular fa-heart"></i>
         <span>Wishlist</span>
-        <span id="wishlistBadgeMobile" class="absolute top-1 right-3 bg-red-500 text-white font-black rounded-full flex items-center justify-center {% if not wishlist_count %}hidden{% endif %}" style="width:14px;height:14px;font-size:8px;">{{ wishlist_count|default:0 }}</span>
+        <span id="wishlistBadgeMobile" class="absolute top-0 right-3 bg-red-600 text-white font-bold text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center {% if not wishlist_count %}hidden{% endif %}">
+            {{ wishlist_count|default:0 }}
+        </span>
     </a>
+    
     {% if request.user.is_staff %}
-    <a href="{% url 'store_manager' %}" class="mob-nav-link text-brand-gold font-bold"><i class="fa-solid fa-chart-line"></i><span>Desk</span></a>
+    <a href="{% url 'store_manager' %}" class="mob-nav-link w-14 text-amber-700 font-bold">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span>Desk</span>
+    </a>
+    {% elif request.user.is_authenticated %}
+    <a href="{% url 'customer_account' %}" class="mob-nav-link w-14">
+        <i class="fa-regular fa-circle-user"></i>
+        <span>Account</span>
+    </a>
     {% else %}
-    <a href="{% url 'store_locator' %}" class="mob-nav-link"><i class="fa-solid fa-map-location-dot"></i><span>Store</span></a>
+    <a href="{% url 'customer_login' %}" class="mob-nav-link w-14">
+        <i class="fa-regular fa-circle-user"></i>
+        <span>Sign In</span>
+    </a>
     {% endif %}
 </nav>
 
-<!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
+<!-- GLOBAL FLOATING TOAST NOTIFICATION CONTAINER -->
 <div id="toastContainer" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-full max-w-sm px-4"></div>
 
+<!-- GLOBAL JAVASCRIPT HELPERS -->
 <script>
 function getCsrfToken() {
     const cookies = document.cookie.split(';');
@@ -327,11 +641,13 @@ function showToast(message, type = 'success') {
     if (!container) return;
 
     const toast = document.createElement('div');
-    toast.className = `pointer-events-auto transform transition-all duration-300 translate-y-4 opacity-0 p-3.5 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2.5 ${
-        type === 'error' ? 'bg-red-900 text-white border-red-700' : 'bg-brand-dark text-white border-brand-gold/40'
+    toast.className = `pointer-events-auto transform transition-all duration-300 translate-y-4 opacity-0 p-3.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2.5 ${
+        type === 'error' ? 'bg-red-900 text-white border-red-700' : 'bg-neutral-900 text-white border-neutral-700'
     }`;
     
-    const icon = type === 'error' ? '<i class="fa-solid fa-circle-exclamation text-red-400"></i>' : '<i class="fa-solid fa-heart text-red-500"></i>';
+    const icon = type === 'error' 
+        ? '<i class="fa-solid fa-circle-exclamation text-red-400 text-sm"></i>' 
+        : '<i class="fa-solid fa-heart text-red-500 text-sm"></i>';
     toast.innerHTML = `${icon} <span class="flex-1">${message}</span>`;
 
     container.appendChild(toast);
@@ -378,8 +694,8 @@ async function toggleWishlist(e, productId) {
                     if (icon) {
                         icon.className = 'fa-solid fa-heart text-sm';
                     }
-                    btn.classList.add('scale-125');
-                    setTimeout(() => btn.classList.remove('scale-125'), 200);
+                    btn.classList.add('scale-110');
+                    setTimeout(() => btn.classList.remove('scale-110'), 200);
                 } else {
                     btn.classList.remove('text-red-500');
                     btn.classList.add('text-gray-400');
@@ -402,6 +718,27 @@ async function toggleWishlist(e, productId) {
     } catch (err) {
         console.error('Wishlist toggle error:', err);
         showToast('Network error updating Wishlist', 'error');
+    }
+}
+
+async function subscribeFooterOffers(e) {
+    e.preventDefault();
+    const inp = document.getElementById('footerNewsletterEmail');
+    if (!inp || !inp.value.trim()) return;
+    try {
+        const res = await fetch("{% url 'subscribe_newsletter' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: JSON.stringify({ email: inp.value.trim() })
+        });
+        const data = await res.json();
+        showToast(data.message || 'Subscribed!', data.status === 'success' ? 'success' : 'error');
+        if (data.status === 'success') inp.value = '';
+    } catch (err) {
+        showToast('Could not subscribe right now.', 'error');
     }
 }
 </script>

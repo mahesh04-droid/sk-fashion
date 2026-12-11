@@ -367,3 +367,121 @@ def create_customer_profile(sender, instance, created, **kwargs):
     if created:
         CustomerProfile.objects.get_or_create(user=instance)
 
+
+class StoreEmailConfig(models.Model):
+    """Stores SMTP / Gmail configuration editable directly from Store Manager."""
+    sender_name = models.CharField(max_length=120, default='Sadguru Krupa Menswear')
+    smtp_host = models.CharField(max_length=120, default='smtp.gmail.com')
+    smtp_port = models.PositiveIntegerField(default=587)
+    smtp_user = models.EmailField(blank=True, help_text='Your Gmail / store sender email ID')
+    smtp_password = models.CharField(max_length=255, blank=True, help_text='16-character Gmail App Password')
+    use_tls = models.BooleanField(default=True)
+    is_active = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        state = 'Active' if self.is_active else 'Inactive'
+        return f"{self.sender_name} <{self.smtp_user or 'Not configured'}> ({state})"
+
+
+class NewsletterSubscriber(models.Model):
+    """Customer & visitor emails collected for Sadguru Krupa offer broadcasts."""
+    email = models.EmailField(unique=True)
+    name = models.CharField(max_length=120, blank=True)
+    source = models.CharField(max_length=40, default='FOOTER')
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.email} ({self.source})"
+
+
+class OfferCampaign(models.Model):
+    """Promotional offer email campaigns sent by store management."""
+    AUDIENCE_CHOICES = [
+        ('ALL', 'All Customers & Subscribers'),
+        ('BUYERS', 'Past Buyers Only'),
+        ('SUBSCRIBERS', 'Newsletter Subscribers Only'),
+        ('SELECTED', 'Selected Customer Emails'),
+        ('TEST', 'Single Test Email'),
+    ]
+
+    title = models.CharField(max_length=200, help_text='Email Subject Line')
+    badge = models.CharField(max_length=80, default='EXCLUSIVE OFFER')
+    headline = models.CharField(max_length=200)
+    message = models.TextField()
+    coupon_code = models.CharField(max_length=50, blank=True)
+    cta_text = models.CharField(max_length=60, default='Shop Offer Now')
+    cta_url = models.CharField(max_length=300, default='/products/')
+    audience = models.CharField(max_length=20, choices=AUDIENCE_CHOICES, default='ALL')
+    recipient_count = models.PositiveIntegerField(default=0)
+    sent_count = models.PositiveIntegerField(default=0)
+    failed_count = models.PositiveIntegerField(default=0)
+    delivery_mode = models.CharField(max_length=20, default='SMTP')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.title} ({self.sent_count}/{self.recipient_count})"
+
+
+class EmailLog(models.Model):
+    """Audit log of every automated and promotional email triggered by the store."""
+    EMAIL_TYPE_CHOICES = [
+        ('ORDER_CONFIRM', 'Order Confirmation'),
+        ('ORDER_STATUS', 'Order Status Update'),
+        ('WELCOME', 'Welcome / Registration'),
+        ('OFFER', 'Promotional Offer'),
+        ('OTP', 'Verification / Reset OTP'),
+        ('TEST', 'SMTP Test Email'),
+    ]
+    STATUS_CHOICES = [
+        ('SENT', 'Sent via SMTP'),
+        ('SIMULATED', 'Logged (SMTP Not Configured)'),
+        ('FAILED', 'Delivery Failed'),
+    ]
+
+    recipient_email = models.EmailField()
+    recipient_name = models.CharField(max_length=120, blank=True)
+    email_type = models.CharField(max_length=20, choices=EMAIL_TYPE_CHOICES, default='OFFER')
+    subject = models.CharField(max_length=255)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='SIMULATED')
+    error_message = models.CharField(max_length=500, blank=True)
+    related_order_id = models.CharField(max_length=50, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"[{self.status}] {self.email_type} -> {self.recipient_email}"
+
+
+class EmailOTP(models.Model):
+    """Stores timed 6-digit OTPs for Password Reset and Email OTP Sign-In."""
+    PURPOSE_CHOICES = [
+        ('PASSWORD_RESET', 'Password Reset'),
+        ('EMAIL_LOGIN', 'Email OTP Sign-In'),
+    ]
+
+    email = models.EmailField()
+    otp_code = models.CharField(max_length=6)
+    purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='PASSWORD_RESET')
+    attempts = models.PositiveIntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.purpose} OTP for {self.email}"
+
+
+

@@ -1,98 +1,98 @@
 {% extends 'base.html' %}
-
-{% block title %}Visit Our Showroom | Sadguru Krupa Everything For Mens Ahilyanagar{% endblock %}
+{% block title %}Visit Our Showroom | Sadguru Krupa Menswear Ahilyanagar{% endblock %}
 
 {% block content %}
-<div class="bg-gradient-to-br from-brand-dark via-slate-900 to-slate-950 text-white py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Flagship Menswear Showroom</span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-2">Visit Sadguru Krupa in Ahilyanagar</h1>
-        <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
-            Experience premium menswear in person. Try the latest shirts, jeans, blazers, and festive wear with personalized assistance.
+<!-- CLEAN WHITE HERO -->
+<div class="bg-white border-b border-gray-200 py-10 sm:py-14 text-center">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700 block mb-1">Ahilyanagar Flagship Outlet</span>
+        <h1 class="font-display font-bold text-neutral-900 text-2xl sm:text-4xl">Visit Sadguru Krupa Menswear</h1>
+        <p class="text-xs sm:text-sm text-neutral-500 mt-2 max-w-xl mx-auto leading-relaxed">
+            Experience premium cotton fabrics, try sizes in person, and receive personalized styling advice from our showroom team at Delhi Gate, Sarjepura.
         </p>
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        <!-- Showroom Information Card (LEFT) -->
+        <!-- Showroom Information Card (LEFT - 5 cols) -->
         <div class="lg:col-span-5 space-y-6">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
+            <div class="clean-card p-6 sm:p-8 bg-white shadow-sm space-y-6">
                 
-                <div class="border-b border-slate-100 pb-5">
-                    <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest block mb-1">Store Address</span>
-                    <h2 class="text-xl font-black text-slate-900 leading-tight">Sadguru Krupa (Everything For Mens)</h2>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed flex items-start gap-2">
+                <div class="border-b border-gray-100 pb-5">
+                    <span class="text-[10px] font-bold text-amber-700 uppercase tracking-widest block mb-1">Showroom Location</span>
+                    <h2 class="text-lg font-bold text-neutral-900 leading-tight">Sadguru Krupa (Everything For Mens)</h2>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed flex items-start gap-2.5">
                         <i class="fa-solid fa-location-dot text-amber-600 mt-0.5 text-sm shrink-0"></i>
-                        <span>Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura city, Ahilyanagar (Ahmednagar), Maharashtra 414001</span>
+                        <span>Shop No 01, Delhi Gate, Balikashram Rd, Sarjepura, Ahilyanagar (Ahmednagar), Maharashtra 414001</span>
                     </p>
                 </div>
 
                 <div class="space-y-4 text-xs">
-                    <div class="flex items-center gap-3 text-slate-700">
-                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-                            <i class="fa-regular fa-clock text-base"></i>
+                    <div class="flex items-center gap-3 text-neutral-700">
+                        <div class="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-700 flex items-center justify-center shrink-0">
+                            <i class="fa-regular fa-clock text-sm"></i>
                         </div>
                         <div>
-                            <strong class="block text-slate-900 font-bold">Store Working Hours:</strong>
-                            <span>Open Daily: 10:00 AM – 10:00 PM</span>
+                            <strong class="block text-neutral-900 font-bold">Showroom Timings:</strong>
+                            <span class="text-neutral-500">Open Daily: 10:00 AM – 10:00 PM (All 7 Days)</span>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3 text-slate-700">
-                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-phone text-base"></i>
+                    <div class="flex items-center gap-3 text-neutral-700">
+                        <div class="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-phone text-sm"></i>
                         </div>
                         <div>
-                            <strong class="block text-slate-900 font-bold">Contact Number:</strong>
-                            <a href="tel:{{ store_settings.PHONE }}" class="text-blue-600 font-bold hover:underline">{{ store_settings.PHONE }}</a>
+                            <strong class="block text-neutral-900 font-bold">Store Desk Phone:</strong>
+                            <a href="tel:{{ store_settings.PHONE }}" class="text-neutral-900 font-bold hover:text-amber-700 transition-colors">{{ store_settings.PHONE }}</a>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3 text-slate-700">
-                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-headset text-base"></i>
+                    <div class="flex items-center gap-3 text-neutral-700">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
                         </div>
                         <div>
-                            <strong class="block text-slate-900 font-bold">Store Desk Phone:</strong>
-                            <a href="tel:{{ store_settings.PHONE }}" class="text-amber-700 font-bold hover:underline">Direct Store Assistance</a>
+                            <strong class="block text-neutral-900 font-bold">WhatsApp Direct:</strong>
+                            <a href="https://wa.me/{{ store_settings.WHATSAPP_NUMBER }}" target="_blank" class="text-emerald-700 font-bold hover:underline">Chat with Store Manager</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- CTA Buttons -->
-                <div class="pt-4 border-t border-slate-100 space-y-3">
+                <!-- Action Buttons -->
+                <div class="pt-4 border-t border-gray-100 space-y-2.5">
                     <a href="https://maps.google.com/?q=Delhi+Gate+Balikashram+Rd+Sarjepura+Ahmednagar" target="_blank"
-                       class="w-full bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                       class="btn-dark w-full py-3 rounded-lg text-xs font-semibold shadow-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-diamond-turn-right text-amber-400"></i>
                         <span>Get Directions on Google Maps</span>
                     </a>
 
                     <a href="tel:{{ store_settings.PHONE }}"
-                       class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-phone text-base"></i>
-                        <span>Call Store Desk (+91 {{ store_settings.PHONE }})</span>
+                       class="btn-outline w-full py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone text-xs"></i>
+                        <span>Call Store Now ({{ store_settings.PHONE }})</span>
                     </a>
                 </div>
 
             </div>
 
             <!-- In-Store Services Card -->
-            <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 text-xs space-y-3">
-                <h3 class="font-bold text-slate-900 text-sm">Services Available In-Store:</h3>
-                <ul class="space-y-2 text-slate-600">
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Trial Rooms for comfortable sizing</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Custom trouser length alteration support</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Wedding &amp; Festive bulk shopping discounts</li>
-                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Instant UPI, Credit/Debit Cards &amp; NetBanking</li>
+            <div class="clean-card p-6 bg-neutral-50 border border-gray-200 text-xs space-y-3">
+                <h3 class="font-bold text-neutral-900 text-xs uppercase tracking-wider">In-Store Amenities &amp; Services:</h3>
+                <ul class="space-y-2 text-neutral-600">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Spacious trial rooms with 360° mirrors</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Trouser length &amp; sleeve fitting adjustments</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Wedding &amp; festive bulk order discounts</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i> Instant POS Billing: UPI QR, Cards &amp; Cash</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Google Map Interactive Embed (RIGHT) -->
+        <!-- Google Map Interactive Embed (RIGHT - 7 cols) -->
         <div class="lg:col-span-7">
-            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xl h-96 lg:h-full min-h-[480px]">
+            <div class="clean-card overflow-hidden shadow-sm h-96 lg:h-full min-h-[460px] border border-gray-200">
                 <iframe 
                     src="{{ store_settings.MAP_EMBED_URL }}" 
                     width="100%" 

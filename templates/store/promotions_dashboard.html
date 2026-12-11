@@ -1,0 +1,839 @@
+{% extends 'base.html' %}
+{% block title %}Promotional Mails & Offer Campaigns | Sadguru Krupa Ahilyanagar{% endblock %}
+
+{% block content %}
+<div class="bg-brand-surface min-h-screen py-8 border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+        <!-- TOP BAR -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-brand-border shadow-sm">
+            <div class="flex items-start sm:items-center gap-4">
+                <a href="{% url 'store_manager' %}" class="w-10 h-10 rounded-2xl bg-brand-surface hover:bg-gray-200 border border-brand-border flex items-center justify-center text-brand-dark transition-colors shrink-0" title="Back to Store Manager">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </a>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full {% if is_smtp_ready %}bg-emerald-500 animate-pulse{% else %}bg-amber-500{% endif %}"></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-gold">
+                            {% if is_smtp_ready %}Live SMTP Connected ({{ smtp_cfg.user }}){% else %}Preview Log Mode (Configure Gmail to Send Live){% endif %}
+                        </span>
+                    </div>
+                    <h1 class="font-display font-bold text-brand-dark text-2xl sm:text-3xl">
+                        Promotional Mails &amp; Offer Studio
+                    </h1>
+                    <p class="text-xs text-gray-500 mt-0.5">
+                        Send festive sales, coupon blasts, and new-arrival alerts to your customers' email IDs anytime.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openSmtpModal()" class="btn-dark px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-gear text-amber-400"></i>
+                    <span>Gmail / SMTP Setup</span>
+                </button>
+                <a href="{% url 'pos_terminal' %}" class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-1.5">
+                    <i class="fa-solid fa-cash-register text-brand-gold"></i>
+                    <span>Showroom POS</span>
+                </a>
+                <a href="{% url 'store_manager' %}" class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-1.5">
+                    <i class="fa-solid fa-gauge-high text-brand-gold"></i>
+                    <span>Store Manager</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ALERT TOAST -->
+        <div id="promoToast" class="hidden p-4 rounded-2xl text-xs font-semibold flex items-center justify-between border shadow-sm">
+            <div class="flex items-center gap-2" id="promoToastMsg"></div>
+            <button type="button" onclick="document.getElementById('promoToast').classList.add('hidden')" class="text-gray-400 hover:text-gray-700">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- KPI STRIP -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-brand-border shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Reachable Emails</span>
+                <div class="font-display font-black text-2xl text-brand-dark mt-1" id="kpiAllCount">{{ all_count }}</div>
+                <span class="text-[11px] text-gray-500">{{ buyers_count }} buyers &bull; {{ subs_count }} subscribers</span>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-brand-border shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Emails Sent (Live SMTP)</span>
+                <div class="font-display font-black text-2xl text-emerald-800 mt-1">{{ total_sent_smtp }}</div>
+                <span class="text-[11px] text-gray-500">{{ total_logged }} preview-logged &bull; {{ total_failed }} failed</span>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-brand-border shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">Offer Campaigns</span>
+                <div class="font-display font-black text-2xl text-brand-dark mt-1">{{ campaigns_count }}</div>
+                <span class="text-[11px] text-gray-500">Order, welcome &amp; offer blasts</span>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-brand-border shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 block">Active Coupons</span>
+                <div class="font-display font-black text-2xl text-brand-dark mt-1">{{ active_coupons_count }}</div>
+                <span class="text-[11px] text-gray-500">Ready to attach to emails</span>
+            </div>
+        </div>
+
+        <!-- MAIN WORKSPACE: LEFT COMPOSER (7 cols) + RIGHT CONFIG/LISTS (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT: OFFER CAMPAIGN COMPOSER & LIVE PREVIEW (Col 7) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border shadow-sm p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold block">Campaign Studio</span>
+                        <h2 class="font-display font-bold text-brand-dark text-xl">Compose &amp; Send Offer Email</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="applyPreset('festive')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-900">Festive Sale</button>
+                        <button type="button" onclick="applyPreset('arrivals')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[10px] font-bold text-blue-900">New Arrivals</button>
+                        <button type="button" onclick="applyPreset('weekend')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-emerald-900">Weekend Drop</button>
+                    </div>
+                </div>
+
+                <form id="offerCampaignForm" onsubmit="sendOfferCampaign(event)" class="space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold text-gray-700 mb-1">Email Subject Line *</label>
+                            <input type="text" id="campTitle" required placeholder="e.g. Flat 15% OFF Festive Menswear Collection | Sadguru Krupa"
+                                   oninput="updateEmailPreview()"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-medium">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Offer Badge</label>
+                            <input type="text" id="campBadge" value="EXCLUSIVE OFFER" oninput="updateEmailPreview()"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none uppercase font-bold">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Attach Coupon Code (Optional)</label>
+                            <input type="text" id="campCoupon" placeholder="e.g. SKF10" oninput="updateEmailPreview()"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-mono uppercase font-bold">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold text-gray-700 mb-1">Email Headline *</label>
+                            <input type="text" id="campHeadline" required placeholder="e.g. Refresh Your Wardrobe With 15% OFF!"
+                                   oninput="updateEmailPreview()"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-bold">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold text-gray-700 mb-1">Offer Details / Message *</label>
+                            <textarea id="campMessage" rows="4" required oninput="updateEmailPreview()"
+                                      placeholder="Share details about new shirts, jeans, kurtas, validity dates, or Delhi Gate showroom specials..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Button Text</label>
+                            <input type="text" id="campCtaText" value="Shop Offer Collection" oninput="updateEmailPreview()"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Target Page Link</label>
+                            <select id="campCtaUrl" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-semibold">
+                                <option value="/products/">All Menswear (/products/)</option>
+                                <option value="/products/?category=formal-shirts">Formal Shirts</option>
+                                <option value="/products/?category=casual-shirts">Casual Shirts</option>
+                                <option value="/products/?category=denim-jeans">Denim &amp; Jeans</option>
+                                <option value="/products/?category=polo-t-shirts">Polo &amp; T-Shirts</option>
+                                <option value="/products/?category=trousers-chinos">Trousers &amp; Chinos</option>
+                                <option value="/products/?category=kurta-festive-wear">Kurta &amp; Festive Wear</option>
+                                <option value="/store-locator/">Showroom Locator</option>
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold text-gray-700 mb-1">Send To Audience</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="campAudience" value="ALL" checked onchange="onAudienceChange()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-amber-50 text-center">
+                                        <div class="font-bold text-brand-dark">All ({{ all_count }})</div>
+                                        <div class="text-[10px] text-gray-500">Buyers + Subs</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="campAudience" value="BUYERS" onchange="onAudienceChange()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-amber-50 text-center">
+                                        <div class="font-bold text-brand-dark">Buyers ({{ buyers_count }})</div>
+                                        <div class="text-[10px] text-gray-500">Order Emails</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="campAudience" value="SUBSCRIBERS" onchange="onAudienceChange()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-amber-50 text-center">
+                                        <div class="font-bold text-brand-dark">Subs ({{ subs_count }})</div>
+                                        <div class="text-[10px] text-gray-500">Footer Signups</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="campAudience" value="SELECTED" onchange="onAudienceChange()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-amber-50 text-center">
+                                        <div class="font-bold text-brand-dark">Select (<span id="selectedAudienceCount">0</span>)</div>
+                                        <div class="text-[10px] text-gray-500">Pick Emails</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="campAudience" value="TEST" onchange="onAudienceChange()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-amber-50 text-center">
+                                        <div class="font-bold text-brand-dark">Test 1 Email</div>
+                                        <div class="text-[10px] text-gray-500">Preview First</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Inline Mail Selection Box (Shown when Pick Emails is active) -->
+                        <div id="selectedEmailsWrap" class="sm:col-span-2 hidden p-3.5 rounded-2xl bg-brand-surface border border-brand-border space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold text-brand-dark">
+                                    <i class="fa-solid fa-check-double text-brand-gold mr-1"></i>
+                                    Pick Customer Emails (<span id="composerSelectedCount">0</span> selected)
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="selectAllEmails(true)" class="px-2.5 py-1 rounded-lg bg-brand-dark text-white text-[10px] font-bold">Select All Visible</button>
+                                    <button type="button" onclick="selectAllEmails(false)" class="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-600 text-[10px] font-bold hover:border-red-300 hover:text-red-600">Clear All</button>
+                                </div>
+                            </div>
+                            <input type="text" id="composerEmailSearch" oninput="filterDirectoryEmails(this.value, 'composer')" placeholder="Search email or customer name..."
+                                   class="w-full px-3 py-2 rounded-xl border border-brand-border bg-white text-xs outline-none focus:border-brand-gold">
+                            <div id="composerEmailChecklist" class="divide-y divide-brand-border max-h-44 overflow-y-auto bg-white rounded-xl border border-brand-border px-3">
+                                {% for person in audience_all %}
+                                <label class="composer-email-row py-2 flex items-center justify-between gap-2 cursor-pointer" data-search="{{ person.email|lower }} {{ person.name|lower }} {{ person.source|lower }}">
+                                    <span class="flex items-center gap-2 min-w-0">
+                                        <input type="checkbox" class="email-select-chk rounded" value="{{ person.email }}" onchange="syncSelectedEmails(this.value, this.checked)">
+                                        <span class="min-w-0">
+                                            <span class="font-semibold text-brand-dark block truncate">{{ person.email }}</span>
+                                            <span class="text-[10px] text-gray-400">{{ person.name }}</span>
+                                        </span>
+                                    </span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 shrink-0">{{ person.source }}</span>
+                                </label>
+                                {% empty %}
+                                <div class="py-4 text-center text-gray-400 text-[11px]">No customer emails available yet. Add one in the directory on the right.</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div id="testEmailWrap" class="sm:col-span-2 hidden">
+                            <label class="block font-bold text-gray-700 mb-1">Test Recipient Email *</label>
+                            <input type="email" id="campTestEmail" placeholder="yourname@gmail.com"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Live Email Card Preview -->
+                    <div class="border border-brand-border rounded-2xl overflow-hidden bg-neutral-100">
+                        <div class="px-4 py-2 bg-neutral-200/70 text-[10px] font-bold uppercase tracking-wider text-neutral-600 flex items-center justify-between">
+                            <span><i class="fa-regular fa-eye mr-1"></i> Live Customer Inbox Preview</span>
+                            <span>Sadguru Krupa Menswear</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden max-w-md mx-auto shadow-sm">
+                                <div class="bg-neutral-950 text-center py-4 px-4">
+                                    <div class="font-display font-bold text-amber-300 tracking-widest text-sm">SADGURU KRUPA</div>
+                                    <div class="text-[9px] text-neutral-400 uppercase tracking-widest mt-0.5">Everything For Mens &bull; Ahilyanagar</div>
+                                </div>
+                                <div class="p-5 space-y-3 text-xs">
+                                    <span id="prevBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px] uppercase">EXCLUSIVE OFFER</span>
+                                    <h3 id="prevHeadline" class="font-display font-bold text-base text-neutral-900">Your Offer Headline Appears Here</h3>
+                                    <p id="prevMessage" class="text-neutral-600 leading-relaxed whitespace-pre-line">Write your offer message above to preview how customers will read it in Gmail.</p>
+                                    <div id="prevCouponBox" class="hidden border-2 border-dashed border-amber-500 bg-amber-50/70 rounded-xl p-3 text-center">
+                                        <span class="text-[9px] uppercase font-bold text-amber-800 block">Use Coupon Code</span>
+                                        <span id="prevCouponCode" class="font-mono font-black text-lg tracking-widest text-neutral-900">SKF10</span>
+                                    </div>
+                                    <div class="pt-1 text-center">
+                                        <span id="prevCtaText" class="inline-block bg-neutral-950 text-amber-300 font-bold px-5 py-2 rounded-lg text-[11px]">Shop Offer Collection &rarr;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnSendOffer" class="btn-gold w-full py-3.5 rounded-xl text-sm font-bold shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send Offer Campaign Now</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- RIGHT: SMTP STATUS, COUPONS & SUBSCRIBERS (Col 5) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- 1. Store Email / SMTP Quick Card -->
+                <div class="bg-white rounded-3xl border border-brand-border shadow-sm p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold block">Delivery Engine</span>
+                            <h3 class="font-display font-bold text-brand-dark text-lg">Store Email Status</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {% if is_smtp_ready %}bg-emerald-50 text-emerald-700 border border-emerald-200{% else %}bg-amber-50 text-amber-800 border border-amber-200{% endif %}">
+                            {% if is_smtp_ready %}Live SMTP Active{% else %}Preview Mode{% endif %}
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-brand-surface border border-brand-border text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-gray-500">Sender Name:</span><strong class="text-brand-dark">{{ smtp_cfg.sender_name }}</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Sender Email:</span><strong class="font-mono text-brand-dark">{{ smtp_cfg.user|default:"Not set yet" }}</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">SMTP Server:</span><span class="font-mono text-gray-700">{{ smtp_cfg.host }}:{{ smtp_cfg.port }}</span></div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="button" onclick="openSmtpModal()" class="btn-dark flex-1 py-2.5 rounded-xl text-xs font-bold">
+                            <i class="fa-solid fa-sliders"></i> Configure Gmail
+                        </button>
+                        <button type="button" onclick="quickSendTestEmail()" class="btn-outline flex-1 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold">
+                            <i class="fa-solid fa-vial text-brand-gold"></i> Send Test Mail
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Coupons Manager -->
+                <div class="bg-white rounded-3xl border border-brand-border shadow-sm p-6 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-brand-border">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold block">Discount Codes</span>
+                            <h3 class="font-display font-bold text-brand-dark text-lg">Offer Coupons</h3>
+                        </div>
+                    </div>
+
+                    <!-- Quick Create Coupon -->
+                    <form onsubmit="createCouponInline(event)" class="grid grid-cols-12 gap-2 text-xs">
+                        <input type="text" id="newCpnCode" required placeholder="CODE (e.g. FESTIVE20)" class="col-span-5 px-2.5 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white outline-none font-mono uppercase font-bold">
+                        <input type="number" id="newCpnPct" required min="1" max="90" value="15" title="Discount %" class="col-span-2 px-2 py-2 rounded-xl border border-brand-border bg-brand-surface text-center font-bold">
+                        <input type="number" id="newCpnMin" required min="0" value="999" title="Min Order ₹" class="col-span-3 px-2 py-2 rounded-xl border border-brand-border bg-brand-surface text-center font-bold">
+                        <button type="submit" class="col-span-2 btn-gold rounded-xl font-bold text-[11px]" title="Create Coupon">+ Add</button>
+                    </form>
+
+                    <div class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs" id="couponsList">
+                        {% for c in coupons %}
+                        <div class="p-3 rounded-xl border border-brand-border bg-brand-surface/50 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-black text-brand-dark">{{ c.code }}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">{{ c.discount_percentage }}% OFF</span>
+                                </div>
+                                <div class="text-[10px] text-gray-500 truncate">Min order ₹{{ c.min_order_amount|floatformat:0 }} &bull; {{ c.description }}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="useCouponInEmail('{{ c.code }}', {{ c.discount_percentage }}, '{{ c.min_order_amount|floatformat:0 }}')" class="btn-dark px-2.5 py-1 rounded-lg text-[10px] font-bold">Use</button>
+                                <button type="button" onclick="toggleCouponStatus({{ c.id }})" class="px-2 py-1 rounded-lg text-[10px] font-bold border {% if c.is_active %}bg-emerald-50 text-emerald-700 border-emerald-200{% else %}bg-gray-100 text-gray-500 border-gray-200{% endif %}">
+                                    {% if c.is_active %}Active{% else %}Paused{% endif %}
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 3. Customer Email Directory -->
+                <div class="bg-white rounded-3xl border border-brand-border shadow-sm p-6 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-brand-border gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold block">Audience Directory</span>
+                            <h3 class="font-display font-bold text-brand-dark text-lg">Customer Email List ({{ all_count }})</h3>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="selectAllEmails(true); switchToSelectedAudience();" class="px-2.5 py-1 rounded-lg bg-brand-dark text-white text-[10px] font-bold">Select All</button>
+                            <button type="button" onclick="selectAllEmails(false)" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-600 text-[10px] font-bold hover:text-red-600">Clear</button>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addSubscriberInline(event)" class="flex gap-2 text-xs">
+                        <input type="email" id="addSubEmail" required placeholder="Add customer email ID..." class="flex-1 px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white outline-none">
+                        <input type="text" id="addSubName" placeholder="Name" class="w-28 px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white outline-none">
+                        <button type="submit" class="btn-dark px-3.5 py-2 rounded-xl font-bold">Add</button>
+                    </form>
+
+                    <input type="text" id="dirEmailSearch" oninput="filterDirectoryEmails(this.value, 'dir')" placeholder="Filter email list by name, email, or source..."
+                           class="w-full px-3 py-1.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white text-xs outline-none">
+
+                    <div class="divide-y divide-brand-border max-h-52 overflow-y-auto text-xs" id="dirEmailChecklist">
+                        {% for person in audience_all %}
+                        <label class="dir-email-row py-2 flex items-center justify-between gap-2 cursor-pointer" data-search="{{ person.email|lower }} {{ person.name|lower }} {{ person.source|lower }}">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <input type="checkbox" class="dir-select-chk rounded" value="{{ person.email }}" onchange="syncSelectedEmails(this.value, this.checked, true)">
+                                <span class="min-w-0">
+                                    <span class="font-semibold text-brand-dark block truncate">{{ person.email }}</span>
+                                    <span class="text-[10px] text-gray-400">{{ person.name }}</span>
+                                </span>
+                            </span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 shrink-0">{{ person.source }}</span>
+                        </label>
+                        {% empty %}
+                        <div class="py-6 text-center text-gray-400">
+                            No customer emails collected yet. Emails entered at registration, checkout, POS, or the footer signup appear here automatically.
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOTTOM HISTORY: PAST CAMPAIGNS & RECENT EMAIL LOGS -->
+        <div class="bg-white rounded-3xl border border-brand-border shadow-sm overflow-hidden">
+            <div class="px-6 pt-5 pb-3 border-b border-brand-border flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="tabBtnCampaigns" onclick="switchHistoryTab('campaigns')" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-dark text-white">
+                        Offer Campaign History ({{ campaigns_count }})
+                    </button>
+                    <button type="button" id="tabBtnLogs" onclick="switchHistoryTab('logs')" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-surface text-gray-600 hover:bg-gray-200">
+                        All Email Delivery Logs
+                    </button>
+                </div>
+                <span class="text-xs text-gray-400">Includes automatic order receipts, status updates &amp; promo blasts</span>
+            </div>
+
+            <!-- Tab 1: Campaigns -->
+            <div id="tabPanelCampaigns" class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-brand-surface text-gray-500 font-bold uppercase tracking-wider text-[10px] border-b border-brand-border">
+                        <tr>
+                            <th class="py-3 px-5">Date</th>
+                            <th class="py-3 px-5">Subject &amp; Headline</th>
+                            <th class="py-3 px-5">Coupon</th>
+                            <th class="py-3 px-5">Audience</th>
+                            <th class="py-3 px-5">Delivered</th>
+                            <th class="py-3 px-5 text-right">Reuse</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-brand-border">
+                        {% for camp in campaigns %}
+                        <tr class="hover:bg-amber-50/20">
+                            <td class="py-3.5 px-5 text-gray-500 whitespace-nowrap">{{ camp.created_at|date:"d M Y, h:i A" }}</td>
+                            <td class="py-3.5 px-5">
+                                <div class="font-bold text-brand-dark">{{ camp.title }}</div>
+                                <div class="text-[11px] text-gray-500 truncate max-w-md">{{ camp.headline }}</div>
+                            </td>
+                            <td class="py-3.5 px-5 font-mono font-bold text-amber-800">{{ camp.coupon_code|default:"--" }}</td>
+                            <td class="py-3.5 px-5">{{ camp.get_audience_display }}</td>
+                            <td class="py-3.5 px-5">
+                                <span class="font-bold text-emerald-700">{{ camp.sent_count }}/{{ camp.recipient_count }}</span>
+                                <span class="text-[10px] text-gray-400 ml-1">({{ camp.delivery_mode }})</span>
+                            </td>
+                            <td class="py-3.5 px-5 text-right">
+                                <button type="button"
+                                        onclick="loadCampaignIntoComposer('{{ camp.title|escapejs }}', '{{ camp.badge|escapejs }}', '{{ camp.headline|escapejs }}', '{{ camp.message|escapejs }}', '{{ camp.coupon_code|escapejs }}', '{{ camp.cta_text|escapejs }}')"
+                                        class="btn-outline px-3 py-1 rounded-lg text-[10px] font-bold hover:border-brand-gold">
+                                    Load &amp; Resend
+                                </button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="py-8 text-center text-gray-400">No promotional offer campaigns sent yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tab 2: Email Logs -->
+            <div id="tabPanelLogs" class="hidden overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-brand-surface text-gray-500 font-bold uppercase tracking-wider text-[10px] border-b border-brand-border">
+                        <tr>
+                            <th class="py-3 px-5">Time</th>
+                            <th class="py-3 px-5">Recipient</th>
+                            <th class="py-3 px-5">Type</th>
+                            <th class="py-3 px-5">Subject</th>
+                            <th class="py-3 px-5">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-brand-border">
+                        {% for log in recent_logs %}
+                        <tr class="hover:bg-brand-surface/40">
+                            <td class="py-3 px-5 text-gray-500 whitespace-nowrap">{{ log.created_at|date:"d M, h:i A" }}</td>
+                            <td class="py-3 px-5 font-semibold text-brand-dark">{{ log.recipient_email }}</td>
+                            <td class="py-3 px-5"><span class="px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 text-[10px] font-bold">{{ log.get_email_type_display }}</span></td>
+                            <td class="py-3 px-5 truncate max-w-xs">{{ log.subject }}</td>
+                            <td class="py-3 px-5">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold
+                                    {% if log.status == 'SENT' %}bg-emerald-50 text-emerald-700
+                                    {% elif log.status == 'FAILED' %}bg-red-50 text-red-700
+                                    {% else %}bg-amber-50 text-amber-800{% endif %}" title="{{ log.error_message }}">
+                                    {{ log.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="py-8 text-center text-gray-400">No emails triggered yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- GMAIL / SMTP SETUP MODAL -->
+<div id="smtpSetupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-brand-border space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <h3 class="font-display font-bold text-brand-dark text-lg">Store Gmail / SMTP Setup</h3>
+            <button type="button" onclick="document.getElementById('smtpSetupModal').classList.add('hidden')" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 space-y-1">
+            <strong>Quick Gmail Setup:</strong>
+            <p>Use your store Gmail address and a 16-digit <strong>Google App Password</strong> (Google Account &rarr; Security &rarr; 2-Step Verification &rarr; App Passwords). Do not use your normal Gmail login password.</p>
+        </div>
+
+        <form onsubmit="saveSmtpConfig(event)" class="space-y-3 text-xs">
+            <div>
+                <label class="block font-bold text-gray-700 mb-1">Sender Display Name</label>
+                <input type="text" id="smtpSenderName" value="{{ smtp_cfg.sender_name }}" required class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface outline-none">
+            </div>
+            <div>
+                <label class="block font-bold text-gray-700 mb-1">Store Gmail / Email Address *</label>
+                <input type="email" id="smtpUser" value="{{ smtp_cfg.user }}" required placeholder="sadgurukrupamens@gmail.com" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface outline-none">
+            </div>
+            <div>
+                <label class="block font-bold text-gray-700 mb-1">App Password *</label>
+                <input type="password" id="smtpPassword" placeholder="{% if is_smtp_ready %}Saved (leave blank to keep existing){% else %}16-character App Password{% endif %}" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface outline-none font-mono">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">SMTP Host</label>
+                    <input type="text" id="smtpHost" value="{{ smtp_cfg.host }}" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface outline-none font-mono">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">SMTP Port</label>
+                    <input type="number" id="smtpPort" value="{{ smtp_cfg.port }}" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface outline-none font-mono">
+                </div>
+            </div>
+            <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                <input type="checkbox" id="smtpIsActive" {% if is_smtp_ready %}checked{% endif %} class="rounded">
+                <span class="font-bold text-brand-dark">Enable Live Email Delivery</span>
+            </label>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="document.getElementById('smtpSetupModal').classList.add('hidden')" class="btn-outline px-4 py-2 rounded-xl font-bold">Cancel</button>
+                <button type="submit" class="btn-gold px-5 py-2 rounded-xl font-bold shadow">Save Settings</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function showPromoToast(msg, ok = true) {
+    const t = document.getElementById('promoToast');
+    const m = document.getElementById('promoToastMsg');
+    t.className = ok
+        ? 'p-4 rounded-2xl text-xs font-semibold flex items-center justify-between border bg-emerald-50 text-emerald-900 border-emerald-200 shadow-sm'
+        : 'p-4 rounded-2xl text-xs font-semibold flex items-center justify-between border bg-red-50 text-red-800 border-red-200 shadow-sm';
+    m.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check text-emerald-600' : 'fa-circle-exclamation text-red-600'} text-sm"></i> <span>${msg}</span>`;
+    t.classList.remove('hidden');
+    t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function updateEmailPreview() {
+    document.getElementById('prevBadge').innerText = (document.getElementById('campBadge').value || 'EXCLUSIVE OFFER').toUpperCase();
+    document.getElementById('prevHeadline').innerText = document.getElementById('campHeadline').value || 'Your Offer Headline Appears Here';
+    document.getElementById('prevMessage').innerText = document.getElementById('campMessage').value || 'Write your offer message above to preview how customers will read it in Gmail.';
+    document.getElementById('prevCtaText').innerText = (document.getElementById('campCtaText').value || 'Shop Offer Collection') + ' →';
+    const cpn = (document.getElementById('campCoupon').value || '').trim().toUpperCase();
+    const box = document.getElementById('prevCouponBox');
+    if (cpn) {
+        box.classList.remove('hidden');
+        document.getElementById('prevCouponCode').innerText = cpn;
+    } else {
+        box.classList.add('hidden');
+    }
+}
+
+const selectedEmailSet = new Set();
+
+function syncSelectedEmails(email, isChecked, autoSwitch = false) {
+    const clean = (email || '').trim().toLowerCase();
+    if (!clean) return;
+    if (isChecked) selectedEmailSet.add(clean);
+    else selectedEmailSet.delete(clean);
+
+    document.querySelectorAll('.email-select-chk, .dir-select-chk').forEach(cb => {
+        if (cb.value.trim().toLowerCase() === clean) {
+            cb.checked = isChecked;
+        }
+    });
+
+    const cnt = selectedEmailSet.size;
+    const c1 = document.getElementById('selectedAudienceCount');
+    const c2 = document.getElementById('composerSelectedCount');
+    if (c1) c1.innerText = cnt;
+    if (c2) c2.innerText = cnt;
+
+    if (autoSwitch && isChecked) {
+        switchToSelectedAudience();
+    }
+}
+
+function switchToSelectedAudience() {
+    const radio = document.querySelector('input[name="campAudience"][value="SELECTED"]');
+    if (radio) {
+        radio.checked = true;
+        onAudienceChange();
+    }
+}
+
+function selectAllEmails(selectAll) {
+    const rows = document.querySelectorAll('.composer-email-row');
+    rows.forEach(row => {
+        const isVisible = !row.classList.contains('hidden');
+        const cb = row.querySelector('input[type="checkbox"]');
+        if (!cb) return;
+        if (!selectAll || isVisible) {
+            syncSelectedEmails(cb.value, selectAll);
+        }
+    });
+}
+
+function filterDirectoryEmails(query, scope) {
+    const q = (query || '').trim().toLowerCase();
+    const cls = scope === 'composer' ? '.composer-email-row' : '.dir-email-row';
+    document.querySelectorAll(cls).forEach(row => {
+        const hay = row.getAttribute('data-search') || '';
+        if (!q || hay.includes(q)) row.classList.remove('hidden');
+        else row.classList.add('hidden');
+    });
+}
+
+function onAudienceChange() {
+    const sel = document.querySelector('input[name="campAudience"]:checked')?.value;
+    const testWrap = document.getElementById('testEmailWrap');
+    const selWrap = document.getElementById('selectedEmailsWrap');
+    if (testWrap) {
+        if (sel === 'TEST') testWrap.classList.remove('hidden');
+        else testWrap.classList.add('hidden');
+    }
+    if (selWrap) {
+        if (sel === 'SELECTED') selWrap.classList.remove('hidden');
+        else selWrap.classList.add('hidden');
+    }
+}
+
+function applyPreset(type) {
+    if (type === 'festive') {
+        document.getElementById('campTitle').value = 'Festive Menswear Celebration — Flat 15% OFF at Sadguru Krupa!';
+        document.getElementById('campBadge').value = 'FESTIVE SPECIAL';
+        document.getElementById('campHeadline').value = 'Celebrate In Style With Royal Kurtas & Crisp Formals';
+        document.getElementById('campMessage').value = 'New festive arrivals are now live both online and at our Delhi Gate, Sarjepura showroom! Enjoy 15% OFF on kurtas, Nehru jackets, Giza cotton shirts, and stretch chinos.';
+        document.getElementById('campCoupon').value = 'WELCOME15';
+    } else if (type === 'arrivals') {
+        document.getElementById('campTitle').value = 'Just Landed: Fresh Cotton Shirts & Stretch Denim | Sadguru Krupa';
+        document.getElementById('campBadge').value = 'NEW ARRIVALS';
+        document.getElementById('campHeadline').value = 'Fresh Styles Just Hit Our Ahilyanagar Showroom';
+        document.getElementById('campMessage').value = 'Upgrade your wardrobe with breathable European linen shirts, power-stretch indigo jeans, and 240 GSM pique polos. Order online for same-day Ahilyanagar dispatch!';
+        document.getElementById('campCoupon').value = 'SKF10';
+    } else if (type === 'weekend') {
+        document.getElementById('campTitle').value = 'Weekend Special: Extra 10% OFF Everything For Mens!';
+        document.getElementById('campBadge').value = 'WEEKEND DEAL';
+        document.getElementById('campHeadline').value = 'Flat 10% OFF Storewide This Weekend Only';
+        document.getElementById('campMessage').value = 'Visit us at Shop No 01, Delhi Gate, Ahilyanagar or order online before Sunday 10 PM to unlock instant savings on your entire bag.';
+        document.getElementById('campCoupon').value = 'SKF10';
+    }
+    updateEmailPreview();
+}
+
+function useCouponInEmail(code, pct, minOrder) {
+    document.getElementById('campCoupon').value = code;
+    if (!document.getElementById('campHeadline').value) {
+        document.getElementById('campHeadline').value = `Unlock ${pct}% OFF With Code ${code}!`;
+    }
+    if (!document.getElementById('campMessage').value) {
+        document.getElementById('campMessage').value = `Use coupon code ${code} at checkout to enjoy ${pct}% OFF on orders above ₹${minOrder}. Valid online & at our Delhi Gate showroom.`;
+    }
+    if (!document.getElementById('campTitle').value) {
+        document.getElementById('campTitle').value = `Special Offer: ${pct}% OFF with Code ${code} | Sadguru Krupa`;
+    }
+    updateEmailPreview();
+    showPromoToast(`Coupon ${code} loaded into the Offer Composer.`);
+}
+
+function loadCampaignIntoComposer(title, badge, headline, message, coupon, ctaText) {
+    document.getElementById('campTitle').value = title;
+    document.getElementById('campBadge').value = badge;
+    document.getElementById('campHeadline').value = headline;
+    document.getElementById('campMessage').value = message;
+    document.getElementById('campCoupon').value = coupon;
+    document.getElementById('campCtaText').value = ctaText || 'Shop Offer Collection';
+    updateEmailPreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showPromoToast('Campaign loaded into composer — edit or click Send Offer Campaign Now.');
+}
+
+async function sendOfferCampaign(e) {
+    e.preventDefault();
+    const audience = document.querySelector('input[name="campAudience"]:checked')?.value || 'ALL';
+    const testEmail = document.getElementById('campTestEmail').value.trim();
+    const selectedEmails = Array.from(selectedEmailSet);
+    if (audience === 'TEST' && !testEmail) {
+        showPromoToast('Please enter a test email address.', false);
+        return;
+    }
+    if (audience === 'SELECTED' && selectedEmails.length === 0) {
+        showPromoToast('Please select at least one customer email ID.', false);
+        return;
+    }
+
+    const btn = document.getElementById('btnSendOffer');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Offer Emails...';
+
+    try {
+        const res = await fetch("{% url 'manager_send_offer_campaign' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({
+                title: document.getElementById('campTitle').value,
+                badge: document.getElementById('campBadge').value,
+                headline: document.getElementById('campHeadline').value,
+                message: document.getElementById('campMessage').value,
+                coupon_code: document.getElementById('campCoupon').value,
+                cta_text: document.getElementById('campCtaText').value,
+                cta_url: document.getElementById('campCtaUrl').value,
+                audience: audience,
+                test_email: testEmail,
+                selected_emails: selectedEmails,
+            })
+        });
+        const data = await res.json();
+        showPromoToast(data.message || 'Campaign processed.', data.status === 'success');
+        if (data.status === 'success') {
+            setTimeout(() => window.location.reload(), 1600);
+        }
+    } catch (err) {
+        showPromoToast('Network error sending offer campaign.', false);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+    }
+}
+
+function openSmtpModal() {
+    document.getElementById('smtpSetupModal').classList.remove('hidden');
+}
+
+async function saveSmtpConfig(e) {
+    e.preventDefault();
+    try {
+        const res = await fetch("{% url 'manager_save_email_config' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({
+                sender_name: document.getElementById('smtpSenderName').value,
+                smtp_user: document.getElementById('smtpUser').value,
+                smtp_password: document.getElementById('smtpPassword').value,
+                smtp_host: document.getElementById('smtpHost').value,
+                smtp_port: document.getElementById('smtpPort').value,
+                is_active: document.getElementById('smtpIsActive').checked,
+            })
+        });
+        const data = await res.json();
+        showPromoToast(data.message, data.status === 'success');
+        if (data.status === 'success') {
+            document.getElementById('smtpSetupModal').classList.add('hidden');
+            setTimeout(() => window.location.reload(), 1200);
+        }
+    } catch (err) {
+        showPromoToast('Error saving email settings.', false);
+    }
+}
+
+async function quickSendTestEmail() {
+    const email = prompt('Enter your email address to receive a test email:');
+    if (!email) return;
+    try {
+        const res = await fetch("{% url 'manager_test_email' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ test_email: email })
+        });
+        const data = await res.json();
+        showPromoToast(data.message, data.status === 'success');
+    } catch (err) {
+        showPromoToast('Network error sending test email.', false);
+    }
+}
+
+async function createCouponInline(e) {
+    e.preventDefault();
+    try {
+        const res = await fetch("{% url 'manager_create_coupon' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({
+                code: document.getElementById('newCpnCode').value,
+                discount_percentage: document.getElementById('newCpnPct').value,
+                min_order_amount: document.getElementById('newCpnMin').value,
+            })
+        });
+        const data = await res.json();
+        showPromoToast(data.message, data.status === 'success');
+        if (data.status === 'success') setTimeout(() => window.location.reload(), 1000);
+    } catch (err) {
+        showPromoToast('Error creating coupon.', false);
+    }
+}
+
+async function toggleCouponStatus(couponId) {
+    try {
+        const res = await fetch("{% url 'manager_toggle_coupon' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ coupon_id: couponId })
+        });
+        const data = await res.json();
+        showPromoToast(data.message, data.status === 'success');
+        if (data.status === 'success') setTimeout(() => window.location.reload(), 900);
+    } catch (err) {
+        showPromoToast('Error updating coupon.', false);
+    }
+}
+
+async function addSubscriberInline(e) {
+    e.preventDefault();
+    try {
+        const res = await fetch("{% url 'manager_add_subscriber' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({
+                email: document.getElementById('addSubEmail').value,
+                name: document.getElementById('addSubName').value,
+            })
+        });
+        const data = await res.json();
+        showPromoToast(data.message, data.status === 'success');
+        if (data.status === 'success') setTimeout(() => window.location.reload(), 900);
+    } catch (err) {
+        showPromoToast('Error adding subscriber.', false);
+    }
+}
+
+function switchHistoryTab(tab) {
+    const campBtn = document.getElementById('tabBtnCampaigns');
+    const logBtn = document.getElementById('tabBtnLogs');
+    const campPanel = document.getElementById('tabPanelCampaigns');
+    const logPanel = document.getElementById('tabPanelLogs');
+    if (tab === 'campaigns') {
+        campBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-dark text-white';
+        logBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-surface text-gray-600 hover:bg-gray-200';
+        campPanel.classList.remove('hidden');
+        logPanel.classList.add('hidden');
+    } else {
+        logBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-dark text-white';
+        campBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-surface text-gray-600 hover:bg-gray-200';
+        logPanel.classList.remove('hidden');
+        campPanel.classList.add('hidden');
+    }
+}
+</script>
+{% endblock %}

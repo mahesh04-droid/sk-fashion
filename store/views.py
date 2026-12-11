@@ -1,21 +1,32 @@
 import re
 import json
+import random
 import urllib.parse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.db.models import Q, Sum, F, Count
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from datetime import timedelta
 from django.conf import settings
 try:
     import razorpay
 except ImportError:
     razorpay = None
-from .models import Category, Product, ProductVariant, StoreBanner, Order, OrderItem, CustomerReview, Coupon, CustomerProfile
+from .models import (
+    Category, Product, ProductVariant, StoreBanner, Order, OrderItem,
+    CustomerReview, Coupon, CustomerProfile,
+    StoreEmailConfig, NewsletterSubscriber, OfferCampaign, EmailLog, EmailOTP
+)
+from .email_utils import (
+    get_active_email_config, register_email_subscriber, collect_audience_emails,
+    send_welcome_email, send_order_confirmation_email, send_order_status_email,
+    send_branded_email, send_offer_campaign, send_otp_email, render_offer_preview_html, _base_url
+)
 
 
 def _validate_customer_contact(customer_phone, delivery_type, pincode, address_line):
@@ -70,8 +81,10 @@ def home(request):
 
 
 def product_list(request):
-    products = Product.objects.filter(is_available=True)
-    categories = Category.objects.all()
+    from django.core.paginator import Paginator
+
+    products = Product.objects.filter(is_available=True).select_related('category').prefetch_related('variants')
+    categories = Category.objects.exclude(slug='test-category').order_by('order', 'name')
     selected_category = request.GET.get('category')
     search_query = request.GET.get('q')
     selected_fit = request.GET.get('fit')
@@ -104,15 +117,21 @@ def product_list(request):
     elif sort_by == 'newest':
         products = products.order_by('-created_at')
 
+    total_count = products.count()
+    paginator = Paginator(products, 24)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
     context = {
-        'products': products,
+        'products': page_obj,
+        'page_obj': page_obj,
         'categories': categories,
         'current_category': current_category,
         'search_query': search_query,
         'selected_fit': selected_fit,
         'selected_size': selected_size,
         'sort_by': sort_by,
-        'total_count': products.count(),
+        'total_count': total_count,
     }
     return render(request, 'store/product_list.html', context)
 
@@ -171,13 +190,13 @@ def submit_review(request, slug):
         return JsonResponse({'status': 'error', 'message': 'Please write your review comment.'}, status=400)
 
     # Check verified buyer status
-    is_verified = True
+    is_verified = False
     if customer_phone:
         has_ordered = OrderItem.objects.filter(
             order__customer_phone__icontains=customer_phone,
             product=product
         ).exists()
-        is_verified = has_ordered or True
+        is_verified = has_ordered
 
     review = CustomerReview.objects.create(
         product=product,
@@ -455,6 +474,48 @@ def clear_wishlist(request):
     return redirect('wishlist_view')
 
 
+def _quick_create_checkout_account(request, customer_name, customer_phone, customer_email, address_line, city, state, pincode, delivery_type, create_flag, raw_password=''):
+    """
+    Optionally create and sign in a new customer account during guest checkout.
+    Returns (user_to_attach, created_new_bool). Never logs into an existing account without auth.
+    """
+    if request.user.is_authenticated:
+        return request.user, False
+    if str(create_flag or '').lower() not in ('1', 'true', 'on', 'yes'):
+        return None, False
+
+    clean_email = (customer_email or '').strip().lower()
+    if User.objects.filter(username=customer_phone).exists() or CustomerProfile.objects.filter(phone=customer_phone).exists():
+        return None, False
+    if clean_email and User.objects.filter(email__iexact=clean_email).exists():
+        return None, False
+
+    pw = (raw_password or '').strip()
+    user = User(username=customer_phone, email=clean_email, first_name=customer_name)
+    if len(pw) >= 6:
+        user.set_password(pw)
+    else:
+        user.set_unusable_password()
+    user.save()
+
+    prof, _ = CustomerProfile.objects.get_or_create(user=user)
+    prof.phone = customer_phone
+    if delivery_type == 'HOME_DELIVERY' and address_line and 'Store Pickup' not in address_line:
+        prof.address_line = address_line
+        prof.city = city
+        prof.state = state
+        prof.pincode = pincode
+    prof.save()
+
+    Order.objects.filter(customer_phone__icontains=customer_phone, user__isnull=True).update(user=user)
+    if clean_email:
+        send_welcome_email(user, request)
+
+    login(request, user)
+    request.session.set_expiry(60 * 60 * 24 * 30)
+    return user, True
+
+
 def checkout(request):
     cart_data = _get_cart_data(request)
     cart_items = cart_data['cart_items']
@@ -520,8 +581,14 @@ def checkout(request):
             payment_status = 'PENDING'
             order_status = 'PLACED'
 
+        attached_user, created_acct = _quick_create_checkout_account(
+            request, customer_name, customer_phone, customer_email,
+            address_line, city, state, pincode, delivery_type,
+            request.POST.get('create_account'), request.POST.get('account_password')
+        )
+
         order = Order.objects.create(
-            user=request.user if request.user.is_authenticated else None,
+            user=attached_user,
             customer_name=customer_name,
             customer_phone=customer_phone,
             customer_email=customer_email,
@@ -569,11 +636,18 @@ def checkout(request):
                 variant.stock_quantity = max(0, variant.stock_quantity - item['quantity'])
                 variant.save(update_fields=['stock_quantity'])
 
+        # Send order confirmation & receipt email automatically if customer email is provided
+        if order.customer_email:
+            send_order_confirmation_email(order, request)
+
         # Clear cart and session coupon
         request.session['cart'] = {}
         if 'applied_coupon' in request.session:
             del request.session['applied_coupon']
         request.session.modified = True
+
+        if created_acct:
+            messages.success(request, f'Account created for {customer_name}! Your order history and saved address are ready.')
 
         return redirect('order_success', order_id=order.order_id)
 
@@ -644,8 +718,14 @@ def create_razorpay_order(request):
     notes = data.get('notes', '').strip()
     grand_total = max(0, subtotal - discount_amount + delivery_charge)
 
+    attached_user, _ = _quick_create_checkout_account(
+        request, customer_name, customer_phone, customer_email,
+        address_line, city, state, pincode, delivery_type,
+        data.get('create_account'), data.get('account_password')
+    )
+
     order = Order.objects.create(
-        user=request.user if request.user.is_authenticated else None,
+        user=attached_user,
         customer_name=customer_name,
         customer_phone=customer_phone,
         customer_email=customer_email,
@@ -786,6 +866,10 @@ def verify_razorpay_payment(request):
                     variant.stock_quantity = max(0, variant.stock_quantity - item.quantity)
                     variant.save(update_fields=['stock_quantity'])
 
+        # Send order confirmation email once Razorpay payment succeeds
+        if order.customer_email:
+            send_order_confirmation_email(order, request)
+
         # Clear cart and applied coupon
         request.session['cart'] = {}
         if 'applied_coupon' in request.session:
@@ -922,11 +1006,23 @@ def service_worker(request):
     return HttpResponse("// Sadguru Krupa Service Worker", content_type="application/javascript")
 
 
+def _safe_next_url(request, raw_next, fallback='customer_account'):
+    """Return raw_next only if it is a safe same-host URL or internal route name."""
+    candidate = (raw_next or '').strip()
+    if not candidate:
+        return fallback
+    if candidate.startswith('/') and url_has_allowed_host_and_scheme(candidate, allowed_hosts={request.get_host()}):
+        return candidate
+    if candidate in ('home', 'product_list', 'cart_view', 'checkout', 'wishlist_view', 'customer_account'):
+        return candidate
+    return fallback
+
+
 def customer_register(request):
     if request.user.is_authenticated:
         return redirect('customer_account')
 
-    next_url = request.GET.get('next') or request.POST.get('next') or 'customer_account'
+    next_url = _safe_next_url(request, request.GET.get('next') or request.POST.get('next'))
 
     if request.method == 'POST':
         full_name = request.POST.get('full_name', '').strip()
@@ -956,11 +1052,11 @@ def customer_register(request):
         username = phone
         if User.objects.filter(username=username).exists() or CustomerProfile.objects.filter(phone=phone).exists():
             messages.error(request, f'An account with mobile number {phone} already exists. Please sign in instead.')
-            return redirect(f"/account/login/?identifier={phone}")
+            return redirect(f"/account/login/?identifier={phone}&next={urllib.parse.quote(next_url)}")
 
         if email and User.objects.filter(email=email).exists():
             messages.error(request, f'An account with email {email} already exists. Please sign in instead.')
-            return redirect(f"/account/login/?identifier={email}")
+            return redirect(f"/account/login/?identifier={urllib.parse.quote(email)}&next={urllib.parse.quote(next_url)}")
 
         user = User.objects.create_user(
             username=username,
@@ -976,6 +1072,9 @@ def customer_register(request):
         # Link past guest orders matching this phone number
         Order.objects.filter(customer_phone__icontains=phone, user__isnull=True).update(user=user)
 
+        if email:
+            send_welcome_email(user, request)
+
         login(request, user)
         messages.success(request, f"Welcome to Sadguru Krupa, {full_name}! Your account has been created.")
         return redirect(next_url)
@@ -987,29 +1086,37 @@ def customer_login(request):
     if request.user.is_authenticated:
         return redirect('customer_account')
 
-    next_url = request.GET.get('next') or request.POST.get('next') or 'customer_account'
+    next_url = _safe_next_url(request, request.GET.get('next') or request.POST.get('next'))
     identifier = request.GET.get('identifier', '')
 
     if request.method == 'POST':
         identifier = request.POST.get('identifier', '').strip()
         password = request.POST.get('password', '').strip()
+        remember_me = request.POST.get('remember_me') == 'on'
 
         if not identifier or not password:
             messages.error(request, 'Please provide your mobile number/email and password.')
             return render(request, 'store/login.html', {'identifier': identifier, 'next': next_url})
 
+        # Normalize Indian phone formats (e.g. +91 98765 43210 -> 9876543210)
+        digits = re.sub(r'\D', '', identifier)
+        if digits.startswith('91') and len(digits) == 12:
+            digits = digits[2:]
+
         user = authenticate(request, username=identifier, password=password)
 
         if user is None:
+            phone_query = (Q(profile__phone=digits) | Q(username=digits)) if len(digits) == 10 else Q(pk__in=[])
             found = User.objects.filter(
-                Q(email__iexact=identifier) | Q(profile__phone=identifier) | Q(username__iexact=identifier)
+                Q(email__iexact=identifier) | Q(username__iexact=identifier) | phone_query
             ).first()
             if found and found.check_password(password):
                 user = found
 
         if user is not None:
             login(request, user)
-            
+            request.session.set_expiry(60 * 60 * 24 * 30 if remember_me else 0)
+
             if hasattr(user, 'profile') and user.profile.phone:
                 Order.objects.filter(customer_phone__icontains=user.profile.phone, user__isnull=True).update(user=user)
 
@@ -1025,6 +1132,234 @@ def customer_logout(request):
     logout(request)
     messages.success(request, 'You have been safely signed out. Visit again soon!')
     return redirect('home')
+
+
+def forgot_password(request):
+    """2-step Password Reset via 6-digit Email OTP."""
+    if request.user.is_authenticated:
+        return redirect('customer_account')
+
+    step = request.POST.get('step', 'request')
+    identifier = (request.POST.get('identifier') or request.GET.get('identifier') or '').strip()
+    email = (request.POST.get('email') or '').strip().lower()
+    dev_otp_hint = None
+
+    if request.method == 'POST':
+        if step == 'request':
+            if not identifier:
+                messages.error(request, 'Please enter your registered email address or mobile number.')
+                return render(request, 'store/forgot_password.html', {'step': 'request', 'identifier': identifier})
+
+            digits = re.sub(r'\D', '', identifier)
+            if digits.startswith('91') and len(digits) == 12:
+                digits = digits[2:]
+
+            user = User.objects.filter(
+                Q(email__iexact=identifier) |
+                Q(username__iexact=identifier) |
+                (Q(profile__phone=digits) if len(digits) == 10 else Q(pk__in=[]))
+            ).first()
+
+            if not user or not user.email:
+                messages.error(request, 'No account with a linked email address was found for that mobile/email.')
+                return render(request, 'store/forgot_password.html', {'step': 'request', 'identifier': identifier})
+
+            otp_code = f"{random.randint(100000, 999999)}"
+            EmailOTP.objects.filter(email=user.email.lower(), purpose='PASSWORD_RESET', is_used=False).update(is_used=True)
+            EmailOTP.objects.create(
+                email=user.email.lower(),
+                otp_code=otp_code,
+                purpose='PASSWORD_RESET',
+                expires_at=timezone.now() + timedelta(minutes=10),
+            )
+            status, _ = send_otp_email(user.email, user.first_name or user.username, otp_code, purpose='PASSWORD_RESET', request=request)
+
+            if status == 'SENT':
+                messages.success(request, f'A 6-digit reset OTP has been sent to {user.email}.')
+            elif status == 'SIMULATED' and getattr(settings, 'DEBUG', False):
+                dev_otp_hint = otp_code
+                messages.info(request, f'Preview Mode (SMTP not active): Use test OTP {otp_code} to complete reset.')
+            else:
+                messages.error(request, 'Could not send OTP email right now. Please try again or contact showroom support.')
+
+            return render(request, 'store/forgot_password.html', {
+                'step': 'verify',
+                'email': user.email.lower(),
+                'identifier': identifier,
+                'dev_otp_hint': dev_otp_hint,
+            })
+
+        elif step == 'reset':
+            otp_input = (request.POST.get('otp_code') or '').strip()
+            new_password = (request.POST.get('new_password') or '').strip()
+            confirm_password = (request.POST.get('confirm_password') or '').strip()
+
+            if not email or not otp_input:
+                messages.error(request, 'Please enter the 6-digit OTP.')
+                return render(request, 'store/forgot_password.html', {'step': 'verify', 'email': email})
+
+            otp_obj = EmailOTP.objects.filter(
+                email=email,
+                purpose='PASSWORD_RESET',
+                is_used=False,
+                expires_at__gte=timezone.now(),
+            ).order_by('-created_at').first()
+
+            if not otp_obj:
+                messages.error(request, 'OTP expired or invalid. Please request a new OTP.')
+                return render(request, 'store/forgot_password.html', {'step': 'request', 'identifier': email})
+
+            if otp_obj.attempts >= 5:
+                otp_obj.is_used = True
+                otp_obj.save(update_fields=['is_used'])
+                messages.error(request, 'Too many wrong attempts. Please request a fresh OTP.')
+                return render(request, 'store/forgot_password.html', {'step': 'request', 'identifier': email})
+
+            if otp_obj.otp_code != otp_input:
+                otp_obj.attempts += 1
+                otp_obj.save(update_fields=['attempts'])
+                messages.error(request, f'Incorrect OTP ({5 - otp_obj.attempts} attempts remaining).')
+                return render(request, 'store/forgot_password.html', {'step': 'verify', 'email': email})
+
+            if len(new_password) < 6:
+                messages.error(request, 'New password must be at least 6 characters long.')
+                return render(request, 'store/forgot_password.html', {'step': 'verify', 'email': email})
+
+            if new_password != confirm_password:
+                messages.error(request, 'Passwords do not match. Please re-enter.')
+                return render(request, 'store/forgot_password.html', {'step': 'verify', 'email': email})
+
+            user = User.objects.filter(email__iexact=email).first()
+            if not user:
+                messages.error(request, 'Account not found.')
+                return render(request, 'store/forgot_password.html', {'step': 'request'})
+
+            user.set_password(new_password)
+            user.save()
+            otp_obj.is_used = True
+            otp_obj.save(update_fields=['is_used'])
+
+            login(request, user)
+            messages.success(request, 'Password reset successfully! You are now signed in.')
+            return redirect('customer_account')
+
+    return render(request, 'store/forgot_password.html', {'step': 'request', 'identifier': identifier})
+
+
+def customer_otp_login(request):
+    """Passwordless Sign In / Quick Sign Up via 6-digit Email OTP."""
+    if request.user.is_authenticated:
+        return redirect('customer_account')
+
+    next_url = _safe_next_url(request, request.GET.get('next') or request.POST.get('next'))
+    step = request.POST.get('step', 'request')
+    email = (request.POST.get('email') or request.GET.get('email') or '').strip().lower()
+    dev_otp_hint = None
+
+    if request.method == 'POST':
+        if step == 'request':
+            if not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email):
+                messages.error(request, 'Please enter a valid email address.')
+                return render(request, 'store/otp_login.html', {'step': 'request', 'email': email, 'next': next_url})
+
+            existing_user = User.objects.filter(email__iexact=email).first()
+            name_hint = (existing_user.first_name or existing_user.username) if existing_user else email.split('@')[0].title()
+
+            otp_code = f"{random.randint(100000, 999999)}"
+            EmailOTP.objects.filter(email=email, purpose='EMAIL_LOGIN', is_used=False).update(is_used=True)
+            EmailOTP.objects.create(
+                email=email,
+                otp_code=otp_code,
+                purpose='EMAIL_LOGIN',
+                expires_at=timezone.now() + timedelta(minutes=10),
+            )
+            status, _ = send_otp_email(email, name_hint, otp_code, purpose='EMAIL_LOGIN', request=request)
+
+            if status == 'SENT':
+                messages.success(request, f'A 6-digit sign-in OTP has been sent to {email}.')
+            elif status == 'SIMULATED' and getattr(settings, 'DEBUG', False):
+                dev_otp_hint = otp_code
+                messages.info(request, f'Preview Mode (SMTP not active): Use test OTP {otp_code} to sign in.')
+            else:
+                messages.error(request, 'Could not send OTP email right now. Please try password sign-in.')
+
+            return render(request, 'store/otp_login.html', {
+                'step': 'verify',
+                'email': email,
+                'next': next_url,
+                'is_new_user': existing_user is None,
+                'dev_otp_hint': dev_otp_hint,
+            })
+
+        elif step == 'verify':
+            otp_input = (request.POST.get('otp_code') or '').strip()
+            full_name = (request.POST.get('full_name') or '').strip()
+            phone = (request.POST.get('phone') or '').strip()
+
+            if not email or not otp_input:
+                messages.error(request, 'Please enter the 6-digit OTP.')
+                return render(request, 'store/otp_login.html', {'step': 'verify', 'email': email, 'next': next_url})
+
+            otp_obj = EmailOTP.objects.filter(
+                email=email,
+                purpose='EMAIL_LOGIN',
+                is_used=False,
+                expires_at__gte=timezone.now(),
+            ).order_by('-created_at').first()
+
+            if not otp_obj:
+                messages.error(request, 'OTP expired or invalid. Please request a new OTP.')
+                return render(request, 'store/otp_login.html', {'step': 'request', 'email': email, 'next': next_url})
+
+            if otp_obj.attempts >= 5:
+                otp_obj.is_used = True
+                otp_obj.save(update_fields=['is_used'])
+                messages.error(request, 'Too many wrong attempts. Please request a fresh OTP.')
+                return render(request, 'store/otp_login.html', {'step': 'request', 'email': email, 'next': next_url})
+
+            if otp_obj.otp_code != otp_input:
+                otp_obj.attempts += 1
+                otp_obj.save(update_fields=['attempts'])
+                messages.error(request, f'Incorrect OTP ({5 - otp_obj.attempts} attempts remaining).')
+                return render(request, 'store/otp_login.html', {'step': 'verify', 'email': email, 'next': next_url})
+
+            user = User.objects.filter(email__iexact=email).first()
+            is_new = False
+            if not user:
+                is_new = True
+                base_uname = re.sub(r'[^a-zA-Z0-9_.-]', '', email.split('@')[0])[:24] or 'customer'
+                uname = base_uname
+                suffix = 1
+                while User.objects.filter(username=uname).exists():
+                    uname = f"{base_uname}{suffix}"
+                    suffix += 1
+                display_name = full_name or email.split('@')[0].replace('.', ' ').title()
+                user = User(username=uname, email=email, first_name=display_name)
+                user.set_unusable_password()
+                user.save()
+
+                prof, _ = CustomerProfile.objects.get_or_create(user=user)
+                if phone:
+                    ok_ph, clean_ph, _ = _validate_customer_contact(phone, 'STORE_PICKUP', '', '')
+                    if ok_ph and not CustomerProfile.objects.filter(phone=clean_ph).exists():
+                        prof.phone = clean_ph
+                        prof.save(update_fields=['phone'])
+
+                send_welcome_email(user, request)
+
+            otp_obj.is_used = True
+            otp_obj.save(update_fields=['is_used'])
+            register_email_subscriber(email, user.first_name or user.username, 'OTP_LOGIN')
+
+            login(request, user)
+            request.session.set_expiry(60 * 60 * 24 * 30)
+            if hasattr(user, 'profile') and user.profile.phone:
+                Order.objects.filter(customer_phone__icontains=user.profile.phone, user__isnull=True).update(user=user)
+
+            messages.success(request, f"{'Account created & signed in' if is_new else 'Welcome back'}, {user.first_name or user.username}!")
+            return redirect(next_url)
+
+    return render(request, 'store/otp_login.html', {'step': 'request', 'email': email, 'next': next_url})
 
 
 @login_required(login_url='customer_login')
@@ -1043,21 +1378,66 @@ def customer_account(request):
             state = request.POST.get('state', 'Maharashtra').strip()
             pincode = request.POST.get('pincode', '414001').strip()
 
+            clean_phone = ''
+            if phone:
+                ok_ph, clean_phone, err_ph = _validate_customer_contact(phone, 'STORE_PICKUP', '', '')
+                if not ok_ph:
+                    messages.error(request, err_ph)
+                    return redirect('customer_account')
+                if CustomerProfile.objects.filter(phone=clean_phone).exclude(user=user).exists():
+                    messages.error(request, f'Mobile number {clean_phone} is already linked to another account.')
+                    return redirect('customer_account')
+
+            if email:
+                if not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email):
+                    messages.error(request, 'Please enter a valid email address.')
+                    return redirect('customer_account')
+                if User.objects.filter(email__iexact=email).exclude(id=user.id).exists():
+                    messages.error(request, f'Email {email} is already registered to another account.')
+                    return redirect('customer_account')
+
+            if pincode and not re.match(r'^[1-9]\d{5}$', re.sub(r'\D', '', pincode)):
+                messages.error(request, 'Please enter a valid 6-digit Indian PIN code.')
+                return redirect('customer_account')
+
             if full_name:
                 user.first_name = full_name
             if email:
                 user.email = email
+                register_email_subscriber(email, full_name or user.first_name, 'ACCOUNT')
             user.save()
 
-            if phone:
-                profile.phone = phone
+            if clean_phone:
+                profile.phone = clean_phone
+                Order.objects.filter(customer_phone__icontains=clean_phone, user__isnull=True).update(user=user)
             profile.address_line = address_line
             profile.city = city
             profile.state = state
-            profile.pincode = pincode
+            profile.pincode = re.sub(r'\D', '', pincode) or '414001'
             profile.save()
 
             messages.success(request, 'Your profile and delivery address have been updated.')
+            return redirect('customer_account')
+
+        elif action == 'change_password':
+            current_pw = (request.POST.get('current_password') or '').strip()
+            new_pw = (request.POST.get('new_password') or '').strip()
+            confirm_pw = (request.POST.get('confirm_password') or '').strip()
+
+            if user.has_usable_password() and not user.check_password(current_pw):
+                messages.error(request, 'Your current password is incorrect.')
+                return redirect('customer_account')
+            if len(new_pw) < 6:
+                messages.error(request, 'New password must be at least 6 characters long.')
+                return redirect('customer_account')
+            if new_pw != confirm_pw:
+                messages.error(request, 'New passwords do not match.')
+                return redirect('customer_account')
+
+            user.set_password(new_pw)
+            user.save()
+            update_session_auth_hash(request, user)
+            messages.success(request, 'Your password has been updated successfully!')
             return redirect('customer_account')
 
     orders = Order.objects.filter(
@@ -1192,6 +1572,10 @@ def store_manager_dashboard(request):
     # 6. Customer Reviews Moderation
     recent_reviews = CustomerReview.objects.select_related('product').order_by('-created_at')[:10]
 
+    # 7. Categories & Fit Choices for Quick Inventory Manager / Add Garment Modal
+    categories = Category.objects.exclude(slug='test-category').order_by('order', 'name')
+    total_products_count = Product.objects.count()
+
     context = {
         'today_revenue': today_revenue,
         'today_orders_count': today_orders_count,
@@ -1208,6 +1592,9 @@ def store_manager_dashboard(request):
         'search_q': search_q,
         'top_products': top_products,
         'recent_reviews': recent_reviews,
+        'categories': categories,
+        'fit_choices': Product.FIT_CHOICES,
+        'total_products_count': total_products_count,
         'order_status_choices': Order.ORDER_STATUS_CHOICES,
         'payment_status_choices': Order.PAYMENT_STATUS_CHOICES,
         'call_verification_choices': Order.CALL_VERIFICATION_CHOICES,
@@ -1229,15 +1616,22 @@ def manager_update_order_status(request):
     new_payment_status = data.get('payment_status')
 
     order = get_object_or_404(Order, order_id=order_id)
+    prev_status = order.order_status
     if new_order_status:
         order.order_status = new_order_status
     if new_payment_status:
         order.payment_status = new_payment_status
     order.save()
 
+    email_note = ''
+    if new_order_status and new_order_status != prev_status and order.customer_email:
+        st, _ = send_order_status_email(order, request)
+        if st in ('SENT', 'SIMULATED'):
+            email_note = f" Email update sent to {order.customer_email}."
+
     return JsonResponse({
         'status': 'success',
-        'message': f'Order #{order.order_id} updated successfully.',
+        'message': f'Order #{order.order_id} updated successfully.{email_note}',
         'order_status': order.order_status,
         'order_status_display': order.get_order_status_display(),
         'payment_status': order.payment_status,
@@ -1444,7 +1838,7 @@ def pos_search_products(request):
                         'barcode': v.barcode,
                     }
 
-    products = Product.objects.filter(is_available=True).prefetch_related('variants')
+    products = Product.objects.filter(is_available=True).prefetch_related('variants').order_by('name')
     if q:
         clean_q = q.rsplit('-', 1)[0] if ('-' in q and len(q) > 6) else q
         products = products.filter(
@@ -1458,7 +1852,7 @@ def pos_search_products(request):
         products = products.filter(category_id=category_id)
 
     results = []
-    for p in products[:40]:
+    for p in products[:200]:
         variants = []
         for v in p.variants.all():
             variants.append({
@@ -1550,6 +1944,7 @@ def pos_complete_sale(request):
     )
 
     # Create items and decrement unified stock in real time
+    updated_variants = []
     for item_data in items_to_create:
         OrderItem.objects.create(
             order=order,
@@ -1563,6 +1958,19 @@ def pos_complete_sale(request):
         if variant:
             variant.stock_quantity = max(0, variant.stock_quantity - item_data['quantity'])
             variant.save(update_fields=['stock_quantity'])
+            updated_variants.append({
+                'product_id': item_data['product'].id,
+                'size': variant.size,
+                'stock_quantity': variant.stock_quantity,
+            })
+
+    start_of_today = timezone.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    today_counter_orders = Order.objects.filter(delivery_type='COUNTER_SALE', created_at__gte=start_of_today)
+    today_counter_revenue = today_counter_orders.aggregate(total=Sum('total_amount'))['total'] or 0
+    today_counter_count = today_counter_orders.count()
+
+    if order.customer_email:
+        send_order_confirmation_email(order, request)
 
     return JsonResponse({
         'status': 'success',
@@ -1570,11 +1978,15 @@ def pos_complete_sale(request):
         'order_id': order.order_id,
         'customer_name': order.customer_name,
         'customer_phone': order.customer_phone,
+        'customer_email': order.customer_email or '',
         'total_amount': float(order.total_amount),
         'subtotal': float(order.subtotal),
         'discount_amount': float(order.discount_amount),
         'payment_method': order.get_payment_method_display(),
         'created_at': order.created_at.strftime('%d %b %Y, %I:%M %p'),
+        'today_counter_revenue': float(today_counter_revenue),
+        'today_counter_count': today_counter_count,
+        'updated_variants': updated_variants,
         'items': [
             {
                 'name': i.product_name,
@@ -1584,6 +1996,282 @@ def pos_complete_sale(request):
                 'total': float(i.total_price),
             } for i in order.items.all()
         ]
+    })
+
+
+@staff_or_admin_required
+def pos_customer_lookup(request):
+    """Look up repeat showroom/online customer details by mobile number."""
+    raw_phone = re.sub(r'\D', '', request.GET.get('phone', '').strip())
+    if len(raw_phone) > 10 and raw_phone.startswith('91'):
+        raw_phone = raw_phone[2:]
+    if len(raw_phone) < 10 or raw_phone == '9999999999':
+        return JsonResponse({'status': 'success', 'found': False})
+
+    matching_orders = Order.objects.filter(customer_phone__icontains=raw_phone).order_by('-created_at')
+    total_orders = matching_orders.count()
+    if total_orders > 0:
+        latest = matching_orders.first()
+        latest_with_email = matching_orders.exclude(customer_email__isnull=True).exclude(customer_email='').first()
+        total_spent = matching_orders.aggregate(total=Sum('total_amount'))['total'] or 0
+        return JsonResponse({
+            'status': 'success',
+            'found': True,
+            'customer_name': latest.customer_name,
+            'customer_email': latest_with_email.customer_email if latest_with_email else '',
+            'total_orders': total_orders,
+            'total_spent': float(total_spent),
+            'last_visit': latest.created_at.strftime('%d %b %Y'),
+        })
+
+    profile = CustomerProfile.objects.filter(phone__icontains=raw_phone).select_related('user').first()
+    if profile:
+        return JsonResponse({
+            'status': 'success',
+            'found': True,
+            'customer_name': profile.user.get_full_name() or profile.user.username,
+            'customer_email': profile.user.email or '',
+            'total_orders': 0,
+            'total_spent': 0,
+            'last_visit': 'Registered Account',
+        })
+
+    return JsonResponse({'status': 'success', 'found': False})
+
+
+@staff_or_admin_required
+def pos_recent_bills(request):
+    """Return latest in-store counter bills for quick 1-click receipt reprint or WhatsApp share."""
+    bills = Order.objects.filter(delivery_type='COUNTER_SALE').prefetch_related('items').order_by('-created_at')[:15]
+    results = []
+    for o in bills:
+        results.append({
+            'order_id': o.order_id,
+            'customer_name': o.customer_name,
+            'customer_phone': o.customer_phone,
+            'total_amount': float(o.total_amount),
+            'subtotal': float(o.subtotal),
+            'discount_amount': float(o.discount_amount),
+            'payment_method': o.get_payment_method_display(),
+            'created_at': o.created_at.strftime('%d %b %Y, %I:%M %p'),
+            'items': [
+                {
+                    'name': it.product_name,
+                    'size': it.size,
+                    'quantity': it.quantity,
+                    'price': float(it.price),
+                    'total': float(it.total_price),
+                } for it in o.items.all()
+            ]
+        })
+    return JsonResponse({'status': 'success', 'bills': results})
+
+
+@staff_or_admin_required
+def manager_inventory_search(request):
+    """JSON inventory feed for Store Manager quick price, stock & availability editing."""
+    q = request.GET.get('q', '').strip()
+    cat_id = request.GET.get('category', '').strip()
+    stock_filter = request.GET.get('stock', 'all').strip()
+
+    products = Product.objects.select_related('category').prefetch_related('variants').exclude(name='Test Anti-Fake Shirt').order_by('name')
+    if q:
+        products = products.filter(
+            Q(name__icontains=q) |
+            Q(sku__icontains=q) |
+            Q(fabric__icontains=q) |
+            Q(color__icontains=q)
+        )
+    if cat_id:
+        products = products.filter(category_id=cat_id)
+    if stock_filter == 'low':
+        products = products.filter(variants__stock_quantity__gt=0, variants__stock_quantity__lte=5).distinct()
+    elif stock_filter == 'out':
+        products = products.filter(variants__stock_quantity=0).distinct()
+    elif stock_filter == 'hidden':
+        products = products.filter(is_available=False)
+
+    results = []
+    for p in products[:60]:
+        variants = [
+            {'id': v.id, 'size': v.size, 'stock_quantity': v.stock_quantity}
+            for v in p.variants.all()
+        ]
+        results.append({
+            'id': p.id,
+            'name': p.name,
+            'slug': p.slug,
+            'sku': p.sku,
+            'category_name': p.category.name if p.category else 'Menswear',
+            'fabric': p.fabric,
+            'fit': p.fit,
+            'price': float(p.price),
+            'discount_price': float(p.discount_price),
+            'is_available': p.is_available,
+            'main_image': p.main_image,
+            'variants': variants,
+            'total_stock': sum(v['stock_quantity'] for v in variants),
+        })
+
+    return JsonResponse({'status': 'success', 'products': results, 'count': len(results)})
+
+
+@staff_or_admin_required
+def manager_product_quick_update(request):
+    """Update product MRP, selling price, availability, or restock all sizes in 1 click."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    product = get_object_or_404(Product, id=data.get('product_id'))
+
+    if 'price' in data and data.get('price') != '':
+        try:
+            product.price = max(0, float(data['price']))
+        except (ValueError, TypeError):
+            return JsonResponse({'status': 'error', 'message': 'Invalid MRP price.'}, status=400)
+
+    if 'discount_price' in data and data.get('discount_price') != '':
+        try:
+            product.discount_price = max(0, float(data['discount_price']))
+        except (ValueError, TypeError):
+            return JsonResponse({'status': 'error', 'message': 'Invalid selling price.'}, status=400)
+
+    if 'is_available' in data:
+        product.is_available = bool(data['is_available'])
+
+    product.save()
+
+    # Optional per-size exact quantity map: {"S": 10, "M": 15, ...}
+    size_quantities = data.get('size_quantities')
+    if isinstance(size_quantities, dict) and size_quantities:
+        for sz, qty_raw in size_quantities.items():
+            clean_sz = str(sz).strip()
+            if not clean_sz:
+                continue
+            try:
+                qty_val = max(0, int(qty_raw))
+            except (ValueError, TypeError):
+                continue
+            variant, created = ProductVariant.objects.get_or_create(
+                product=product,
+                size=clean_sz,
+                defaults={'stock_quantity': qty_val}
+            )
+            if not created:
+                variant.stock_quantity = qty_val
+                variant.save(update_fields=['stock_quantity'])
+
+    # Optional bulk restock across all sizes
+    add_stock = data.get('add_all_stock')
+    if add_stock is not None:
+        try:
+            delta = int(add_stock)
+            if delta != 0:
+                for v in product.variants.all():
+                    v.stock_quantity = max(0, v.stock_quantity + delta)
+                    v.save(update_fields=['stock_quantity'])
+        except (ValueError, TypeError):
+            pass
+
+    variants = [{'id': v.id, 'size': v.size, 'stock_quantity': v.stock_quantity} for v in product.variants.all()]
+    return JsonResponse({
+        'status': 'success',
+        'message': f"Updated {product.name} (₹{int(product.discount_price)}).",
+        'product_id': product.id,
+        'price': float(product.price),
+        'discount_price': float(product.discount_price),
+        'is_available': product.is_available,
+        'variants': variants,
+    })
+
+
+@staff_or_admin_required
+def manager_add_product(request):
+    """Add a new menswear garment with photo & size stock directly from Store Manager."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+
+    name = request.POST.get('name', '').strip()
+    category_id = request.POST.get('category_id', '').strip()
+    fabric = request.POST.get('fabric', '').strip() or '100% Premium Cotton'
+    fit = request.POST.get('fit', '').strip() or 'Slim Fit'
+    color = request.POST.get('color', '').strip() or 'Classic'
+    description = request.POST.get('description', '').strip() or f'{name} crafted for everyday showroom & online styling.'
+
+    if not name or not category_id:
+        return JsonResponse({'status': 'error', 'message': 'Product name and category are required.'}, status=400)
+
+    try:
+        price = float(request.POST.get('price', 0))
+        discount_price = float(request.POST.get('discount_price', 0))
+    except (ValueError, TypeError):
+        return JsonResponse({'status': 'error', 'message': 'Please enter valid numeric prices.'}, status=400)
+
+    if price <= 0 or discount_price <= 0:
+        return JsonResponse({'status': 'error', 'message': 'MRP and Selling Price must be greater than zero.'}, status=400)
+
+    category = get_object_or_404(Category, id=category_id)
+    image_file = request.FILES.get('image')
+    image_url = request.POST.get('image_url', '').strip()
+
+    product = Product.objects.create(
+        name=name,
+        category=category,
+        description=description,
+        fabric=fabric,
+        fit=fit,
+        color=color,
+        price=price,
+        discount_price=discount_price,
+        image=image_file if image_file else None,
+        image_url=image_url if not image_file else '',
+        is_available=True,
+        is_new_arrival=True,
+    )
+
+    size_quantities_raw = request.POST.get('size_quantities_json', '').strip()
+    created_variants = 0
+
+    if size_quantities_raw:
+        try:
+            sq_map = json.loads(size_quantities_raw)
+        except Exception:
+            sq_map = {}
+        if isinstance(sq_map, dict):
+            for sz, qty_raw in sq_map.items():
+                clean_sz = str(sz).strip()
+                if not clean_sz:
+                    continue
+                try:
+                    qty_val = max(0, int(qty_raw))
+                except (ValueError, TypeError):
+                    qty_val = 10
+                ProductVariant.objects.get_or_create(
+                    product=product,
+                    size=clean_sz,
+                    defaults={'stock_quantity': qty_val}
+                )
+                created_variants += 1
+
+    if created_variants == 0:
+        sizes_raw = request.POST.getlist('sizes') or [s.strip() for s in request.POST.get('sizes_csv', 'S,M,L,XL,XXL').split(',') if s.strip()]
+        try:
+            default_qty = max(0, int(request.POST.get('initial_stock', 10)))
+        except (ValueError, TypeError):
+            default_qty = 10
+        for sz in sizes_raw:
+            ProductVariant.objects.get_or_create(product=product, size=sz, defaults={'stock_quantity': default_qty})
+            created_variants += 1
+
+    return JsonResponse({
+        'status': 'success',
+        'message': f'Added "{product.name}" (SKU: {product.sku}) with {created_variants} sizes!',
+        'product_id': product.id,
+        'sku': product.sku,
     })
 
 
@@ -1636,3 +2324,312 @@ def barcode_label_generator(request):
         'store_settings': getattr(settings, 'STORE_SETTINGS', {}),
     }
     return render(request, 'store/barcode_labels.html', context)
+
+
+def subscribe_newsletter(request):
+    """Public newsletter/offer opt-in endpoint (called from footer signup form)."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    email = (data.get('email') or '').strip().lower()
+    name = (data.get('name') or '').strip()
+
+    if not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email):
+        return JsonResponse({'status': 'error', 'message': 'Please enter a valid email address.'}, status=400)
+
+    sub, created = NewsletterSubscriber.objects.get_or_create(
+        email=email,
+        defaults={'name': name[:120], 'source': 'FOOTER', 'is_active': True}
+    )
+    if not created:
+        if not sub.is_active:
+            sub.is_active = True
+            sub.save(update_fields=['is_active'])
+            return JsonResponse({'status': 'success', 'message': f'Welcome back! {email} is re-subscribed for exclusive offers.'})
+        return JsonResponse({'status': 'success', 'message': f'{email} is already subscribed to Sadguru Krupa offers!'})
+
+    return JsonResponse({'status': 'success', 'message': f'Subscribed! Exclusive offers will be sent to {email}.'})
+
+
+def unsubscribe_newsletter(request):
+    """1-click unsubscribe page for promotional offer emails."""
+    email = (request.GET.get('email') or request.POST.get('email') or '').strip().lower()
+    unsubscribed = False
+    if email:
+        NewsletterSubscriber.objects.filter(email=email).update(is_active=False)
+        if not NewsletterSubscriber.objects.filter(email=email).exists():
+            NewsletterSubscriber.objects.create(email=email, source='UNSUBSCRIBED', is_active=False)
+        unsubscribed = True
+    return render(request, 'store/unsubscribe.html', {'email': email, 'unsubscribed': unsubscribed})
+
+
+@staff_or_admin_required
+def promotions_dashboard(request):
+    """Dedicated Promotional Mails & Offer Campaigns Dashboard for store owners."""
+    is_smtp_ready, smtp_cfg = get_active_email_config()
+    email_config_obj = StoreEmailConfig.objects.order_by('-updated_at').first()
+
+    all_audience = collect_audience_emails('ALL')
+    buyers_audience = collect_audience_emails('BUYERS')
+    subs_audience = collect_audience_emails('SUBSCRIBERS')
+
+    campaigns = OfferCampaign.objects.all()[:20]
+    recent_logs = EmailLog.objects.all()[:40]
+    coupons = Coupon.objects.all().order_by('-created_at')
+
+    total_sent_smtp = EmailLog.objects.filter(status='SENT').count()
+    total_logged = EmailLog.objects.filter(status='SIMULATED').count()
+    total_failed = EmailLog.objects.filter(status='FAILED').count()
+
+    context = {
+        'is_smtp_ready': is_smtp_ready,
+        'smtp_cfg': smtp_cfg,
+        'email_config_obj': email_config_obj,
+        'audience_all': all_audience,
+        'all_count': len(all_audience),
+        'buyers_count': len(buyers_audience),
+        'subs_count': len(subs_audience),
+        'campaigns': campaigns,
+        'campaigns_count': OfferCampaign.objects.count(),
+        'recent_logs': recent_logs,
+        'coupons': coupons,
+        'active_coupons_count': coupons.filter(is_active=True).count(),
+        'total_sent_smtp': total_sent_smtp,
+        'total_logged': total_logged,
+        'total_failed': total_failed,
+    }
+    return render(request, 'store/promotions_dashboard.html', context)
+
+
+@staff_or_admin_required
+def manager_save_email_config(request):
+    """Save Gmail / SMTP settings directly from the Promotions Dashboard."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    sender_name = (data.get('sender_name') or 'Sadguru Krupa Menswear').strip()
+    smtp_host = (data.get('smtp_host') or 'smtp.gmail.com').strip()
+    try:
+        smtp_port = int(data.get('smtp_port') or 587)
+    except (ValueError, TypeError):
+        smtp_port = 587
+    smtp_user = (data.get('smtp_user') or '').strip()
+    smtp_password = (data.get('smtp_password') or '').strip()
+    use_tls = bool(data.get('use_tls', True))
+    is_active = bool(data.get('is_active', True))
+
+    cfg = StoreEmailConfig.objects.order_by('-updated_at').first() or StoreEmailConfig()
+    cfg.sender_name = sender_name
+    cfg.smtp_host = smtp_host
+    cfg.smtp_port = smtp_port
+    cfg.smtp_user = smtp_user
+    if smtp_password:
+        cfg.smtp_password = smtp_password
+    cfg.use_tls = use_tls
+    cfg.is_active = is_active and bool(cfg.smtp_user and cfg.smtp_password)
+    cfg.save()
+
+    return JsonResponse({
+        'status': 'success',
+        'message': f"Email settings saved ({'Live SMTP Active' if cfg.is_active else 'Preview / Log Mode'}).",
+        'is_active': cfg.is_active,
+        'smtp_user': cfg.smtp_user,
+    })
+
+
+@staff_or_admin_required
+def manager_test_email(request):
+    """Send a single test email to verify Store Gmail / SMTP configuration."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    test_email = (data.get('test_email') or '').strip()
+    if not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', test_email):
+        return JsonResponse({'status': 'error', 'message': 'Please enter a valid test email ID.'}, status=400)
+
+    base = _base_url(request)
+    html = render_offer_preview_html(
+        badge='SMTP TEST',
+        headline='Your Sadguru Krupa Email System is Connected!',
+        message='This is a test verification email from your Promotions Dashboard. Automatic order confirmations, status updates, and promotional offer campaigns are ready to send.',
+        coupon_code='SKF10',
+        cta_text='Visit Storefront',
+        cta_url='/products/',
+        base_url=base,
+        recipient_name='Store Owner',
+    )
+    status, err = send_branded_email(
+        test_email,
+        'Store Owner',
+        'Test Email: Sadguru Krupa Menswear Notifications',
+        html,
+        f'Test email from Sadguru Krupa Menswear ({base}).',
+        'TEST',
+    )
+    if status == 'FAILED':
+        return JsonResponse({'status': 'error', 'message': f'SMTP Delivery Failed: {err}'}, status=400)
+    if status == 'SIMULATED':
+        return JsonResponse({'status': 'success', 'message': f'Logged test email for {test_email} (SMTP is not active yet — save Gmail + App Password to send live).', 'delivery_status': status})
+    return JsonResponse({'status': 'success', 'message': f'Live test email sent to {test_email}! Check inbox/spam.', 'delivery_status': status})
+
+
+@staff_or_admin_required
+def manager_send_offer_campaign(request):
+    """Send an offer email campaign to selected customer audience anytime."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    title = (data.get('title') or '').strip()
+    badge = (data.get('badge') or 'EXCLUSIVE OFFER').strip()
+    headline = (data.get('headline') or '').strip()
+    message = (data.get('message') or '').strip()
+    coupon_code = (data.get('coupon_code') or '').strip().upper()
+    cta_text = (data.get('cta_text') or 'Shop Offer Now').strip()
+    cta_url = (data.get('cta_url') or '/products/').strip()
+    audience = (data.get('audience') or 'ALL').strip().upper()
+    test_email = (data.get('test_email') or '').strip()
+    selected_emails_raw = data.get('selected_emails') or []
+
+    if not title or not headline or not message:
+        return JsonResponse({'status': 'error', 'message': 'Subject, Headline, and Offer Message are required.'}, status=400)
+
+    if audience not in dict(OfferCampaign.AUDIENCE_CHOICES):
+        audience = 'ALL'
+
+    if audience == 'SELECTED':
+        if not isinstance(selected_emails_raw, list) or len(selected_emails_raw) == 0:
+            return JsonResponse({'status': 'error', 'message': 'Please select at least one email address to send to.'}, status=400)
+        known_map = {p['email']: p['name'] for p in collect_audience_emails(audience='ALL')}
+        seen = set()
+        recipients = []
+        for raw_em in selected_emails_raw:
+            em = str(raw_em or '').strip().lower()
+            if em and re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', em) and em not in seen:
+                seen.add(em)
+                recipients.append({'email': em, 'name': known_map.get(em, 'Valued Customer')})
+    else:
+        recipients = collect_audience_emails(audience=audience, test_email=test_email)
+
+    if not recipients:
+        return JsonResponse({'status': 'error', 'message': 'No valid customer email IDs found for the selected audience.'}, status=400)
+
+    campaign = OfferCampaign.objects.create(
+        title=title,
+        badge=badge,
+        headline=headline,
+        message=message,
+        coupon_code=coupon_code,
+        cta_text=cta_text,
+        cta_url=cta_url,
+        audience=audience,
+    )
+    send_offer_campaign(campaign, recipients, base_url=_base_url(request))
+
+    mode_label = 'live via SMTP' if campaign.delivery_mode == 'SMTP' else 'in Preview Log mode (configure SMTP to send to real inboxes)'
+    return JsonResponse({
+        'status': 'success',
+        'message': f"Offer campaign '{campaign.title}' processed for {campaign.sent_count}/{campaign.recipient_count} emails ({mode_label}).",
+        'campaign_id': campaign.id,
+        'sent_count': campaign.sent_count,
+        'failed_count': campaign.failed_count,
+        'recipient_count': campaign.recipient_count,
+        'delivery_mode': campaign.delivery_mode,
+    })
+
+
+@staff_or_admin_required
+def manager_create_coupon(request):
+    """Create a promotional coupon directly from the Promotions Dashboard."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    code = (data.get('code') or '').strip().upper().replace(' ', '')
+    description = (data.get('description') or '').strip()
+    try:
+        discount_pct = int(data.get('discount_percentage') or 10)
+        min_order = float(data.get('min_order_amount') or 499)
+    except (ValueError, TypeError):
+        return JsonResponse({'status': 'error', 'message': 'Invalid discount percentage or minimum order amount.'}, status=400)
+
+    if not code or discount_pct < 1 or discount_pct > 90:
+        return JsonResponse({'status': 'error', 'message': 'Enter a valid coupon code and discount between 1% and 90%.'}, status=400)
+
+    coupon, created = Coupon.objects.update_or_create(
+        code=code,
+        defaults={
+            'discount_percentage': discount_pct,
+            'min_order_amount': max(0, min_order),
+            'description': description or f'{discount_pct}% OFF on orders above ₹{int(min_order)}',
+            'is_active': True,
+        }
+    )
+    return JsonResponse({
+        'status': 'success',
+        'message': f"Coupon {coupon.code} ({coupon.discount_percentage}% OFF) {'created' if created else 'updated'}!",
+        'coupon': {
+            'id': coupon.id,
+            'code': coupon.code,
+            'discount_percentage': coupon.discount_percentage,
+            'min_order_amount': float(coupon.min_order_amount),
+            'description': coupon.description,
+            'is_active': coupon.is_active,
+        }
+    })
+
+
+@staff_or_admin_required
+def manager_toggle_coupon(request):
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+    coupon = get_object_or_404(Coupon, id=data.get('coupon_id'))
+    coupon.is_active = not coupon.is_active
+    coupon.save(update_fields=['is_active'])
+    return JsonResponse({
+        'status': 'success',
+        'is_active': coupon.is_active,
+        'message': f"Coupon {coupon.code} {'activated' if coupon.is_active else 'paused'}.",
+    })
+
+
+@staff_or_admin_required
+def manager_add_subscriber(request):
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+    email = (data.get('email') or '').strip().lower()
+    name = (data.get('name') or '').strip()
+    if not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email):
+        return JsonResponse({'status': 'error', 'message': 'Enter a valid email address.'}, status=400)
+    sub = register_email_subscriber(email, name, 'MANUAL')
+    if sub and not sub.is_active:
+        sub.is_active = True
+        sub.save(update_fields=['is_active'])
+    return JsonResponse({'status': 'success', 'message': f'Added {email} to offer mailing list!'})
+

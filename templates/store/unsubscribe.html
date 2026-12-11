@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Email Preferences | Sadguru Krupa Menswear{% endblock %}
+
+{% block content %}
+<div class="min-h-[65vh] flex items-center justify-center py-12 px-4 bg-neutral-50">
+    <div class="clean-card bg-white p-8 sm:p-10 max-w-md w-full text-center space-y-4 shadow-sm">
+        <div class="w-14 h-14 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center mx-auto text-xl">
+            <i class="fa-regular fa-envelope-open"></i>
+        </div>
+        {% if unsubscribed %}
+        <h1 class="font-display font-bold text-neutral-900 text-2xl">You Are Unsubscribed</h1>
+        <p class="text-xs text-neutral-600 leading-relaxed">
+            <strong>{{ email }}</strong> has been removed from Sadguru Krupa promotional offer emails. You will still receive important order confirmation and delivery updates when you place an order.
+        </p>
+        {% else %}
+        <h1 class="font-display font-bold text-neutral-900 text-2xl">Manage Offer Emails</h1>
+        <p class="text-xs text-neutral-600">Enter your email address below to opt out of promotional offers.</p>
+        <form method="GET" action="{% url 'unsubscribe_newsletter' %}" class="flex gap-2">
+            <input type="email" name="email" required placeholder="yourname@example.com" class="inp flex-1 px-3 py-2 rounded-lg border border-gray-200 text-xs">
+            <button type="submit" class="btn-dark px-4 py-2 rounded-lg text-xs font-bold">Unsubscribe</button>
+        </form>
+        {% endif %}
+        <div class="pt-2">
+            <a href="{% url 'home' %}" class="btn-outline px-5 py-2.5 rounded-lg text-xs font-semibold">Back to Storefront</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

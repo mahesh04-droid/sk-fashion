@@ -51,8 +51,8 @@ In the same Bash console, run:
 # 1. Apply database tables
 python manage.py migrate
 
-# 2. Seed Ahilyanagar menswear products, banners, and categories
-python seed_data.py
+# 2. Load the 103-product Ahilyanagar menswear catalog, banners, and coupons
+python manage.py loaddata catalog_seed
 
 # 3. Create your store admin login
 python manage.py createsuperuser
@@ -60,6 +60,8 @@ python manage.py createsuperuser
 # 4. Compile all static stylesheets and scripts
 python manage.py collectstatic --noinput
 ```
+
+Also create a `.env` file on the server from `.env.example` (setting `DEBUG=False`, a strong random `SECRET_KEY`, `ALLOWED_HOSTS=yourusername.pythonanywhere.com`, plus your `RAZORPAY_KEY_*` and `EMAIL_HOST_*` credentials).
 
 *(Note your username and password for the admin login).*
 

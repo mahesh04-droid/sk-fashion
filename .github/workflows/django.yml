@@ -1,0 +1,37 @@
+name: Django Storefront CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Django system checks & migration consistency
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+
+      - name: Verify fresh database migrate, seed & storefront routes
+        run: |
+          python manage.py migrate --noinput
+          python manage.py loaddata catalog_seed
+          python -c "import os, django; os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'sk_fashion.settings'); django.setup(); from django.test.utils import setup_test_environment; setup_test_environment(); from django.test import Client; c = Client(HTTP_HOST='127.0.0.1'); assert c.get('/').status_code == 200; r = c.get('/products/'); assert r.status_code == 200 and r.context['total_count'] >= 100; print('CI_OK_PRODUCTS:', r.context['total_count'])"
