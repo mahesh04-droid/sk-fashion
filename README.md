@@ -103,9 +103,10 @@ Visit **http://127.0.0.1:8000/** in your browser.
 ---
 
 ## 🌐 Production Hosting (GitHub -> Live Site)
-GitHub hosts the repository and runs automated Django CI checks ([`.github/workflows/django.yml`](.github/workflows/django.yml)) on every push to `main`. Since Django requires a Python backend server, deploy the live storefront via one of:
-- **Render (Blueprint)**: Connect this GitHub repo on [Render](https://render.com/) — [`render.yaml`](render.yaml) + [`build.sh`](build.sh) automatically install dependencies, collect static files, run migrations, and load `catalog_seed`. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `EMAIL_*` in Render Environment Variables.
-- **PythonAnywhere**: Follow the step-by-step guide in [`DEPLOY_PYTHONANYWHERE.md`](DEPLOY_PYTHONANYWHERE.md).
+GitHub hosts the repository, runs automated Django CI checks ([`.github/workflows/django.yml`](.github/workflows/django.yml)), and supports SSH auto-deploy to AWS ([`.github/workflows/deploy_aws.yml`](.github/workflows/deploy_aws.yml)). Since Django requires a Python backend server, deploy the live storefront via:
+- **AWS (Recommended — EC2 + RDS PostgreSQL + Amazon S3)**: Follow [`DEPLOY_AWS.md`](DEPLOY_AWS.md) using the ready-made Nginx, Gunicorn systemd, and S3 sync scripts in [`deploy/aws/`](deploy/aws/).
+- **Render (Blueprint)**: Connect this GitHub repo on [Render](https://render.com/) via [`render.yaml`](render.yaml) + [`build.sh`](build.sh).
+- **PythonAnywhere**: Follow [`DEPLOY_PYTHONANYWHERE.md`](DEPLOY_PYTHONANYWHERE.md) (temporary/quickstart hosting).
 
 ---
 

@@ -1,0 +1,23 @@
+name: Deploy to AWS EC2
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    # Enable by creating Repository Variable ENABLE_AWS_DEPLOY=true once EC2 is ready
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_AWS_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull and restart Sadguru Krupa on EC2 via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            chmod +x /home/${{ secrets.EC2_USER }}/sk-fashion/deploy/aws/update_ec2.sh
+            /home/${{ secrets.EC2_USER }}/sk-fashion/deploy/aws/update_ec2.sh

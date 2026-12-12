@@ -1,0 +1,24 @@
+[Unit]
+Description=Sadguru Krupa Menswear Gunicorn Daemon
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/sk-fashion
+EnvironmentFile=/home/ubuntu/sk-fashion/.env
+RuntimeDirectory=sk-fashion
+RuntimeDirectoryMode=0755
+ExecStart=/home/ubuntu/sk-fashion/venv/bin/gunicorn \
+    --access-logfile - \
+    --error-logfile - \
+    --workers 3 \
+    --timeout 60 \
+    --umask 007 \
+    --bind unix:/run/sk-fashion/gunicorn.sock \
+    sk_fashion.wsgi:application
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

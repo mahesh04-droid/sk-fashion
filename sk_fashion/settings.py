@@ -94,14 +94,43 @@ WSGI_APPLICATION = 'sk_fashion.wsgi.application'
 
 
 # Database
+# Uses DATABASE_URL (e.g. AWS RDS PostgreSQL) when set; defaults to local SQLite.
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+_database_url = os.getenv('DATABASE_URL', '').strip()
+if _database_url:
+    _db_ssl = os.getenv('DB_SSL_REQUIRE', 'True').lower() in ('true', '1', 'yes')
+    if importlib.util.find_spec('dj_database_url') is not None:
+        import dj_database_url
+        DATABASES = {
+            'default': dj_database_url.parse(
+                _database_url,
+                conn_max_age=600,
+                ssl_require=_db_ssl,
+            )
+        }
+    else:
+        from urllib.parse import urlparse, unquote
+        _parsed_db = urlparse(_database_url)
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': _parsed_db.path.lstrip('/'),
+                'USER': unquote(_parsed_db.username or ''),
+                'PASSWORD': unquote(_parsed_db.password or ''),
+                'HOST': _parsed_db.hostname or 'localhost',
+                'PORT': str(_parsed_db.port or 5432),
+                'CONN_MAX_AGE': 600,
+                'OPTIONS': {'sslmode': 'require'} if _db_ssl else {},
+            }
+        }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
 
 
 # Password validation
@@ -143,6 +172,49 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# AWS S3 Media Storage (activates automatically when AWS_STORAGE_BUCKET_NAME is set)
+AWS_STORAGE_BUCKET_NAME = os.getenv('AWS_STORAGE_BUCKET_NAME', '').strip()
+AWS_S3_REGION_NAME = os.getenv('AWS_S3_REGION_NAME', 'ap-south-1').strip()
+AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID', '').strip() or None
+AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY', '').strip() or None
+
+_staticfiles_backend = (
+    'whitenoise.storage.CompressedStaticFilesStorage'
+    if importlib.util.find_spec('whitenoise') is not None
+    else 'django.contrib.staticfiles.storage.StaticFilesStorage'
+)
+
+if AWS_STORAGE_BUCKET_NAME and importlib.util.find_spec('storages') is not None:
+    AWS_S3_CUSTOM_DOMAIN = os.getenv(
+        'AWS_S3_CUSTOM_DOMAIN',
+        f'{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com',
+    ).strip()
+    AWS_DEFAULT_ACL = None
+    AWS_S3_FILE_OVERWRITE = False
+    AWS_QUERYSTRING_AUTH = os.getenv('AWS_QUERYSTRING_AUTH', 'False').lower() in ('true', '1', 'yes')
+    STORAGES = {
+        'default': {
+            'BACKEND': 'storages.backends.s3.S3Storage',
+            'OPTIONS': {
+                'location': 'media',
+                'file_overwrite': False,
+            },
+        },
+        'staticfiles': {
+            'BACKEND': _staticfiles_backend,
+        },
+    }
+    MEDIA_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/media/'
+elif importlib.util.find_spec('whitenoise') is not None:
+    STORAGES = {
+        'default': {
+            'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        },
+        'staticfiles': {
+            'BACKEND': _staticfiles_backend,
+        },
+    }
+
 # Store specific configuration
 STORE_SETTINGS = {
     'NAME': 'Sadguru Krupa',
@@ -158,6 +230,11 @@ STORE_SETTINGS = {
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    if os.getenv('SECURE_COOKIES', 'False').lower() in ('true', '1', 'yes'):
+        SESSION_COOKIE_SECURE = True
+        CSRF_COOKIE_SECURE = True
+    if os.getenv('SECURE_SSL_REDIRECT', 'False').lower() in ('true', '1', 'yes'):
+        SECURE_SSL_REDIRECT = True
 
 # Payment Gateway (Razorpay) Settings — configure via .env or hosting env vars
 RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '')
