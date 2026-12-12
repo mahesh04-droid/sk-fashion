@@ -22,11 +22,12 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 if [ ! -f .env ]; then
-    echo "==> Creating .env from .env.example (update RDS/S3/Razorpay values before going live)..."
+    echo "==> Creating .env from .env.example (update Razorpay/Email/RDS/S3 values later as needed)..."
     cp .env.example .env
     RAND_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(50))")
     sed -i "s|SECRET_KEY=replace-with-strong-random-secret-key|SECRET_KEY=${RAND_KEY}|" .env
     sed -i "s|DEBUG=True|DEBUG=False|" .env
+    sed -i "s|ALLOWED_HOSTS=.*|ALLOWED_HOSTS=*|" .env
 fi
 
 echo "==> Running database migrations..."
@@ -35,8 +36,11 @@ python manage.py migrate --noinput
 echo "==> Seeding initial catalog if database is empty..."
 python -c "import os, django; os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'sk_fashion.settings'); django.setup(); from store.models import Category; from django.core.management import call_command; Category.objects.exists() or call_command('loaddata', 'catalog_seed')"
 
-echo "==> Collecting static files..."
+echo "==> Collecting static files & ensuring Nginx permissions..."
 python manage.py collectstatic --noinput
+sudo usermod -a -G ubuntu www-data
+sudo chmod g+rx /home/ubuntu
+chmod -R a+rX "$PROJECT_DIR/staticfiles" "$PROJECT_DIR/media"
 
 echo "==> Syncing media/ to S3 if AWS_STORAGE_BUCKET_NAME is configured..."
 python deploy/aws/sync_media_to_s3.py || true

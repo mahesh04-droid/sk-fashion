@@ -1,8 +1,30 @@
-# Deploy Sadguru Krupa Menswear on AWS (EC2 + RDS PostgreSQL + S3)
+# Deploy Sadguru Krupa Menswear on AWS
 
 Recommended AWS Region: **Asia Pacific (Mumbai) `ap-south-1`** for lowest latency in Maharashtra & India.
 
-## Architecture
+## Option A (Lowest Cost / Quickstart): EC2 Only (SQLite + Local Media)
+Run the entire store on a single **EC2 `t3.micro` / `t2.micro`** (`Ubuntu 24.04 LTS`) with SQLite & local `media/` stored on the EC2 disk — no extra RDS or S3 setup required until you scale.
+
+1. **Launch EC2**: In **AWS Console → EC2 → Launch instance**, choose **Ubuntu Server 24.04 LTS**, **`t3.micro`**, **20 GB gp3**, download your `.pem` key pair, and open Security Group ports **SSH (`22`)**, **HTTP (`80`)**, **HTTPS (`443`)**.
+2. **Connect & Install in 1 Run**:
+   ```bash
+   ssh -i "your-key.pem" ubuntu@YOUR_EC2_PUBLIC_IP
+   git clone https://github.com/mahesh04-droid/sk-fashion.git /home/ubuntu/sk-fashion
+   cd /home/ubuntu/sk-fashion
+   chmod +x deploy/aws/ec2_setup.sh deploy/aws/update_ec2.sh
+   ./deploy/aws/ec2_setup.sh
+   source venv/bin/activate && python manage.py createsuperuser
+   ```
+3. Visit `http://YOUR_EC2_PUBLIC_IP/` — your storefront (`103` products) is live!
+4. *(Optional)* Copy your existing local database (`db.sqlite3`) from Windows to EC2:
+   ```powershell
+   scp -i "your-key.pem" "F:\dj\SK FASHION\db.sqlite3" ubuntu@YOUR_EC2_PUBLIC_IP:/home/ubuntu/sk-fashion/db.sqlite3
+   ```
+   Then run `sudo systemctl restart sk-fashion` on EC2.
+
+---
+
+## Option B (Production Scale): Add RDS PostgreSQL + Amazon S3
 - **Compute**: AWS EC2 (`Ubuntu 24.04 LTS`, `t3.micro` or `t2.micro`) running **Nginx + Gunicorn**
 - **Database**: AWS RDS **PostgreSQL** (`db.t4g.micro`) configured via `DATABASE_URL`
 - **Media Storage**: **Amazon S3** bucket (`ap-south-1`) for product photos & banners (`media/`)
