@@ -62,8 +62,8 @@ def _validate_customer_contact(customer_phone, delivery_type, pincode, address_l
 
 
 def home(request):
-    banners = StoreBanner.objects.filter(is_active=True)
-    categories = Category.objects.filter(is_featured=True)
+    banners = StoreBanner.objects.filter(is_active=True).order_by('order', 'id')
+    categories = Category.objects.filter(is_featured=True).exclude(slug='test-category').order_by('order', 'name')
     featured_products = Product.objects.filter(is_available=True, is_featured=True)[:8]
     new_arrivals = Product.objects.filter(is_available=True, is_new_arrival=True)[:8]
     bestsellers = Product.objects.filter(is_available=True, is_bestseller=True)[:8]
@@ -1572,8 +1572,38 @@ def store_manager_dashboard(request):
     # 6. Customer Reviews Moderation
     recent_reviews = CustomerReview.objects.select_related('product').order_by('-created_at')[:10]
 
-    # 7. Categories & Fit Choices for Quick Inventory Manager / Add Garment Modal
-    categories = Category.objects.exclude(slug='test-category').order_by('order', 'name')
+    # 7. Categories, Banners & Fit Choices for Inventory, Appearance & Add Garment Modal
+    categories = Category.objects.exclude(slug='test-category').annotate(product_count=Count('products')).order_by('order', 'name')
+    banners = StoreBanner.objects.all().order_by('order', 'id')
+    banners_data = [
+        {
+            'id': b.id,
+            'title': b.title,
+            'subtitle': b.subtitle,
+            'badge': b.badge,
+            'button_text': b.button_text,
+            'button_link': b.button_link,
+            'image_url': b.image_url,
+            'banner_image': b.banner_image,
+            'has_uploaded_image': bool(b.image),
+            'order': b.order,
+            'is_active': b.is_active,
+        }
+        for b in banners
+    ]
+    categories_data = [
+        {
+            'id': c.id,
+            'name': c.name,
+            'slug': c.slug,
+            'description': c.description,
+            'icon': c.icon or 'shirt',
+            'order': c.order,
+            'is_featured': c.is_featured,
+            'product_count': c.product_count,
+        }
+        for c in categories
+    ]
     total_products_count = Product.objects.count()
 
     context = {
@@ -1593,6 +1623,9 @@ def store_manager_dashboard(request):
         'top_products': top_products,
         'recent_reviews': recent_reviews,
         'categories': categories,
+        'banners': banners,
+        'banners_data': banners_data,
+        'categories_data': categories_data,
         'fit_choices': Product.FIT_CHOICES,
         'total_products_count': total_products_count,
         'order_status_choices': Order.ORDER_STATUS_CHOICES,
@@ -2272,6 +2305,186 @@ def manager_add_product(request):
         'message': f'Added "{product.name}" (SKU: {product.sku}) with {created_variants} sizes!',
         'product_id': product.id,
         'sku': product.sku,
+    })
+
+
+@staff_or_admin_required
+def manager_save_banner(request):
+    """Create or update a homepage Hero StoreBanner from Store Manager."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+
+    banner_id = request.POST.get('banner_id', '').strip()
+    title = request.POST.get('title', '').strip()
+    subtitle = request.POST.get('subtitle', '').strip()
+    badge = request.POST.get('badge', '').strip() or "Ahilyanagar's Exclusive Menswear Hub"
+    button_text = request.POST.get('button_text', '').strip() or 'Explore Collection'
+    button_link = request.POST.get('button_link', '').strip() or '/products/'
+    image_url = request.POST.get('image_url', '').strip()
+    image_file = request.FILES.get('image')
+    clear_image = request.POST.get('clear_image', '').lower() in ('true', '1', 'on')
+    is_active = request.POST.get('is_active', '').lower() in ('true', '1', 'on', 'yes')
+
+    try:
+        order = max(0, int(request.POST.get('order', 0) or 0))
+    except (ValueError, TypeError):
+        order = 0
+
+    if not title:
+        return JsonResponse({'status': 'error', 'message': 'Banner title is required.'}, status=400)
+
+    if banner_id:
+        banner = get_object_or_404(StoreBanner, id=banner_id)
+        action_label = 'Updated'
+    else:
+        banner = StoreBanner()
+        action_label = 'Created'
+
+    banner.title = title
+    banner.subtitle = subtitle or banner.subtitle or 'Explore refined formal shirts, linen, denim, and ethnic menswear.'
+    banner.badge = badge
+    banner.button_text = button_text
+    banner.button_link = button_link
+    banner.order = order
+    banner.is_active = is_active
+
+    if image_file:
+        banner.image = image_file
+        if not image_url:
+            banner.image_url = ''
+    elif clear_image:
+        banner.image = None
+
+    if image_url:
+        banner.image_url = image_url
+        if not image_file and not clear_image and not banner.image:
+            banner.image = None
+
+    banner.save()
+
+    return JsonResponse({
+        'status': 'success',
+        'message': f'{action_label} hero banner "{banner.title}".',
+        'banner': {
+            'id': banner.id,
+            'title': banner.title,
+            'subtitle': banner.subtitle,
+            'badge': banner.badge,
+            'button_text': banner.button_text,
+            'button_link': banner.button_link,
+            'image_url': banner.image_url,
+            'banner_image': banner.banner_image,
+            'has_uploaded_image': bool(banner.image),
+            'order': banner.order,
+            'is_active': banner.is_active,
+        },
+    })
+
+
+@staff_or_admin_required
+def manager_delete_banner(request):
+    """Delete a StoreBanner from Store Manager."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    banner = get_object_or_404(StoreBanner, id=data.get('banner_id'))
+    title = banner.title
+    banner.delete()
+    return JsonResponse({
+        'status': 'success',
+        'message': f'Deleted hero banner "{title}".',
+    })
+
+
+@staff_or_admin_required
+def manager_save_category(request):
+    """Create or update a storefront Category (name, icon, order, featured flag)."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    cat_id = str(data.get('category_id', '')).strip()
+    name = str(data.get('name', '')).strip()
+    description = str(data.get('description', '')).strip()
+    icon = str(data.get('icon', '')).strip() or 'shirt'
+    raw_featured = data.get('is_featured', True)
+    is_featured = raw_featured if isinstance(raw_featured, bool) else str(raw_featured).lower() in ('true', '1', 'on', 'yes')
+
+    try:
+        order = max(0, int(data.get('order', 0) or 0))
+    except (ValueError, TypeError):
+        order = 0
+
+    if not name:
+        return JsonResponse({'status': 'error', 'message': 'Category name is required.'}, status=400)
+
+    if cat_id:
+        cat = get_object_or_404(Category, id=cat_id)
+        action_label = 'Updated'
+    else:
+        from django.utils.text import slugify
+        base_slug = slugify(name) or 'category'
+        unique_slug = base_slug
+        counter = 2
+        while Category.objects.filter(slug=unique_slug).exists():
+            unique_slug = f'{base_slug}-{counter}'
+            counter += 1
+        cat = Category(slug=unique_slug)
+        action_label = 'Created'
+
+    cat.name = name
+    cat.description = description
+    cat.icon = icon
+    cat.order = order
+    cat.is_featured = is_featured
+    cat.save()
+
+    return JsonResponse({
+        'status': 'success',
+        'message': f'{action_label} category "{cat.name}".',
+        'category': {
+            'id': cat.id,
+            'name': cat.name,
+            'slug': cat.slug,
+            'description': cat.description,
+            'icon': cat.icon,
+            'order': cat.order,
+            'is_featured': cat.is_featured,
+            'product_count': cat.products.count(),
+        },
+    })
+
+
+@staff_or_admin_required
+def manager_delete_category(request):
+    """Delete an empty Category (blocks if products still belong to it)."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    cat = get_object_or_404(Category, id=data.get('category_id'))
+    prod_count = cat.products.count()
+    if prod_count > 0:
+        return JsonResponse({
+            'status': 'error',
+            'message': f'Cannot delete "{cat.name}" while {prod_count} garment(s) belong to it.',
+        }, status=400)
+
+    cat_name = cat.name
+    cat.delete()
+    return JsonResponse({
+        'status': 'success',
+        'message': f'Deleted category "{cat_name}".',
     })
 
 

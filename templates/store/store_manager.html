@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load custom_filters %}
 {% block title %}Store Manager Dashboard | Sadguru Krupa Ahilyanagar{% endblock %}
 
 {% block extra_head %}
@@ -50,6 +51,11 @@
                    class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-envelope-open-text text-brand-gold"></i>
                     <span>Promo Mails</span>
+                </a>
+                <a href="#storefrontAppearanceSection"
+                   class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-images text-brand-gold"></i>
+                    <span>Banners &amp; Categories</span>
                 </a>
                 <a href="{% url 'barcode_label_generator' %}"
                    class="btn-outline px-4 py-2.5 rounded-xl text-xs font-bold hover:border-brand-gold flex items-center gap-2 shadow-sm">
@@ -546,7 +552,63 @@
             </div>
         </div>
 
-        <!-- 5. CUSTOMER FEEDBACK & REVIEWS MODERATION -->
+        <!-- 5. STOREFRONT APPEARANCE: HERO BANNER & CATEGORY EDITOR -->
+        <div id="storefrontAppearanceSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Hero Banners Manager (5 cols) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border shadow-sm p-6 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-brand-border gap-2">
+                    <div>
+                        <div class="section-label" style="font-size:10px;">Homepage Visuals</div>
+                        <h2 class="font-display font-bold text-brand-dark text-xl">Hero Banners</h2>
+                    </div>
+                    <button type="button" onclick="openBannerModal(null)"
+                            class="btn-dark px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-plus text-amber-400"></i>
+                        <span>New Banner</span>
+                    </button>
+                </div>
+
+                <div id="bannersGrid" class="space-y-3">
+                    <div class="text-center py-6 text-gray-400 text-xs">Loading banners...</div>
+                </div>
+            </div>
+
+            <!-- Categories Curation & Ordering (7 cols) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border shadow-sm p-6 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-brand-border gap-2">
+                    <div>
+                        <div class="section-label" style="font-size:10px;">Navigation &amp; Home Grid</div>
+                        <h2 class="font-display font-bold text-brand-dark text-xl">Categories &amp; Display Order</h2>
+                    </div>
+                    <button type="button" onclick="openCategoryModal(null)"
+                            class="btn-dark px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-folder-plus text-amber-400"></i>
+                        <span>Add Category</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-brand-border">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-brand-surface border-b border-brand-border text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                                <th class="py-2.5 px-3.5">Category</th>
+                                <th class="py-2.5 px-3 text-center">Order</th>
+                                <th class="py-2.5 px-3 text-center">Styles</th>
+                                <th class="py-2.5 px-3 text-center">Homepage</th>
+                                <th class="py-2.5 px-3.5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesManagerBody" class="divide-y divide-brand-border bg-white">
+                            <tr>
+                                <td colspan="5" class="text-center py-6 text-gray-400 text-xs">Loading categories...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. CUSTOMER FEEDBACK & REVIEWS MODERATION -->
         <div class="bg-white rounded-3xl border border-brand-border shadow-sm p-6 sm:p-7 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-brand-border">
                 <div>
@@ -860,9 +922,173 @@
         </div>
     </div>
 </div>
+
+<!-- HERO BANNER EDITOR MODAL -->
+<div id="bannerEditorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-brand-border space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-brand-gold flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+                <div>
+                    <h3 id="bannerModalHeading" class="font-bold text-base text-brand-dark">Edit Hero Banner</h3>
+                    <p class="text-[11px] text-gray-400">Shown in the homepage hero showcase card</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeBannerModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="bannerEditorForm" onsubmit="submitBannerForm(event)" class="space-y-3.5 text-xs">
+            <input type="hidden" name="banner_id" id="bannerEditId">
+
+            <div class="flex items-center gap-4 p-3 rounded-2xl bg-brand-surface border border-brand-border">
+                <img id="bannerModalPreview" src="" alt="Banner preview" class="w-16 h-20 rounded-xl object-cover object-top border border-brand-border bg-white flex-shrink-0">
+                <div class="flex-1 space-y-2">
+                    <label class="block font-bold text-gray-700">Upload Banner Image</label>
+                    <input type="file" name="image" id="bannerFileInput" accept="image/*" onchange="previewBannerFile(this)"
+                           class="w-full text-[11px] text-gray-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-neutral-900 file:text-white hover:file:bg-neutral-700">
+                    <label id="bannerClearImageWrap" class="hidden inline-flex items-center gap-1.5 text-[11px] text-red-600 font-semibold cursor-pointer">
+                        <input type="checkbox" id="bannerClearImageChk" class="rounded">
+                        <span>Remove uploaded photo</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 mb-1">Headline Title *</label>
+                    <input type="text" name="title" id="bannerTitleInput" required placeholder="e.g. Festive &amp; Wedding 2026 Collection"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Badge Label</label>
+                    <input type="text" name="badge" id="bannerBadgeInput" placeholder="Festive &amp; Wedding 2026"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Display Order</label>
+                    <input type="number" name="order" id="bannerOrderInput" min="0" value="0"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Button Text</label>
+                    <input type="text" name="button_text" id="bannerBtnTextInput" value="Explore Collection"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Button Link</label>
+                    <input type="text" name="button_link" id="bannerBtnLinkInput" value="/products/"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 mb-1">Or Image URL (fallback if no upload)</label>
+                    <input type="text" name="image_url" id="bannerImageUrlInput" oninput="previewBannerUrl(this.value)" placeholder="https://..."
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 mb-1">Subtitle</label>
+                    <textarea name="subtitle" id="bannerSubtitleInput" rows="2" placeholder="Short description for this banner..."
+                              class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="inline-flex items-center gap-2 font-bold text-gray-700 cursor-pointer">
+                        <input type="checkbox" id="bannerIsActiveChk" checked class="rounded text-neutral-900">
+                        <span>Active on Homepage</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-brand-border">
+                <button type="button" onclick="closeBannerModal()" class="btn-outline px-4 py-2.5 rounded-xl font-bold">Cancel</button>
+                <button type="submit" id="btnSaveBanner" class="btn-dark px-5 py-2.5 rounded-xl font-bold inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-check text-amber-400"></i> Save Banner
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- CATEGORY EDITOR MODAL -->
+<div id="categoryEditorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-brand-border space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-brand-gold flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <h3 id="catModalHeading" class="font-bold text-base text-brand-dark">Add Storefront Category</h3>
+                    <p class="text-[11px] text-gray-400">Controls menu ordering &amp; homepage category cards</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeCategoryModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="categoryEditorForm" onsubmit="submitCategoryForm(event)" class="space-y-3.5 text-xs">
+            <input type="hidden" id="catEditId">
+
+            <div>
+                <label class="block font-bold text-gray-700 mb-1">Category Name *</label>
+                <input type="text" id="catNameInput" required placeholder="e.g. Winter Jackets &amp; Blazers"
+                       class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Display Order</label>
+                    <input type="number" id="catOrderInput" min="0" value="1"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Icon Keyword</label>
+                    <input type="text" id="catIconInput" value="shirt" placeholder="shirt"
+                           class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none font-mono">
+                </div>
+            </div>
+
+            <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Quick Icon Picker</span>
+                <div class="flex flex-wrap gap-1.5">
+                    {% for icon_name in 'shirt,scissors,user-tie,star,crown,bolt,bag-shopping,tag,fire,glasses'|split:',' %}
+                    <button type="button" data-icon="{{ icon_name }}" onclick="pickCategoryIcon('{{ icon_name }}')"
+                            class="cat-icon-chip w-8 h-8 rounded-lg border border-brand-border bg-white hover:border-neutral-900 flex items-center justify-center transition-colors"
+                            title="{{ icon_name }}">
+                        <i class="fa-solid fa-{{ icon_name }} text-xs"></i>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-bold text-gray-700 mb-1">Description</label>
+                <textarea id="catDescInput" rows="2" placeholder="Short category tagline..."
+                          class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-surface focus:bg-white focus:border-brand-gold outline-none"></textarea>
+            </div>
+
+            <label class="inline-flex items-center gap-2 font-bold text-gray-700 cursor-pointer">
+                <input type="checkbox" id="catFeaturedChk" checked class="rounded text-neutral-900">
+                <span>Show on Homepage ("Shop By Category")</span>
+            </label>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-brand-border">
+                <button type="button" onclick="closeCategoryModal()" class="btn-outline px-4 py-2.5 rounded-xl font-bold">Cancel</button>
+                <button type="submit" id="btnSaveCategory" class="btn-dark px-5 py-2.5 rounded-xl font-bold inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-check text-amber-400"></i> Save Category
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}
+{{ banners_data|json_script:"bannersInitData" }}
+{{ categories_data|json_script:"categoriesInitData" }}
 <script>
 // Parse daily sales trend data from Django context
 const rawDailySales = {{ daily_sales_json|safe }};
@@ -1662,5 +1888,403 @@ async function saveManagedSizes() {
         btn.innerHTML = orig;
     }
 }
+
+// ==========================================
+// HERO BANNER & CATEGORY EDITOR
+// ==========================================
+let storeBannersState = JSON.parse(document.getElementById('bannersInitData')?.textContent || '[]');
+let storeCategoriesState = JSON.parse(document.getElementById('categoriesInitData')?.textContent || '[]');
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function renderBannersGrid() {
+    const grid = document.getElementById('bannersGrid');
+    if (!grid) return;
+
+    const sorted = [...storeBannersState].sort((a, b) => (a.order - b.order) || (a.id - b.id));
+    if (sorted.length === 0) {
+        grid.innerHTML = `
+            <div class="p-6 rounded-2xl border border-dashed border-brand-border text-center text-xs text-gray-400">
+                No custom hero banners saved yet (homepage uses default showcase image). Click <strong>+ New Banner</strong> to upload yours.
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = sorted.map(b => `
+        <div class="p-3.5 rounded-2xl border border-brand-border bg-brand-surface/60 flex gap-3.5 items-start">
+            <img src="${escapeHtml(b.banner_image)}" alt="${escapeHtml(b.title)}"
+                 class="w-16 h-20 rounded-xl object-cover object-top border border-brand-border flex-shrink-0 bg-white">
+            <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${b.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-500 border border-gray-200'}">
+                        ${b.is_active ? 'Active' : 'Hidden'} &bull; #${b.order}
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openBannerModal(${b.id})"
+                                class="px-2.5 py-1 rounded-lg bg-white border border-brand-border hover:border-brand-dark text-[11px] font-bold text-brand-dark">
+                            Edit
+                        </button>
+                        <button type="button" onclick="deleteBanner(${b.id})"
+                                class="px-2 py-1 rounded-lg bg-white border border-red-200 hover:bg-red-50 text-[11px] font-bold text-red-600"
+                                title="Delete banner">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 truncate">${escapeHtml(b.badge)}</div>
+                <h4 class="font-bold text-brand-dark text-xs truncate">${escapeHtml(b.title)}</h4>
+                <div class="text-[10px] text-gray-500 truncate">CTA: <strong>${escapeHtml(b.button_text)}</strong> &rarr; <span class="font-mono">${escapeHtml(b.button_link)}</span></div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function openBannerModal(bannerId) {
+    const modal = document.getElementById('bannerEditorModal');
+    const form = document.getElementById('bannerEditorForm');
+    if (!modal || !form) return;
+    form.reset();
+
+    const clearWrap = document.getElementById('bannerClearImageWrap');
+    const clearChk = document.getElementById('bannerClearImageChk');
+    const preview = document.getElementById('bannerModalPreview');
+
+    if (bannerId) {
+        const b = storeBannersState.find(x => x.id === bannerId);
+        if (!b) return;
+        document.getElementById('bannerModalHeading').textContent = 'Edit Hero Banner';
+        document.getElementById('bannerEditId').value = b.id;
+        document.getElementById('bannerTitleInput').value = b.title || '';
+        document.getElementById('bannerBadgeInput').value = b.badge || '';
+        document.getElementById('bannerSubtitleInput').value = b.subtitle || '';
+        document.getElementById('bannerBtnTextInput').value = b.button_text || 'Explore Collection';
+        document.getElementById('bannerBtnLinkInput').value = b.button_link || '/products/';
+        document.getElementById('bannerImageUrlInput').value = b.image_url || '';
+        document.getElementById('bannerOrderInput').value = b.order ?? 0;
+        document.getElementById('bannerIsActiveChk').checked = !!b.is_active;
+        preview.src = b.banner_image;
+        if (clearWrap) clearWrap.classList.toggle('hidden', !b.has_uploaded_image);
+        if (clearChk) clearChk.checked = false;
+    } else {
+        document.getElementById('bannerModalHeading').textContent = 'New Hero Banner';
+        document.getElementById('bannerEditId').value = '';
+        document.getElementById('bannerBtnTextInput').value = 'Explore Collection';
+        document.getElementById('bannerBtnLinkInput').value = '/products/';
+        document.getElementById('bannerOrderInput').value = storeBannersState.length;
+        document.getElementById('bannerIsActiveChk').checked = true;
+        preview.src = 'https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80';
+        if (clearWrap) clearWrap.classList.add('hidden');
+        if (clearChk) clearChk.checked = false;
+    }
+    modal.classList.remove('hidden');
+}
+
+function closeBannerModal() {
+    document.getElementById('bannerEditorModal')?.classList.add('hidden');
+}
+
+function previewBannerFile(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+            const img = document.getElementById('bannerModalPreview');
+            if (img) img.src = ev.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function previewBannerUrl(val) {
+    const fileInput = document.getElementById('bannerFileInput');
+    if (fileInput && fileInput.files && fileInput.files.length > 0) return;
+    if (val && val.trim()) {
+        const img = document.getElementById('bannerModalPreview');
+        if (img) img.src = val.trim();
+    }
+}
+
+async function submitBannerForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('btnSaveBanner');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        const fd = new FormData(form);
+        fd.set('is_active', document.getElementById('bannerIsActiveChk').checked ? 'true' : 'false');
+        const clearChk = document.getElementById('bannerClearImageChk');
+        if (clearChk && clearChk.checked) {
+            fd.set('clear_image', 'true');
+        }
+
+        const res = await fetch("{% url 'manager_save_banner' %}", {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCsrfToken() },
+            body: fd
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const saved = data.banner;
+            const idx = storeBannersState.findIndex(x => x.id === saved.id);
+            if (idx >= 0) storeBannersState[idx] = saved;
+            else storeBannersState.push(saved);
+
+            renderBannersGrid();
+            closeBannerModal();
+            showToast(data.message);
+        } else {
+            showToast(data.message || 'Could not save hero banner.', false);
+        }
+    } catch (err) {
+        showToast('Network error saving hero banner.', false);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+    }
+}
+
+async function deleteBanner(bannerId) {
+    const b = storeBannersState.find(x => x.id === bannerId);
+    if (!b || !confirm(`Delete hero banner "${b.title}"?`)) return;
+
+    try {
+        const res = await fetch("{% url 'manager_delete_banner' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ banner_id: bannerId })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            storeBannersState = storeBannersState.filter(x => x.id !== bannerId);
+            renderBannersGrid();
+            showToast(data.message);
+        } else {
+            showToast(data.message || 'Could not delete banner.', false);
+        }
+    } catch (err) {
+        showToast('Network error deleting banner.', false);
+    }
+}
+
+function renderCategoriesTable() {
+    const tbody = document.getElementById('categoriesManagerBody');
+    if (!tbody) return;
+
+    const sorted = [...storeCategoriesState].sort((a, b) => (a.order - b.order) || a.name.localeCompare(b.name));
+    if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-gray-400">No categories found.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = sorted.map(c => `
+        <tr class="hover:bg-brand-surface/50 transition-colors">
+            <td class="py-2.5 px-3.5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-800 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-${escapeHtml(c.icon || 'shirt')} text-xs"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="font-bold text-brand-dark truncate">${escapeHtml(c.name)}</div>
+                        <div class="text-[10px] text-gray-400 font-mono truncate">/${escapeHtml(c.slug)}</div>
+                    </div>
+                </div>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+                <span class="inline-flex items-center justify-center min-w-[26px] px-2 py-0.5 rounded-lg bg-brand-surface border border-brand-border font-mono font-bold text-brand-dark">${c.order}</span>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+                <span class="px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 font-semibold">${c.product_count}</span>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+                <button type="button" onclick="toggleCategoryFeatured(${c.id})"
+                        class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors ${c.is_featured ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200'}">
+                    ${c.is_featured ? 'Featured' : 'Hidden'}
+                </button>
+            </td>
+            <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
+                <button type="button" onclick="openCategoryModal(${c.id})"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-brand-border hover:border-brand-dark text-[11px] font-bold text-brand-dark mr-1">
+                    Edit
+                </button>
+                <button type="button" onclick="deleteCategory(${c.id})"
+                        class="px-2 py-1 rounded-lg bg-white border border-red-200 hover:bg-red-50 text-[11px] font-bold text-red-600"
+                        title="Delete empty category">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    syncAddProductCategoryDropdown(sorted);
+}
+
+function syncAddProductCategoryDropdown(sortedCats) {
+    const sel = document.getElementById('addProdCategory');
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = sortedCats.map(c => `<option value="${c.id}" data-slug="${escapeHtml(c.slug)}">${escapeHtml(c.name)}</option>`).join('');
+    if (prev && sortedCats.some(c => String(c.id) === String(prev))) {
+        sel.value = prev;
+    }
+}
+
+function pickCategoryIcon(iconName) {
+    const inp = document.getElementById('catIconInput');
+    if (inp) inp.value = iconName;
+    document.querySelectorAll('.cat-icon-chip').forEach(btn => {
+        const active = btn.getAttribute('data-icon') === iconName;
+        btn.classList.toggle('bg-neutral-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-neutral-900', active);
+    });
+}
+
+function openCategoryModal(catId) {
+    const modal = document.getElementById('categoryEditorModal');
+    const form = document.getElementById('categoryEditorForm');
+    if (!modal || !form) return;
+    form.reset();
+
+    if (catId) {
+        const c = storeCategoriesState.find(x => x.id === catId);
+        if (!c) return;
+        document.getElementById('catModalHeading').textContent = 'Edit Category';
+        document.getElementById('catEditId').value = c.id;
+        document.getElementById('catNameInput').value = c.name || '';
+        document.getElementById('catDescInput').value = c.description || '';
+        document.getElementById('catOrderInput').value = c.order ?? 0;
+        document.getElementById('catFeaturedChk').checked = !!c.is_featured;
+        pickCategoryIcon(c.icon || 'shirt');
+    } else {
+        document.getElementById('catModalHeading').textContent = 'Add Storefront Category';
+        document.getElementById('catEditId').value = '';
+        document.getElementById('catOrderInput').value = storeCategoriesState.length + 1;
+        document.getElementById('catFeaturedChk').checked = true;
+        pickCategoryIcon('shirt');
+    }
+    modal.classList.remove('hidden');
+}
+
+function closeCategoryModal() {
+    document.getElementById('categoryEditorModal')?.classList.add('hidden');
+}
+
+async function submitCategoryForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSaveCategory');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        const payload = {
+            category_id: document.getElementById('catEditId').value,
+            name: document.getElementById('catNameInput').value.trim(),
+            description: document.getElementById('catDescInput').value.trim(),
+            icon: document.getElementById('catIconInput').value.trim() || 'shirt',
+            order: parseInt(document.getElementById('catOrderInput').value || '0', 10) || 0,
+            is_featured: document.getElementById('catFeaturedChk').checked
+        };
+
+        const res = await fetch("{% url 'manager_save_category' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const saved = data.category;
+            const idx = storeCategoriesState.findIndex(x => x.id === saved.id);
+            if (idx >= 0) storeCategoriesState[idx] = saved;
+            else storeCategoriesState.push(saved);
+
+            renderCategoriesTable();
+            closeCategoryModal();
+            showToast(data.message);
+        } else {
+            showToast(data.message || 'Could not save category.', false);
+        }
+    } catch (err) {
+        showToast('Network error saving category.', false);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+    }
+}
+
+async function toggleCategoryFeatured(catId) {
+    const c = storeCategoriesState.find(x => x.id === catId);
+    if (!c) return;
+    try {
+        const res = await fetch("{% url 'manager_save_category' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({
+                category_id: c.id,
+                name: c.name,
+                description: c.description,
+                icon: c.icon,
+                order: c.order,
+                is_featured: !c.is_featured
+            })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const idx = storeCategoriesState.findIndex(x => x.id === c.id);
+            if (idx >= 0) storeCategoriesState[idx] = data.category;
+            renderCategoriesTable();
+            showToast(data.message);
+        } else {
+            showToast(data.message || 'Could not update category visibility.', false);
+        }
+    } catch (err) {
+        showToast('Network error updating category.', false);
+    }
+}
+
+async function deleteCategory(catId) {
+    const c = storeCategoriesState.find(x => x.id === catId);
+    if (!c) return;
+    if (c.product_count > 0) {
+        showToast(`Cannot delete "${c.name}" while ${c.product_count} garment(s) are assigned to it.`, false);
+        return;
+    }
+    if (!confirm(`Delete empty category "${c.name}"?`)) return;
+
+    try {
+        const res = await fetch("{% url 'manager_delete_category' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+            body: JSON.stringify({ category_id: catId })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            storeCategoriesState = storeCategoriesState.filter(x => x.id !== catId);
+            renderCategoriesTable();
+            showToast(data.message);
+        } else {
+            showToast(data.message || 'Could not delete category.', false);
+        }
+    } catch (err) {
+        showToast('Network error deleting category.', false);
+    }
+}
+
+renderBannersGrid();
+renderCategoriesTable();
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        closeBannerModal();
+        closeCategoryModal();
+    }
+});
 </script>
 {% endblock %}

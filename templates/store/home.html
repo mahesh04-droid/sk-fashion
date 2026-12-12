@@ -83,7 +83,7 @@
                                 </div>
                                 <a href="{% if banners %}{{ banners.first.button_link }}{% else %}{% url 'product_list' %}{% endif %}" 
                                    class="btn-dark text-xs px-3.5 py-2 rounded-lg flex-shrink-0 shadow">
-                                    Shop <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                    {{ banners.first.button_text|default:'Shop' }} <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
